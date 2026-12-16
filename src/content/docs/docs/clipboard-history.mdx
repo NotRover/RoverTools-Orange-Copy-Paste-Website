@@ -49,7 +49,7 @@ A secret is a text entry hidden behind grey bars, such as a password or an API k
 - **See it:** click the grey bars or **Show** on the card, and **Hide** to cover it again. Hold either one to look only while the mouse button is down. In the paste popup, hold <kbd>Alt</kbd> to see the selected row.
 - **Password managers:** a copy your password manager marks as private is kept as a secret. To leave these copies out of your history instead, turn off **Keep password manager copies** in [Settings](/docs/settings/#history).
 - **Known keys:** a long token of a known kind, such as a GitHub or Stripe key, shows its kind, its prefix and its last four characters, so you can tell two apart without showing them. To add your own kinds, or switch built-in ones off, use **Token formats** in [Settings](/docs/settings/#history).
-- **Search** finds a secret by its label or its kind, never by its text. The **Secrets** quick filter lists only secrets.
+- **Search** finds a secret by its label, its kind or the text it hides. The text stays hidden: a secret found that way says **Matches the hidden text** under its bars. The **Secrets** quick filter lists only secrets.
 - **Sharing:** **Share new items out** never sends a secret on its own. You can still share one by hand, after you confirm; everyone in that space can then show it.
 - **Copying out:** when the app puts a secret on your clipboard, it asks the system to keep it out of clipboard history and cloud clipboard.
 - **On disk:** the text of a secret is always encrypted on this PC, even with **Encrypt history and notes on this PC** off.
@@ -72,7 +72,7 @@ Groups are colored tags you define. Create, rename, recolor and delete them from
 	<FilterCard />
 </DocMock>
 
-Search matches entry content and group names. While the box holds a query it stays highlighted, so a filtered list is never mistaken for your whole history. Filters stack on top:
+Search matches entry content and group names, and highlights each match on the cards and in an entry you open. When the match is further into a long entry than its card shows, the card shows the part around the match instead. While the box holds a query it stays highlighted, so a filtered list is never mistaken for your whole history. Filters stack on top:
 
 - **Quick:** Pinned, Saved, Secrets, and, once you are signed in, Mine or From others.
 - **Type:** text, url, html, image, video, document, file, folder.
