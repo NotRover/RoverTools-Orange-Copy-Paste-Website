@@ -1,6 +1,9 @@
 ---
 import { Icon } from 'astro-icon/components';
 import { REPO_URL } from '../../lib/github';
+// The maker's mark, as minimart.notrover.dev shows it: the letters take the
+// text colour (currentColor), the R keeps its own red.
+import notroverMark from '../../assets/notrover-mark.svg?raw';
 
 const faqs = [
 	{
@@ -59,13 +62,13 @@ const faqs = [
 
 <footer class="foot">
 	<div class="wrap foot-row">
-		<div class="foot-brand">
-			<img class="foot-logo" src="/app-icon.png" alt="" width="22" height="22" />
-			<div>
+		<a class="foot-brand" href="/">
+			<img class="foot-logo" src="/app-icon.png" alt="" width="32" height="32" />
+			<span class="foot-brand-text">
 				<b>Orange Copy Paste</b>
-				<small>A RoverTools app</small>
-			</div>
-		</div>
+				<span class="foot-tagline">The clipboard that remembers</span>
+			</span>
+		</a>
 		<nav class="foot-links" aria-label="Footer">
 			<a href="/docs/">Documentation</a>
 			<a href="/docs/security/">Security model</a>
@@ -74,6 +77,10 @@ const faqs = [
 				<Icon name="lucide:github" size={16} />GitHub
 			</a>
 		</nav>
+		<a class="foot-maker" href="https://notrover.dev" rel="author" aria-label="Developed by NotRover">
+			<span>Developed by</span>
+			<span class="foot-maker-mark" set:html={notroverMark} />
+		</a>
 	</div>
 </footer>
 
@@ -150,22 +157,59 @@ const faqs = [
 		display: flex;
 		align-items: center;
 		gap: 0.7rem;
+		color: inherit;
+		text-decoration: none;
 	}
 
 	.foot-logo {
-		width: 22px;
-		height: 22px;
+		width: 32px;
+		height: 32px;
+	}
+
+	.foot-brand-text {
+		display: flex;
+		flex-direction: column;
+		gap: 0.1rem;
 	}
 
 	.foot-brand b {
-		display: block;
 		font-family: var(--font-display);
-		font-size: 0.95rem;
+		font-size: 1rem;
+		font-weight: 700;
+		line-height: 1.15;
 	}
 
-	.foot-brand small {
+	.foot-tagline {
 		color: var(--text-muted);
-		font-size: 0.74rem;
+		font-size: 0.76rem;
+	}
+
+	/* The maker's credit closes the row, set off from the links by a rule. */
+	.foot-maker {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		padding-left: 1.4rem;
+		border-left: 1px solid var(--border);
+		color: var(--text-muted);
+		font-size: 0.78rem;
+		text-decoration: none;
+		transition: color 0.12s ease-out;
+	}
+
+	.foot-maker:hover {
+		color: var(--text);
+	}
+
+	.foot-maker-mark {
+		display: inline-flex;
+		color: var(--text);
+	}
+
+	.foot-maker-mark :global(svg) {
+		display: block;
+		width: auto;
+		height: 26px;
 	}
 
 	.foot-links {
@@ -205,6 +249,11 @@ const faqs = [
 		}
 		.foot-links {
 			margin-left: 0;
+		}
+
+		.foot-maker {
+			padding-left: 0;
+			border-left: 0;
 		}
 	}
 </style>

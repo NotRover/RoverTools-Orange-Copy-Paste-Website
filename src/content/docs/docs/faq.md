@@ -11,7 +11,7 @@ No. Everything except sync and spaces works without one, and you can add an acco
 
 Yes. A cloud account includes 50 MB of encrypted storage for images and files; text and notes do not count against it. See [Files, images and folders](/docs/cloud-sync/#files-images-and-folders).
 
-## Can the server, or anyone at RoverTools, read my clips?
+## Can the server, or anyone at NotRover, read my clips?
 
 No. Items are encrypted on your computer, and the server holds no key that opens them. The [security model](/docs/security/#what-the-server-can-see) lists what the server can and cannot see.
 
