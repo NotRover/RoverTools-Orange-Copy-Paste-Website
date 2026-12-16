@@ -42,12 +42,13 @@ These are two different promises:
 
 ## Secrets
 
-A secret is a text entry shown as dots, such as a password or an API key. It works like any other entry: you copy, paste, pin and sync it without showing it.
+A secret is a text entry hidden behind grey bars, such as a password or an API key. It works like any other entry: you copy, paste, pin and sync it without showing it.
 
 - **Mark one:** right-click a text entry and choose **Mark as secret**, or press <kbd>K</kbd> in the [Copy popup](/docs/quick-paste/#the-copy-popup). **Not a secret** in the same menu turns it back.
-- **See it:** click **Show** on the card, and **Hide** to cover it again. Hold **Show** to look only while the button is down. In the paste popup, hold <kbd>Alt</kbd> to see the selected row.
+- **Name it:** a secret shows its kind, such as Stripe test key, or Secret, until you give it a name. Double-click the name on the card, or right-click and choose **Rename**, type a name and press <kbd>Enter</kbd>. Clear the name to go back to the kind. Names sync with the secret.
+- **See it:** click the grey bars or **Show** on the card, and **Hide** to cover it again. Hold either one to look only while the mouse button is down. In the paste popup, hold <kbd>Alt</kbd> to see the selected row.
 - **Password managers:** a copy your password manager marks as private is kept as a secret. To leave these copies out of your history instead, turn off **Keep password manager copies** in [Settings](/docs/settings/#history).
-- **Known keys:** a long token of a known kind, such as a GitHub or Stripe key, shows its kind, its prefix and its last four characters, so you can tell two apart without showing them.
+- **Known keys:** a long token of a known kind, such as a GitHub or Stripe key, shows its kind, its prefix and its last four characters, so you can tell two apart without showing them. To add your own kinds, or switch built-in ones off, use **Token formats** in [Settings](/docs/settings/#history).
 - **Search** finds a secret by its label or its kind, never by its text. The **Secrets** quick filter lists only secrets.
 - **Sharing:** **Share new items out** never sends a secret on its own. You can still share one by hand, after you confirm; everyone in that space can then show it.
 - **Copying out:** when the app puts a secret on your clipboard, it asks the system to keep it out of clipboard history and cloud clipboard.
