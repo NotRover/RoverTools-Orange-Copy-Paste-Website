@@ -17,12 +17,17 @@ Every preference on the Settings screen, in the order the screen shows them. Eve
 
 ## Which settings sync
 
-With [cloud sync](/docs/cloud-sync/) on, these follow your account to every device: layout, sort order, **Number-key paste slots**, groups and their colors, **Close to system tray**, **Start minimized**, **In-app popup** with its **Copy operations** and **Paste operations** choices, and your space send filters. Everything else on this page stays on the device you set it on, including the light or dark theme, **Keep history across restarts**, **Auto-save copied entries**, **Move repeat copies to the top** and **Desktop notifications**.
+Nothing on this screen syncs. With [cloud sync](/docs/cloud-sync/) on, three things follow your account to every device:
 
-When you sign in, this PC first takes your account's values for the settings above. After that it sends only the settings you change on this PC, so signing in on a new PC does not replace the settings your other devices use. Two cases do not travel:
+- your group list
+- the group colors
+- each space's send rule: **Share new items out** and its filters on the [Spaces](/docs/spaces/#sharing-into-a-space) screen, where a small cloud next to it marks this
 
-- An empty group list. Deleting your last group removes it on this PC only.
-- A layout or sort order this version of the app does not know. This PC keeps its own choice.
+Everything else stays on the device you set it on, including the theme, the clipboard layout and sort order, and every setting on this page.
+
+When you sign in, this PC first takes your account's groups and send rules. After that it sends only what you change on this PC, so signing in on a new PC does not replace what your other devices use. An empty group list does not travel: deleting your last group removes it on this PC only.
+
+Older versions also synced **Close to system tray**, **Start minimized**, **In-app popup** with its **Copy operations** and **Paste operations** choices, the clipboard layout and sort order, and **Number-key paste slots**. After you update, each device keeps the value it has, and from then on you set these on each device. Devices still on an older version keep syncing them with each other until you update them too.
 
 ## General
 
@@ -31,6 +36,15 @@ When you sign in, this PC first takes your account's values for the settings abo
 - **Start minimized:** off by default. Starts the app hidden in the tray.
 - **Show splash screen on startup:** on by default. Shows a small notice by the tray at launch while the app checks for updates. It is also where automatic installs happen; see [Updates](/docs/updates/). Not on Linux.
 - **Show sync badges on cards:** on by default. The cloud icon that marks whether an entry has reached the server. Turning it off changes nothing about what syncs.
+
+## Popups
+
+- **Copy popup:** on by default. Shows what the copy shortcut saved, with buttons to pin, group or share it. When off, the copy shortcut still saves the selection to history, without the popup.
+- **Copy shortcut:** <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> by default (<kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> on a Mac). Saves the selected text, image or file to history.
+- **Quick paste popup:** on by default. Opens your recent and pinned entries with the quick paste shortcut. When off, the app stops listening for that shortcut, so other apps can use it.
+- **Quick paste shortcut:** <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> by default (<kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> on a Mac). Opens the [quick-paste popup](/docs/quick-paste/). Greyed out while **Quick paste popup** is off.
+
+Click a shortcut's keys to record a new combination; <kbd>Esc</kbd> cancels. **Reset** appears next to a changed shortcut and puts the default back. A combination the app refuses leaves the old one in place, with a message under the section. Steps: [How to change the popup shortcuts](/docs/quick-paste/#how-to-change-the-popup-shortcuts). Rules: [Popup shortcut rules](/docs/shortcuts/#popup-shortcut-rules).
 
 ## Confirmations
 
@@ -107,5 +121,5 @@ Nothing on the custom server is deleted by any of this. Your account there, and 
 
 ## Not on this screen
 
-- **Theme:** the light/dark button at the bottom of the sidebar. The app follows your system's light or dark setting until you pick one yourself; after that, your choice wins and syncs with your account.
+- **Theme:** the light/dark button at the bottom of the sidebar. The app follows your system's light or dark setting until you pick one yourself; after that, your choice wins on this device. The theme does not sync.
 - **Sign-in, sync mode, devices, storage and the recovery code:** the **Account** screen. See [Cloud sync](/docs/cloud-sync/).

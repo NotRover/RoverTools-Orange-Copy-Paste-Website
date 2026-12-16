@@ -12,11 +12,26 @@ Every key and click the app responds to: the global hotkeys, the keys inside eac
 
 | Keys | Action |
 |---|---|
-| <kbd>Ctrl</kbd>+<kbd>C</kbd> | Copy as usual. The watcher captures it to history without any popup. |
-| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> | Capture the current selection to history and show the capture receipt popup. |
-| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> | Open the quick-paste popup at your cursor. |
+| <kbd>Ctrl</kbd>+<kbd>C</kbd> | Copy as usual. The watcher captures it to history without any popup. Fixed. |
+| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> | **Copy shortcut** (default). Capture the current selection to history and show the Copy popup. |
+| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> | **Quick paste shortcut** (default). Open the quick-paste popup at your cursor. |
 
-Both popup hotkeys are toggles: pressing the combination again while the popup is open closes it. These three combinations are fixed and cannot be remapped. On a Mac they are <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> and <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd>, and the first paste needs the Accessibility permission; see the [Mac notes](/docs/macos/). On native Wayland, where the app cannot grab global keys, bind the same two actions in your compositor instead. See the [Linux notes](/docs/linux/).
+Both popup shortcuts are toggles: pressing the combination again while the popup is open closes it. On a Mac the defaults are <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> and <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd>, and the first paste needs the Accessibility permission; see the [Mac notes](/docs/macos/). On native Wayland, where the app cannot grab global keys, bind the same two actions in your compositor instead. See the [Linux notes](/docs/linux/).
+
+The app's own Shortcuts screen shows the two popup shortcuts as they are set on that device.
+
+### Popup shortcut rules
+
+You can change the copy shortcut and the quick paste shortcut, and turn either popup off, in [Settings, under Popups](/docs/settings/#popups). The steps are in [How to change the popup shortcuts](/docs/quick-paste/#how-to-change-the-popup-shortcuts).
+
+- **Per device.** Each device keeps its own shortcuts and switches. They do not sync.
+- **A modifier is required.** A combination needs <kbd>Ctrl</kbd>, <kbd>Alt</kbd> or <kbd>Win</kbd> (on a Mac: <kbd>Cmd</kbd>, <kbd>Ctrl</kbd> or <kbd>Option</kbd>). <kbd>Shift</kbd> on its own is not enough.
+- **The system clipboard keys are refused.** <kbd>Ctrl</kbd>+<kbd>C</kbd>, <kbd>Ctrl</kbd>+<kbd>X</kbd> and <kbd>Ctrl</kbd>+<kbd>V</kbd> (<kbd>Cmd</kbd> on a Mac) cannot be a popup shortcut.
+- **No sharing.** The copy shortcut and the quick paste shortcut must be different combinations.
+- **Taken combinations are refused.** If another app already holds the combination, the old shortcut stays.
+- **Turning a popup off** works differently for each one. With **Copy popup** off, the copy shortcut still captures the selection to history, without the popup. With **Quick paste popup** off, the app lets go of the quick paste shortcut, so the app you are in gets those keys.
+
+What each refusal message means, and the fix, is in [Troubleshooting](/docs/troubleshooting/#changing-shortcuts).
 
 ## Inside the paste popup
 
@@ -30,9 +45,9 @@ Both popup hotkeys are toggles: pressing the combination again while the popup i
 | <kbd>Space</kbd> | Toggle the preview panel (while the search box is empty). |
 | <kbd>Esc</kbd> | Close the popup. |
 
-## Inside the capture popup
+## Inside the Copy popup
 
-The receipt shown after <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> takes these keys:
+The receipt shown after the copy shortcut (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> by default) takes these keys:
 
 | Keys | Action |
 |---|---|

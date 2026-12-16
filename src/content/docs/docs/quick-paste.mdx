@@ -11,7 +11,7 @@ Two popups work from any app: one pastes a recent or pinned entry by number, and
 
 ## The paste popup
 
-Press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> anywhere (<kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> on a Mac; read Cmd for Ctrl throughout this page). A small popup opens at your cursor with two tabs:
+Press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> anywhere (<kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> on a Mac; read Cmd for Ctrl throughout this page). That is the default quick paste shortcut; you can [change it](#how-to-change-the-popup-shortcuts). A small popup opens at your cursor with two tabs:
 
 - **Recent:** your recent clipboard entries, newest first, as a scrollable searchable list.
 - **Pinned:** up to 10 pinned entries.
@@ -24,21 +24,42 @@ Each row has a slot number. Press <kbd>1</kbd> through <kbd>9</kbd> (then <kbd>0
 
 The number of slots shown is configurable from 3 to 10 (default 3) in [Settings](/docs/settings/). If an entry points at files that no longer exist on disk, the app tells you instead of pasting a broken path.
 
-## The capture popup
+## The Copy popup
 
-Press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> with something selected in any app. The selection is captured to history and a small receipt appears at your cursor showing what was grabbed: the type, a preview, and buttons to **Pin**, add to **Groups**, **Share**, or **Delete** it right there. To save it, press <kbd>S</kbd> or pick **Saved** in the groups list.
+Press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd>, the default copy shortcut, with something selected in any app. The selection is captured to history and a small receipt appears at your cursor showing what was grabbed: the type, a preview, and buttons to **Pin**, add to **Groups**, **Share**, or **Delete** it right there. To save it, press <kbd>S</kbd> or pick **Saved** in the groups list.
 
 <DocMock>
 	<CapturePopup />
 </DocMock>
 
-It closes on <kbd>Esc</kbd>, when you click elsewhere, or with the close button. Its keys are in the [shortcuts reference](/docs/shortcuts/#inside-the-capture-popup).
+It closes on <kbd>Esc</kbd>, when you click elsewhere, or with the close button. Its keys are in the [shortcuts reference](/docs/shortcuts/#inside-the-copy-popup).
 
 Plain <kbd>Ctrl</kbd>+<kbd>C</kbd> still captures to history too, just without the receipt.
 
+## How to change the popup shortcuts
+
+This guide shows you how to pick your own keys for the copy shortcut or the quick paste shortcut.
+
+1. Open **Settings** and go to the **Popups** section, under **General**.
+2. Click the keys next to **Copy shortcut** or **Quick paste shortcut**. They change to `Press keys`.
+3. Press the new combination, for example <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>V</kbd>. The row shows the new keys, and the shortcut works at once.
+
+To stop without changing anything, press <kbd>Esc</kbd> or click somewhere else. To go back to the default, click **Reset** next to the keys.
+
+If the app refuses the combination, a message under the section says why, and the old shortcut stays. The fix for each message is in [Troubleshooting](/docs/troubleshooting/#changing-shortcuts), and the rules are in the [Shortcuts reference](/docs/shortcuts/#popup-shortcut-rules).
+
+Shortcuts are set per device and do not sync, so set them on each computer. On Linux with Wayland, the keys come from your compositor instead; change them there, as in [How to set up hotkeys on Wayland](/docs/linux/#how-to-set-up-hotkeys-on-wayland).
+
+## How to turn a popup off
+
+Both switches are in **Settings**, under **Popups**.
+
+- **To capture without the receipt,** turn off **Copy popup**. The copy shortcut still saves the selection to history; it just shows nothing.
+- **To give the quick paste keys back to other apps,** turn off **Quick paste popup**. The app stops listening for the quick paste shortcut, so the app you are in gets those keys, for example paste in a terminal or paste without formatting in a browser. The **Quick paste shortcut** row is greyed out until you turn the popup back on.
+
 ## Behavior details
 
-- Both popups are toggles: the same hotkey closes them.
+- Both popups are toggles: the same shortcut closes them.
 - **Copy without pasting** leaves the paste popup open. Turn off *Keep paste popup open after copying* in [Settings](/docs/settings/) to close it instead.
 - Drag either popup by its header to move it where you want.
 - Popups stay on top, skip the taskbar, and are clamped to your monitor's work area, so they never open half off-screen.

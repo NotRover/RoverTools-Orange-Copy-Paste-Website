@@ -47,6 +47,13 @@ The built-in hotkeys rely on X11, so on a Wayland desktop they only fire while a
    - **KDE Plasma:** System Settings, then Shortcuts, then **Add New**, then **Command or Script**. Add one per command.
 3. Press your paste key with the app running. The quick-paste popup should open.
 
+The **Copy shortcut** and **Quick paste shortcut** you set in Settings, under **Popups**, do not change these bindings. To use other keys, change the binding in your compositor. The two popup switches there still apply:
+
+- With **Quick paste popup** off, `--trigger paste` does nothing.
+- With **Copy popup** off, `--trigger copy` still saves the selection to history, without the popup.
+
+On X11, the shortcuts in Settings work as they do on Windows.
+
 ## What Linux leaves out
 
 The Linux app has no startup notice and no copy and paste popup in the corner. Those are small floating windows, and not every Linux desktop lets an app place them. Their settings are hidden on Linux, along with **Install updates automatically**, which runs from the startup notice:

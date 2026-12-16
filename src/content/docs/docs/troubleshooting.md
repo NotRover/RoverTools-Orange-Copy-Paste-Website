@@ -7,7 +7,11 @@ Find the message you saw, or the problem you have, and follow the fix. Messages 
 
 ## Copying and pasting
 
-**Pressing <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> does nothing.** Check that the app is running: its icon should be in the system tray. On a Mac the hotkey is <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> and the icon is in the menu bar. On Linux with Wayland, the built-in hotkeys do not work; follow [How to set up hotkeys on Wayland](/docs/linux/#how-to-set-up-hotkeys-on-wayland).
+**Pressing <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> does nothing.** Check that the app is running: its icon should be in the system tray. On a Mac the default is <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> and the icon is in the menu bar. Then open Settings and look under **Popups**: if **Quick paste popup** is off, turn it on, and if **Quick paste shortcut** shows other keys, press those. On Linux with Wayland, the built-in shortcuts do not work; follow [How to set up hotkeys on Wayland](/docs/linux/#how-to-set-up-hotkeys-on-wayland).
+
+**The copy shortcut saves to history, but no popup appears.** Either **Copy popup** is off in Settings, under **Popups**, so turn it on, or what you selected is already the newest entry in your history. Copying it again changes nothing, so there is nothing to show.
+
+**My custom shortcut is back to the default after a restart.** Another app took your combination before Orange Copy Paste started, so the app used the default for this run. It tries your combination again at the next start. Close the other app or change its shortcut, then restart Orange Copy Paste, or pick another combination under **Popups** in Settings.
 
 **The paste popup opens, but nothing is pasted (Mac).** The app needs the Accessibility permission to press Cmd+V for you. Turn it on under **System Settings**, then **Privacy & Security**, then **Accessibility**. See [First launch](/docs/macos/#first-launch).
 
@@ -22,6 +26,20 @@ Find the message you saw, or the problem you have, and follow the fix. Messages 
 **`Too large for history`: "Not added to history."** What you copied is over 4 MB. It is still on your system clipboard, so pasting works; it just is not kept in history.
 
 **"You can pin up to 10 items. Unpin one first."** Unpin one, or use **Saved** instead, which has no limit. See [Concepts](/docs/concepts/#your-clipboard).
+
+## Changing shortcuts
+
+These messages appear under **Popups** in Settings when the app refuses a new copy or quick paste shortcut. Your old shortcut stays in each case. The keys in the message are the ones you pressed; the examples below use made-up ones. The full rules are in [Popup shortcut rules](/docs/shortcuts/#popup-shortcut-rules).
+
+**"Ctrl+Alt+V is taken by another app. Pick another."** Another app on this computer already uses that combination. Pick a different one, or change the shortcut in the other app and try again.
+
+**"A shortcut needs Ctrl, Alt or Win."** On a Mac: **"A shortcut needs Cmd, Ctrl or Option."** You pressed a key with only <kbd>Shift</kbd>, or with no modifier, which would fire while you type. Hold one of the named keys as well, for example <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd>.
+
+**"Ctrl+X is your system's copy, cut or paste key."** <kbd>Ctrl</kbd>+<kbd>C</kbd>, <kbd>Ctrl</kbd>+<kbd>X</kbd> and <kbd>Ctrl</kbd>+<kbd>V</kbd> (<kbd>Cmd</kbd> on a Mac) stay with your system, and the copy shortcut presses <kbd>Ctrl</kbd>+<kbd>C</kbd> itself to grab the selection. Add another modifier, for example <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>X</kbd>.
+
+**"Ctrl+Shift+V is already the quick paste shortcut."** Or **"... is already the copy shortcut."** The two popups cannot share a combination. Pick another one, or change the other popup's shortcut first.
+
+**"That key can't be used in a shortcut."** The key you pressed cannot be part of a global shortcut. Use a letter, a digit or a function key instead.
 
 ## Missing history
 
@@ -98,7 +116,7 @@ Entries that never reached the cloud and were cleared by an older version cannot
 
 **"items are waiting to sync"** This computer is set to **Manual**, so new items only upload when you choose. Upload them with **Upload to cloud**, or switch to another mode under **Automatic syncing**. See [Sync modes](/docs/cloud-sync/#sync-modes).
 
-**My settings changed on every device after I signed in on a new PC.** Older versions sent the new PC's settings over your account's, so its defaults reached your other devices. Update the app, then set your theme, layout and other synced settings again on one device. See [Which settings sync](/docs/settings/#which-settings-sync).
+**My settings changed on every device after I signed in on a new PC.** Older versions sent the new PC's settings over your account's, so its defaults reached your other devices. Update the app on every device. Settings now stay on each device, except your groups and space send rules, so set the theme, layout and anything else again on each device where it changed. See [Which settings sync](/docs/settings/#which-settings-sync).
 
 **The sync status shows "Offline".** The app cannot reach the server. Changes queue on this computer and upload in order when you are back online.
 
@@ -130,4 +148,4 @@ Entries that never reached the cloud and were cleared by an older version cannot
 
 **Updates never install on their own.** Automatic installs happen on the splash screen, so **Show splash screen on startup** has to be on, and a version you skipped is never installed automatically. Linux has no splash screen, so it never installs on its own; install from the update banner. See [Updates](/docs/updates/).
 
-**My theme, layouts, filters or groups reset after updating (Windows).** Updating from version 0.3.7 or older to any version from 0.3.8 to 0.4.2 reset them. Update to the latest version. If you are signed in, it brings back your [synced settings](/docs/settings/#which-settings-sync) from your account when it starts, unless the reset already reached your account. Set anything that is still reset again. Your history and notes filters and the notes layout and sort order do not sync, so set those on each PC.
+**My theme, layouts, filters or groups reset after updating (Windows).** Updating from version 0.3.7 or older to any version from 0.3.8 to 0.4.2 reset them. Update to the latest version. If you are signed in, it brings back your groups and their colors from your account when it starts, unless the reset already reached your account. Set anything that is still reset again on each PC: the theme, layouts and filters do not sync. See [Which settings sync](/docs/settings/#which-settings-sync).

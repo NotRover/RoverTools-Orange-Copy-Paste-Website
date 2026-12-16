@@ -32,7 +32,7 @@ Updates from inside the app never trigger this. It only applies to a file you do
 
 ## What differs from Windows
 
-- **Cmd instead of Ctrl.** The global hotkeys are <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> for quick paste and <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> for capture, and every other shortcut swaps Ctrl for Cmd and Alt for Option. The [Shortcuts reference](/docs/shortcuts/) lists them.
+- **Cmd instead of Ctrl.** The global shortcuts are <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> for quick paste and <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> for capture by default, and every other shortcut swaps Ctrl for Cmd and Alt for Option. You can change the two popup shortcuts in Settings, under **Popups**; on a Mac a new one needs <kbd>Cmd</kbd>, <kbd>Ctrl</kbd> or <kbd>Option</kbd>. The [Shortcuts reference](/docs/shortcuts/) lists them all.
 - **No Dock icon.** The app lives in the menu bar, like it lives in the system tray on Windows. Click the orange icon to open the window. It is not in the Cmd+Tab switcher.
 - **The window hides when a popup closes with nothing else open.** That is how focus goes back to the app you were in, so the paste lands there.
 - **Run on startup** uses a Login Item under your account. Turn it on in Settings as on Windows.
