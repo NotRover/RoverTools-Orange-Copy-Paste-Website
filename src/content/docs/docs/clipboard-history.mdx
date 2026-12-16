@@ -1,6 +1,6 @@
 ---
 title: Clipboard history
-description: Capture, pin, save, group, search and filter everything you copy.
+description: Capture, pin, save, hide, group, search and filter everything you copy.
 ---
 
 import DocMock from '../../../components/docs/DocMock.astro';
@@ -9,7 +9,7 @@ import GroupManager from '../../../components/landing/GroupManager.astro';
 import FilterCard from '../../../components/landing/FilterCard.astro';
 import BulkBar from '../../../components/landing/BulkBar.astro';
 
-Everything you copy lands in a searchable history with no entry limit, and by default it stays when the app or your PC restarts. This page covers what gets captured, the limits, pinning and saving, groups, search and filters, and acting on many entries at once.
+Everything you copy lands in a searchable history with no entry limit, and by default it stays when the app or your PC restarts. This page covers what gets captured, the limits, pinning and saving, secrets, groups, search and filters, and acting on many entries at once.
 
 <DocMock scale={0.6}>
 	<HistoryShot />
@@ -40,6 +40,21 @@ These are two different promises:
 
 **Clear history** keeps everything pinned or saved. **Auto-save copied entries** is on by default and adds every new capture to Saved, so while it is on, **Clear history** removes only entries captured while it was off. To have **Clear history** remove new entries, turn off **Auto-save copied entries** in [Settings](/docs/settings/#history). Entries it already saved stay Saved.
 
+## Secrets
+
+A secret is a text entry shown as dots, such as a password or an API key. It works like any other entry: you copy, paste, pin and sync it without showing it.
+
+- **Mark one:** right-click a text entry and choose **Mark as secret**, or press <kbd>K</kbd> in the [Copy popup](/docs/quick-paste/#the-copy-popup). **Not a secret** in the same menu turns it back.
+- **See it:** click **Show** on the card, and **Hide** to cover it again. Hold **Show** to look only while the button is down. In the paste popup, hold <kbd>Alt</kbd> to see the selected row.
+- **Password managers:** a copy your password manager marks as private is kept as a secret. To leave these copies out of your history instead, turn off **Keep password manager copies** in [Settings](/docs/settings/#history).
+- **Known keys:** a long token of a known kind, such as a GitHub or Stripe key, shows its kind, its prefix and its last four characters, so you can tell two apart without showing them.
+- **Search** finds a secret by its label or its kind, never by its text. The **Secrets** quick filter lists only secrets.
+- **Sharing:** **Share new items out** never sends a secret on its own. You can still share one by hand, after you confirm; everyone in that space can then show it.
+- **Copying out:** when the app puts a secret on your clipboard, it asks the system to keep it out of clipboard history and cloud clipboard.
+- **On disk:** the text of a secret is always encrypted on this PC, even with **Encrypt history and notes on this PC** off.
+
+Only text and rich text can be secrets, not images or files.
+
 ## Groups
 
 <DocMock scale={1.25}>
@@ -48,7 +63,7 @@ These are two different promises:
 
 Groups are colored tags you define. Create, rename, recolor and delete them from the Group Manager, or assign them from an entry's right-click menu. A group keeps the same color everywhere (you can override it with the color swatches), and deleting a group gives you a 5 second undo toast.
 
-`Pinned` and `Saved` are system groups; those names are reserved.
+`Pinned`, `Saved` and `Secret` are system groups; those names are reserved.
 
 ## Search and filters
 
@@ -58,7 +73,7 @@ Groups are colored tags you define. Create, rename, recolor and delete them from
 
 Search matches entry content and group names. While the box holds a query it stays highlighted, so a filtered list is never mistaken for your whole history. Filters stack on top:
 
-- **Quick:** Pinned, Saved, and, once you are signed in, Mine or From others.
+- **Quick:** Pinned, Saved, Secrets, and, once you are signed in, Mine or From others.
 - **Type:** text, url, html, image, video, document, file, folder.
 - **Cloud:** once you are signed in, Any, In cloud, or Local. Once you are in a space, the same section also filters by sharing: Any, In a space, Not shared, or one chip per space.
 - **Groups:** any of your groups.
