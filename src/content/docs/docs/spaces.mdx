@@ -45,7 +45,9 @@ A **Space** is a live feed shared between any number of people. Share a clipboar
 
 Invite codes are 8 characters, expire after **72 hours**, and are created once, along with the space. Use **Copy code** or **Copy link** to pass one on, and withdraw email invites you sent.
 
-Each space has an icon on a color, picked for it when it is created. To choose your own, open the space and click its icon at the top of its settings (owner only); every member sees your choice. **Back to automatic** undoes it.
+Each space has an icon and a color, picked for it when it is created. To choose your own from 52 icons and 24 colors, open the space and click its icon at the top of its settings (owner only); every member sees your choice. **Back to automatic** undoes it.
+
+In the list of spaces, the faces on each row are the other members, with a green dot on whoever is online. Hover over them to see everyone's name. A crown marks the spaces you own.
 
 When someone joins, how far back they can read is fixed at that moment. The owner can widen it later: turning on **Share earlier items** opens everything shared before to every current member. Turning it off only affects people who join after that.
 
@@ -69,7 +71,7 @@ When someone joins, how far back they can read is fixed at that moment. The owne
 	<SpaceMembers />
 </DocMock>
 
-The members list shows who is in the space, who is online, and who owns it. Each space has its own key, individually wrapped for every member, so the server never holds a usable key. Any member who has the key can hand it to a newcomer, so you are not stuck waiting for the owner to come online; in the usual case the key arrives with the invite.
+The members list shows who is in the space, who is online, and who owns it (a crown). Each space has its own key, individually wrapped for every member, so the server never holds a usable key. Any member who has the key can hand it to a newcomer, so you are not stuck waiting for the owner to come online; in the usual case the key arrives with the invite.
 
 <Diagram note="The server keeps one locked copy of the space key for each member, and can open none of them.">
 	<Flow

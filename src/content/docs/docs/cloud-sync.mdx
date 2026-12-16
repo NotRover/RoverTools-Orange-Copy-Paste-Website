@@ -20,7 +20,7 @@ Keep your clipboard history and notes in sync on every device. End-to-end encryp
 
 ## How to set up sync
 
-1. Open the **Account & Sync** screen from the sidebar.
+1. Click the person icon at the bottom of the sidebar to open the **Account & Sync** screen.
 2. Create an account:
    - With email: on the **Sign up** tab, enter your email and a password of at least 8 characters, then click **Create account**.
    - With Google: click **Continue with Google** and finish in your browser. Back in the app, you still set a password under **Set your password**. That password is your encryption secret, and it never leaves your device.
@@ -45,6 +45,27 @@ The mode is per device, so a laptop can sync live while a desktop stays manual. 
 
 Spaces are not affected by the mode: what you share to a space goes out right away, and what others share with you always arrives live.
 
+## Connection status
+
+Once you are signed in, your picture (or initials) at the bottom of the sidebar shows the connection as a colored ring:
+
+| Ring | Meaning |
+|---|---|
+| Green | Connected. Changes arrive as they happen. |
+| Blue, pulsing | Syncing right now. |
+| Amber | The app can't reach the sync server. |
+
+Hover over it to see:
+
+- Your devices, this PC first. Each online device shows how long its requests take to reach the sync server, in milliseconds: green bars under 150 ms, amber under 400 ms, red anything slower. The figure is each device's link to the server, not a direct link between your devices. A device that has just connected shows **Online** until its first figure comes in, which can take a few minutes.
+- When this PC last synced, and how many changes are waiting to upload.
+- When each offline device was last seen.
+- How much of your account's cloud space you use, as a percentage: items, and images and files. A bar turns amber at 85%. Hover over a bar for the exact figures.
+
+Click it to open the **Account & Sync** screen.
+
+If the server stays out of reach for more than a few seconds, an amber bar appears under the title bar. Your changes are kept on this PC and upload once the connection is back. Click **Retry** to try again right away, or the X to hide the bar until the connection changes.
+
 ## What syncs
 
 Clipboard entries, notes, your groups and their colors, and each space's send rule. Every other setting stays on each computer; see [Which settings sync](/docs/settings/#which-settings-sync).
@@ -53,7 +74,7 @@ Clipboard entries, notes, your groups and their colors, and each space's send ru
 
 This guide shows you how to download to this PC anything your account holds that is missing here, such as your history on a new PC, or after a restart that cleared it. Only items that reached the cloud can come back. An entry this PC never synced is not in your account.
 
-1. Open the **Account & Sync** screen. You need to be signed in.
+1. Click your picture at the bottom of the sidebar to open the **Account & Sync** screen. You need to be signed in.
 2. Under **Cloud sync**, find the **Restore from cloud** card and click **Restore**. The button reads **Restoring...** while it runs.
 3. Read the result, which replaces the card's description:
    - "Restored 1,445 items." Everything missing is back.
