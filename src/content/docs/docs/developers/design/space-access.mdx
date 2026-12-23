@@ -93,7 +93,8 @@ Kept so nobody re-proposes them.
 - A rekey is forward-looking: anything a member already pulled stays readable to them.
 - Spaces are end-to-end encrypted against a **passive** server. A recipient computes its shared
   secret against a public key the server returned, unpinned, so an active malicious server could
-  substitute one it owns. Out of scope here, but it bounds what any of this can promise.
+  substitute one it owns. Out of scope here. [Signed
+  sharing](/docs/developers/design/sync-and-signed-sharing) is the decision that addresses it.
 - **Superseded:** this decision deliberately left joining alone, so a leaked code still admitted
   strangers. [Join approval](/docs/developers/design/space-join-approval) is the decision that
   changed it.

@@ -154,6 +154,7 @@ export default defineConfig({
 								{ label: 'Bug fix history', slug: 'docs/developers/reference/bugfix-history' },
 								{ label: 'Space key handover', slug: 'docs/developers/design/space-access' },
 								{ label: 'Join approval', slug: 'docs/developers/design/space-join-approval' },
+								{ label: 'Sync and signed sharing', slug: 'docs/developers/design/sync-and-signed-sharing' },
 							],
 						},
 					],
