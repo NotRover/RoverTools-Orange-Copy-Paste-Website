@@ -43,4 +43,6 @@ The app uses a small set of words on its screens and in these docs. This page sa
 
 **Space key.** Each space has its own key, which is what lets members read its items. The app hands it to new members for you. When a member is removed, the space gets a new key.
 
+**Security code.** A code of 60 digits that two members of a space compare to be sure nobody is posing as one of them. See [Check who you are sharing with](/docs/spaces/#check-who-you-are-sharing-with).
+
 **Mine and From others.** Filters in your history. **Mine** is what you copied yourself, on any of your devices; **From others** is what other people shared into your spaces.

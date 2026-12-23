@@ -63,7 +63,7 @@ Entries that never reached the cloud and were cleared by an older version cannot
 
 ## Signing in
 
-**"That email and password do not match an account."** Check the email and password. If you forgot the password, see [How to reset a forgotten password](/docs/cloud-sync/#how-to-reset-a-forgotten-password).
+**"That email and password do not match an account."** Check the email and password. If you forgot the password, see [How to reset a forgotten password](/docs/cloud-sync/#how-to-reset-a-forgotten-password). If you are sure it is right and have not signed in for a long time, reset it as well: accounts from old versions of the app need that once.
 
 **"Confirm your email first. The link is in your inbox."** Open the confirmation email from sign-up, click the link, then sign in on the **Sign in** tab.
 
@@ -105,12 +105,21 @@ Entries that never reached the cloud and were cleared by an older version cannot
 
 | Reason | What to do |
 |---|---|
-| "is over the 5 MB limit for synced files" or "images" | Nothing. Items over 5 MB stay on this computer. |
-| "is over the 384 KB limit for one synced item" | Nothing. Very long text stays on this computer. |
-| "Cloud storage is full" or "Your account is full" | Remove synced images or files to free space, then **Try again**. |
-| "You were not signed in when this ... was copied." | Sign in, then choose **Upload to cloud** on the item. |
-| "Image upload failed" or "File upload failed" | Check your connection, then **Try again**. |
+| "Over the size limit for synced images and files." | Nothing. Items over 5 MB stay on this computer. |
+| "Too big to sync." | Nothing. Very long text stays on this computer. |
+| "Cloud storage is full." | Remove synced images or files to free space, then **Try again**. |
+| "Your account is full." | Remove some synced items to make room, then **Try again**. |
+| "The file could not be read." | It may have been moved or deleted. Copy it again. |
+| "The server could not find the uploaded file." | Click **Try again**. |
+| "You are no longer in a space this item is shared in." | Stop sharing the item there, then **Try again**. |
 | "Only the member who wrote this can change it in the space." | Nothing. Only the author can edit an item in a space. |
+| "Update the app to sync this item." | [Update the app](/docs/updates/), then **Try again**. |
+| "The server refused this item." | Click **Try again**. If it comes back, [open an issue](https://github.com/NotRover/RoverTools-Orange-Copy-Paste-App/issues). |
+| "The server refused to delete this item." | It is still in the cloud. Click **Try again**. |
+
+**A note named "(conflicting copy)" appeared.** You changed the same note on two devices before they synced. The copy holds the text from this computer. Copy over what you want to keep, then delete it. See [Offline and conflicts](/docs/cloud-sync/#offline-and-conflicts).
+
+**"This account is suspended, so nothing syncs. Your items are still on this device."** Whoever runs the sync server has paused your account. Your history and notes keep working on this computer. For the server the app comes with, [open an issue](https://github.com/NotRover/RoverTools-Orange-Copy-Paste-App/issues) to ask why, and leave your email address out of it. For any other server, ask whoever runs it.
 
 **"Storage is 90% full"** (or more). Images and files stop syncing when storage is full. Delete synced images you no longer need, or use **Remove from cloud** to keep them on this computer only. See [Files, images and folders](/docs/cloud-sync/#files-images-and-folders).
 
@@ -118,7 +127,7 @@ Entries that never reached the cloud and were cleared by an older version cannot
 
 **My settings changed on every device after I signed in on a new PC.** Older versions sent the new PC's settings over your account's, so its defaults reached your other devices. Update the app on every device. Settings now stay on each device, except your groups and space send rules, so set the theme, layout and anything else again on each device where it changed. See [Which settings sync](/docs/settings/#which-settings-sync).
 
-**The sync status shows "Offline".** The app cannot reach the server. Changes queue on this computer and upload in order when you are back online.
+**The sync status shows "Offline".** The app cannot reach the server. Changes wait on this computer and upload when you are back online.
 
 ## Saving on this computer
 
@@ -141,6 +150,8 @@ Entries that never reached the cloud and were cleared by an older version cannot
 **"Waiting for this space's key"** You are in the space, but no member has sent you its key yet. It arrives on its own once any member with the key opens the app. You do not need to rejoin.
 
 **"The key sent for ... does not match the one its owner published, so it was not used."** The app refused a key that did not match the owner's published fingerprint. Ask the space owner to check the space; the feed stays unreadable until a correct key arrives.
+
+**"The security code of ... changed"** The person reset their account, or someone is posing as them. Call them and [compare the new code](/docs/spaces/#check-who-you-are-sharing-with). Until you confirm it, they get no new keys from you.
 
 ## Updates
 

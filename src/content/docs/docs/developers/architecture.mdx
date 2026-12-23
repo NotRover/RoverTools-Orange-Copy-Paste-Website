@@ -56,7 +56,7 @@ delivery goes through Redis pub/sub.
 			{ t: 'v', row: 2, col: 5 },
 			{ t: 'k', row: 3, col: 1, name: '6. Live changes', st: 'WebSocket' },
 			{ t: 'e', row: 3, col: 2, back: true },
-			{ t: 'k', row: 3, col: 3, name: '5. Push and pull', st: 'last write wins' },
+			{ t: 'k', row: 3, col: 3, name: '5. Push and pull', st: 'merge if both changed' },
 			{ t: 'e', row: 3, col: 4, back: true },
 			{ t: 'k', row: 3, col: 5, name: '4. Register device', st: 'key, device copy' },
 		]}
@@ -72,7 +72,9 @@ delivery goes through Redis pub/sub.
    Master Key in memory. A wrong password is simply a failed decryption.
 4. It registers the device, publishes the device's public key, and stores a copy of the master
    key wrapped for that device, so the device can open it again later without the password.
-5. Entries are encrypted locally, pushed, and pulled. Merges are last-write-wins on `updated_at`.
+5. Entries are encrypted locally, pushed, and pulled. A push names the version it started from.
+   If the server holds a newer one, it returns that, and the client merges the two and pushes
+   again. The server cannot merge, because it cannot read either copy.
 6. The WebSocket streams live changes from other devices and space members.
 
 <Diagram note="Replicas share nothing in memory. A change reaches a socket on another replica through Redis.">
@@ -95,10 +97,21 @@ delivery goes through Redis pub/sub.
 
 The keys and what each one protects are explained in the [technical security model](/docs/developers/security/).
 
-Deletes travel as tombstones (a push carrying a deletion marker, not a delete request), and a
-tombstone wins a conflict. Sharing is one primitive, the **Space**: persistent, multi-member,
+Deletes travel as tombstones (a push carrying a deletion marker, not a delete request). The
+server takes a deletion over any stored version; a note edited elsewhere at the same time is
+sent again by the device that edited it. The server forgets a tombstone once every device has
+seen it, and a device away for longer compares what it has with the account when it returns.
+Sharing is one primitive, the **Space**: persistent, multi-member,
 with a random space key distributed to members by wrapping it for each member's X25519 public
 key.
+
+## Following one action
+
+Each action gets a random trace id on the device where it starts. The id travels with the push
+and the live update, and comes back in the confirmation from each device that received the item.
+The server keeps one row per action and one per receiving device, for a limited time, so an
+operator can see where an item stopped. Neither holds content, names or keys. What is kept and
+for how long is on the [Security model](/docs/security/#what-the-server-can-see) page.
 
 ## Where the contract lives
 
