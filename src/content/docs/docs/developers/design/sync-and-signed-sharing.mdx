@@ -7,7 +7,8 @@ description: Decision record for the sync rebuild and for signed sharing, and wh
 what was rejected. The specification lives in the repos that own it, linked below.
 
 Signed sharing is in the app and the server, and off until a server turns on `v3_enabled`. The
-rest applies to everyone.
+rest applies to everyone. The old encryption format is still accepted: refusing it for good, and
+removing it, is not done yet.
 
 ## The problem it solved
 
@@ -18,8 +19,8 @@ spaces. A change the server refused disappeared without a message.
 **Nobody could see where an item stopped.** No id linked a copy on one device to its save on the
 server and its arrival on another.
 
-**The server had to be trusted about people.** Public keys and member lists came from the server.
-That protects against a server that only reads, and not against one that lies. The
+**The server had to be trusted about people.** Public keys and member lists came from the server,
+and still do while signed sharing is off. That protects against a server that only reads, and not against one that lies. The
 [2026 ETH Zurich study of password managers](https://www.usenix.org/conference/usenixsecurity26/presentation/scarlata)
 showed that this gap matters in practice.
 
@@ -29,16 +30,16 @@ No algorithm in use was broken, so AES-256-GCM and Argon2id stayed.
 
 | Decision | Why |
 |---|---|
-| The server numbers every change in one order, as the last step of the save | A pull can never step past a change that was saved late |
+| The server numbers every change in one order, and the next number waits until the last one is saved | A pull can never step past a change that was saved late |
 | An edit names the version it started from | The app can merge two edits. Two clocks cannot say which one is right |
 | When both devices changed a note's text, both versions are kept | The app cannot know which one the user wants |
 | The outbox stores "this item needs sending", not the encrypted bytes | Content, spaces and keys are read when it is sent, so a retry is never out of date |
 | One database call for each push | It holds the ordering lock only briefly, and distance to the database costs one round trip |
 | Every action has a trace id, and every device confirms what it received | "Sent to 3, applied by 2" is an answer, not a search |
-| Deleted items are removed once every device has seen the deletion | Nothing grows forever, and a device that was away compares what it has with the account |
+| A deleted item's record is removed once every device has seen the deletion. A device silent for 180 days is not waited for | Nothing grows forever, and a device that was away compares what it has with the account |
 | Members keep the space key until the owner replaces it | Nobody is locked out because the owner is offline |
 | Limits and switches live in the database, security rules in the app | An operator can tune the service. A server can never weaken the encryption |
-| Authors sign items, and owners sign member lists | Each app can check who wrote an item and who is in a space |
+| With signed sharing, authors sign items, owners sign member lists, and whoever lets a person in signs the approval | Each app can check who wrote an item and who is in a space |
 | Each app remembers a person's keys, and two people can compare a security code | A changed identity is noticed and has to be confirmed |
 | Space keys are handed over with X25519 and ML-KEM-768 together, as X-Wing | It stays safe if either one is broken |
 
@@ -58,7 +59,8 @@ Kept so nobody re-proposes them.
   can wait. The format number leaves room for it.
 - **A public log of keys.** Stronger than remembering keys, but it needs an independent operator.
 - **Keeping both formats for good.** The same study found that support for old formats was a main
-  source of attacks. An account moves once and does not go back.
+  source of attacks. An account moves once, by itself, when the server turns signed sharing on, and
+  does not go back. After that, its apps and the server refuse its items in the old format.
 
 **Sync**
 
