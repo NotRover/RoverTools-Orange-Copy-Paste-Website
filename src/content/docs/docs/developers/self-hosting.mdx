@@ -85,12 +85,30 @@ AWS_REGION=auto
 
 # App
 APP_CORS_ORIGINS=tauri://localhost,http://localhost:1420
-DEFAULT_BLOB_QUOTA_BYTES=52428800   # 50 MB per user
-ADMIN_API_KEY=                      # blank disables the admin endpoints
+ADMIN_API_KEY=                      # for machines; blank turns the key off
 ```
 
 `APP_CORS_ORIGINS` must include the app's origin, which is `tauri://localhost` by default. Leave
-`ADMIN_API_KEY` blank unless you need the admin endpoints; blank makes them return 503.
+`ADMIN_API_KEY` blank unless a machine has to read the metrics. Named admins work without it.
+
+### Limits and other settings
+
+Limits, rates, retention and feature switches are operating settings. They live in the database
+and change while the server runs, through the admin API. A setting you also put in `.env` is
+locked to that value, and the API refuses to change it. The ones you are most likely to want:
+
+| Setting | Default | What it limits |
+|---|---|---|
+| `default_blob_quota_bytes` | 50 MB | Images and files for one account |
+| `max_entries_per_user` | 3,000 | Synced items for one account |
+| `trace_action_days` | 14 | Days the history of sync actions is kept |
+| `trace_delivery_days` | 3 | Days the record of receiving devices is kept |
+
+If you change the last two, tell your users: the [security model](/docs/security/#what-the-server-can-see)
+states the defaults.
+
+Named admins sign in through Supabase with two factors, and what each one changes is recorded.
+How to create the first one is in `docs/DEPLOY.md`, under "Ongoing operations".
 
 ## Run
 
@@ -114,9 +132,10 @@ curl http://localhost:8000/internal/healthz
 ```
 
 Migrations are never applied automatically by the deploy: a merged migration has not reached the
-database until someone runs it. Apply them deliberately after deploying new code.
+database until someone runs it. Apply it before you deploy the code that needs it, or requests
+fail until you do.
 
-<Diagram note="A deploy ships code, not schema. Until you apply the migration, routes that need it fail.">
+<Diagram note="A deploy ships code, not schema. If the migration is not applied, routes that need it fail.">
 	<Flow
 		cols="5rem minmax(0,1fr) 5.5rem minmax(0,1fr) 5.5rem minmax(0,1fr)"
 		pieces={[

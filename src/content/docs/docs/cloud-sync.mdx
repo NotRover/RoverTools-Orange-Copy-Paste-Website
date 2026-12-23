@@ -57,7 +57,7 @@ Once you are signed in, your picture (or initials) at the bottom of the sidebar 
 
 Hover over it to see:
 
-- Your devices, this PC first. Each online device shows how long its requests take to reach the sync server, in milliseconds: green bars under 150 ms, amber under 400 ms, red anything slower. The figure is each device's link to the server, not a direct link between your devices. A device that has just connected shows **Online** until its first figure comes in, which can take a few minutes.
+- Your devices, this PC first. Each online device shows how long its requests take to reach the sync server, in milliseconds: green bars under 250 ms, amber under 400 ms, red anything slower. The figure is each device's link to the server, not a direct link between your devices. A device that has just connected shows **Online** until its first figure comes in, which can take a few minutes.
 - When this PC last synced, and how many changes are waiting to upload.
 - When each offline device was last seen.
 - How much of your account's cloud space you use, as a percentage: items, and images and files. A bar turns amber at 85%. Hover over a bar for the exact figures.
@@ -82,7 +82,7 @@ This guide shows you how to download to this PC anything your account holds that
    - "2 items are downloading." Only images or files were missing, and they appear as each download finishes.
    - "Nothing to restore." This PC already has everything your account holds.
 
-Deleted items stay deleted. A restore never brings back something you deleted, on this PC or on another device. If the line shows an error instead, see [Missing history](/docs/troubleshooting/#missing-history).
+Deleted items stay deleted. A restore never brings back something you deleted, on this PC or on another device. A PC that was off for months removes what you deleted meanwhile when it next connects. If you edited one of those notes on it, your text is kept as a new note. If the line shows an error instead, see [Missing history](/docs/troubleshooting/#missing-history).
 
 ### When restore runs on its own
 
@@ -108,7 +108,7 @@ Two more ceilings keep an account bounded, and the app leaves anything past them
 - A single entry's text is capped at about **384 KB**. A larger clip stays local.
 - Up to **3,000 items** sync per account. Beyond that, new items stay local until you make room.
 
-The Account screen shows your storage, a separate synced-item count, per-type breakdowns, and a cloud view of everything stored. When something will not fit, it lands in a *not synced* list grouped by reason, with **Try again** once you have space.
+The Account screen shows your storage, a separate synced-item count, per-type breakdowns, and a cloud view of everything stored. When something does not sync, it lands in a *not synced* list grouped by reason, and its card is marked. The list stays after a restart. Fix the reason, then click **Try again**. What each reason means is in [Sync and storage](/docs/troubleshooting/#sync-and-storage).
 
 ## Devices
 
@@ -136,7 +136,18 @@ An item you delete while you are signed out leaves this PC only. It stays in the
 
 ## Offline and conflicts
 
-Offline changes queue locally and drain in order when you reconnect. Conflicts resolve to the most recent edit. A delete you make offline is queued like any other change and reaches your other devices once you are back online.
+Changes you make offline, deletes included, wait on this computer and upload when you reconnect. Each item is sent as it is at that moment, so one you shared and then took out again is never sent to the space.
+
+When two of your devices change the same item before they sync, both changes are kept where they can be:
+
+| What changed | What you get |
+|---|---|
+| Different things, such as a pin on one device and a group on the other | Both changes. |
+| The text or title of the same note, on both | The version that reached the cloud first stays in the note. Yours becomes a new note with "(conflicting copy)" after its title, outside every space. |
+| A note edited on one device and deleted on the other | The note stays. |
+| Any other item changed on one device and deleted on the other | It is deleted. |
+
+After a conflict, open both notes, copy over what you want to keep, and delete the copy.
 
 ## How to reset a forgotten password
 

@@ -1,0 +1,102 @@
+---
+title: "Design: Reliable sync and signed sharing"
+description: Decision record for the sync rebuild and for signed sharing, and what was rejected.
+---
+
+**Decision record, December 2026.** This is why sync was rebuilt, why signed sharing exists, and
+what was rejected. The specification lives in the repos that own it, linked below.
+
+Signed sharing is in the app and the server, and off until a server turns on `v3_enabled`. The
+rest applies to everyone. The old encryption format is still accepted: refusing it for good, and
+removing it, is not done yet.
+
+## The problem it solved
+
+**Work could be lost.** Two devices that edited one note while offline kept only one of the edits.
+The send queue held finished ciphertext, so a retry could send old content to an old list of
+spaces. A change the server refused disappeared without a message.
+
+**Nobody could see where an item stopped.** No id linked a copy on one device to its save on the
+server and its arrival on another.
+
+**The server had to be trusted about people.** Public keys and member lists came from the server,
+and still do while signed sharing is off. That protects against a server that only reads, and not against one that lies. The
+[2026 ETH Zurich study of password managers](https://www.usenix.org/conference/usenixsecurity26/presentation/scarlata)
+showed that this gap matters in practice.
+
+No algorithm in use was broken, so AES-256-GCM and Argon2id stayed.
+
+## What was decided
+
+| Decision | Why |
+|---|---|
+| The server numbers every change in one order, and the next number waits until the last one is saved | A pull can never step past a change that was saved late |
+| An edit names the version it started from | The app can merge two edits. Two clocks cannot say which one is right |
+| When both devices changed a note's text, both versions are kept | The app cannot know which one the user wants |
+| The outbox stores "this item needs sending", not the encrypted bytes | Content, spaces and keys are read when it is sent, so a retry is never out of date |
+| One database call for each push | It holds the ordering lock only briefly, and distance to the database costs one round trip |
+| Every action has a trace id, and every device confirms what it received | "Sent to 3, applied by 2" is an answer, not a search |
+| A deleted item's record is removed once every device has seen the deletion. A device silent for 180 days is not waited for | Nothing grows forever, and a device that was away compares what it has with the account |
+| Members keep the space key until the owner replaces it | Nobody is locked out because the owner is offline |
+| Limits and switches live in the database, security rules in the app | An operator can tune the service. A server can never weaken the encryption |
+| With signed sharing, authors sign items, owners sign member lists, and whoever lets a person in signs the approval | Each app can check who wrote an item and who is in a space |
+| Each app remembers a person's keys, and two people can compare a security code | A changed identity is noticed and has to be confirmed |
+| Space keys are handed over with X25519 and ML-KEM-768 together, as X-Wing | It stays safe if either one is broken |
+
+## Considered and dropped
+
+Kept so nobody re-proposes them.
+
+**Encryption**
+
+- **MLS (RFC 9420).** It is the standard for group messaging, and is built so that new members
+  cannot read old messages. Spaces offer their history on purpose. It also needs ordered
+  handshakes between devices that are often offline.
+- **ML-KEM alone.** If the newer algorithm fails, everything fails.
+- **The TLS way of joining the two secrets ([RFC 10024](https://www.rfc-editor.org/rfc/rfc10024.html)),
+  for stored keys.** It relies on the TLS handshake for part of its security. X-Wing works on its own.
+- **Post-quantum signatures now.** A recorded signature cannot be forged backwards in time, so this
+  can wait. The format number leaves room for it.
+- **A public log of keys.** Stronger than remembering keys, but it needs an independent operator.
+- **Keeping both formats for good.** The same study found that support for old formats was a main
+  source of attacks. An account moves once, by itself, when the server turns signed sharing on, and
+  does not go back. After that, its apps and the server refuse its items in the old format.
+
+**Sync**
+
+- **Sending live updates before the save finishes.** Faster by one database call, but a device could
+  show an item that was never saved.
+- **Remembering live updates that failed to go out.** It needs another table and a second way for an
+  item to arrive. The server asks the devices to pull instead, which is complete by design.
+
+**Running the service**
+
+- **A hosted tracing or analytics service.** Less to build, but it would send users' activity to
+  another company.
+- **Making everything configurable.** Each setting is one more state to test. Only values an operator
+  has a reason to change are settings.
+- **A "paid" flag on each account.** A second plan, or a gift, would need new code in every check.
+  An account has a plan instead, and can have limits of its own.
+- **The plan inside the sign-in token.** An upgrade would not show until the token is renewed.
+
+## What stays true
+
+- A server can still withhold changes, or show a brand-new device an old state.
+- The server still sees who shares with whom, item sizes and times. It also keeps a
+  [short history of sync actions](/docs/security/#what-the-server-can-see).
+- Remembering keys trusts the first ones seen. Only comparing security codes closes that gap.
+- Someone removed from a space keeps what they already received. New items use the old key until the
+  owner's app next runs, but the server stops serving that person at once.
+- X-Wing is still an IETF draft. The library passes the test vectors of draft 11, and the wrapped keys
+  can be made again if the draft changes.
+- No outside expert has reviewed this design. The tests imitate a dishonest server.
+
+## Where the behaviour is documented
+
+| What | Where |
+|------|-------|
+| Routes, ordering, tracing, settings, and what format 3 changes from format 2 | [backend `docs/architecture.md`](https://github.com/NotRover/RoverTools-Orange-Copy-Paste-Backend/blob/main/docs/architecture.md), section 7.6 for format 3 |
+| Outbox, merging, and how a device returns after a long absence | [client `docs/architecture.md`](https://github.com/NotRover/RoverTools-Orange-Copy-Paste-App/blob/main/orange-copy-paste-clipboard-app-rust/docs/architecture.md) |
+| The exact bytes of signed objects | [`FORMAT.md`](https://github.com/NotRover/RoverTools-Orange-Copy-Paste-App/blob/main/orange-copy-paste-clipboard-app-rust/src-tauri/src/sync/signed_objects/FORMAT.md) |
+| Who may do what | [`docs/permissions.md`](https://github.com/NotRover/RoverTools-Orange-Copy-Paste-App/blob/main/docs/permissions.md) |
+| How to compare a security code | [Check who you are sharing with](/docs/spaces/#check-who-you-are-sharing-with) |

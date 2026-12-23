@@ -47,6 +47,7 @@ Each encrypted item is also tied to its own ID, so the server cannot swap the en
 - **Your login does not decrypt your data.** The server checks the login key when you sign in, but that key opens nothing. Resetting your password on the server side cannot expose your items.
 - **Sharing does not re-encrypt anything.** Sharing an item into a space locks that item's key once more, for the space. The encrypted content stays as it is.
 - **Removing someone from a space changes its key** for everyone who is left. Older keys are kept so earlier items stay readable to the members.
+- **Members can be checked.** If your server uses signed sharing, each item and each list of members carries a signature that your app checks. You can also [compare a security code](/docs/spaces/#check-who-you-are-sharing-with) with a person, to be sure nobody is between you.
 - **Space keys can be checked.** If the space owner has published a fingerprint of the space key, the app checks every key it receives against it and refuses one that does not match.
 
 ## Recovery
@@ -81,6 +82,7 @@ The server needs some information to route and store your items, and it is not e
 - Your account email and display name, device names, and which devices are online.
 - For each item: whether it is a clipboard entry or a note, its type (text, image, HTML or file), whether it is pinned, its size, when it was created and changed, and which spaces it is in.
 - Space names, icons and colors, who is in each space, and who owns it.
+- A short history of sync: which device sent an item, which devices received it, how long that took, and the reason if it failed. This is what lets us find out why something did not sync. It is kept for 14 days, and the part about receiving devices for 3 days.
 
 It cannot see what an item says, its preview, your group names, your settings, or comments in a space. Those are all encrypted.
 
