@@ -10,3 +10,9 @@
 name = "orange-copy-paste-app"
 compatibility_date = "2026-08-21"
 pages_build_output_dir = "./dist"
+
+# The site's main address, for canonical links and the sitemap. Production only, so
+# previews keep their own address. Cloudflare does not let the dashboard set it while
+# this file exists.
+[env.production.vars]
+SITE_URL = "https://orangecp.notrover.dev"

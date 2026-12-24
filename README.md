@@ -49,7 +49,7 @@ The site is fully static: no adapter, functions or server. Cloudflare Pages buil
 
 Pages installs with Bun from the committed `bun.lock`. `.node-version` pins Node 22, and `wrangler.toml` carries the project name and output folder.
 
-Once a custom domain is attached, set `SITE_URL` to it (for example `https://orange-copy-paste-app.pages.dev`) in the Pages build settings; it is used for canonical links and the sitemap. Without it, a build uses `CF_PAGES_URL`, which is right for previews. Security headers and caching are in `public/_headers`.
+The site's main address is `SITE_URL` in `wrangler.toml`, used for canonical links and the sitemap. It applies to production only; previews use `CF_PAGES_URL`. The Pages dashboard cannot set it while that file exists. Security headers and caching are in `public/_headers`.
 
 ## Related repositories
 

@@ -5,10 +5,9 @@ import sitemap from '@astrojs/sitemap';
 import mdx from '@astrojs/mdx';
 import icon from 'astro-icon';
 
-// Canonical origin, used for canonical links and the sitemap. Set SITE_URL in the
-// Cloudflare project once a custom domain is attached; until then Pages hands the
-// build CF_PAGES_URL, which is the per-deploy host and the right answer for a
-// preview. The literal is the production pages.dev host, for local builds.
+// Canonical origin, used for canonical links and the sitemap. wrangler.toml sets
+// SITE_URL for production. A preview has only CF_PAGES_URL, which is the per-deploy
+// host and the right answer there. The literal is the pages.dev host, for local builds.
 const site =
 	process.env.SITE_URL ?? process.env.CF_PAGES_URL ?? 'https://orange-copy-paste-app.pages.dev';
 
