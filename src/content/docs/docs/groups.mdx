@@ -1,0 +1,125 @@
+---
+title: Groups and sharing
+description: Live shared clipboards between people, end-to-end encrypted.
+---
+
+import DocMock from '../../../components/docs/DocMock.astro';
+import SpacesShot from '../../../components/landing/mocks/SpacesShot.astro';
+import SpaceMembers from '../../../components/landing/mocks/SpaceMembers.astro';
+import Diagram from '../../../components/docs/Diagram.astro';
+import Flow from '../../../components/docs/Flow.astro';
+
+A **group** is a live feed shared between any number of people. Share a clipboard entry or a note into it and every member sees it in seconds. You can be in several groups at once, and one item can be in several groups at once. Everything stays end-to-end encrypted; the server relays ciphertext it cannot read.
+
+{/* Drawn at 1440x830 like the landing's groups shot: three panels and a
+    two-column feed need more than the 920 window gives them. */}
+<DocMock wide scale={0.44} windowWidth={1440} windowHeight={830}>
+	<SpacesShot />
+</DocMock>
+
+## Creating and joining
+
+- **Create:** click **Create** on the Groups screen, type a **Group name**, and click **Create**. You become the group's owner. The checkbox *New members can read earlier items* is on by default and decides whether people who join later see what was shared before them.
+- **Join:** click **Join**, paste into **Paste an invite code or link**, and click **Join**. A code or link raises a **request to join**, not an instant membership, so a forwarded code only lets someone knock. Someone already inside has to let them in. Links open in a browser, so you can send one to a person who does not have the app yet.
+- **Invite by email** (owner only): type an address into **Invite by email** and click **Send**. The person accepts and joins right away, because naming their address is itself the approval. They need an existing account so a key can be prepared for them.
+- **Who can approve** a code or link request is the owner by default. Turn on *Members can approve requests* in the group settings to let any member let people in.
+
+<Diagram note="A code or link only lets someone ask. A person already in the group lets them in, and an email invite counts as that approval.">
+	<Flow
+		cols="5.5rem minmax(0,1fr) 5.5rem minmax(0,1fr) 7rem minmax(0,1fr)"
+		rows="auto 0.8rem auto"
+		pieces={[
+			{ t: 'lane', row: 1, label: 'Code or link' },
+			{ t: 'k', row: 1, col: 2, name: 'Request to join', st: 'code pasted' },
+			{ t: 'e', row: 1, col: 3, label: 'waits for' },
+			{ t: 'k', row: 1, col: 4, name: 'A member', st: 'often the owner' },
+			{ t: 'e', row: 1, col: 5, label: 'hands over key' },
+			{ t: 'k', row: 1, col: 6, name: 'In the group', st: 'can read', tone: 'key' },
+			{ t: 'lane', row: 3, label: 'Email invite' },
+			{ t: 'k', row: 3, col: 2, name: 'Owner invites', st: 'by address' },
+			{ t: 'e', row: 3, col: 3, cs: 3, label: 'accepted, key comes with it' },
+			{ t: 'k', row: 3, col: 6, name: 'In the group', st: 'can read', tone: 'key' },
+		]}
+	/>
+</Diagram>
+
+Invite codes are 8 characters, expire after **72 hours**, and are created once, along with the group. Use **Copy code** or **Copy link** to pass one on, and withdraw email invites you sent.
+
+Each group has an icon and a color, picked for it when it is created. To choose your own from 52 icons and 24 colors, open the group and click its icon at the top of its settings (owner only); every member sees your choice. **Back to automatic** undoes it.
+
+In the list of groups, the faces on each row are the other members, with a green dot on whoever is online. Hover over them to see everyone's name. A crown marks the groups you own.
+
+When someone joins, how far back they can read is fixed at that moment. The owner can widen it later: turning on **Share earlier items** opens everything shared before to every current member. Turning it off only affects people who join after that.
+
+## Sharing into a group
+
+- **By hand:** share any entry or selection from the clipboard or notes screen. This is the default and the only path until you opt into more.
+- **Share new items out (off by default):** per group, auto-share future items matching your choice of content (clipboard, notes, or both), clipboard types, and labels. Changing a filter affects future items only; your history is never shared retroactively. The rule looks at each item once, when it is created, so pinning, editing or adding a label later does not share it, and an item you take out of the group stays out. The rule applies on all your signed-in devices: a matching new item from any of them is shared. A small cloud next to **Share new items out** marks this.
+- Only the author of a shared item can edit it. Either the author or the group owner can remove it, which takes it out of the feed for everyone; whoever removes it gets a brief undo window.
+
+If the group's key has not reached this computer yet, what you share waits here and is sent when the key arrives, even after a restart.
+
+## Receiving
+
+- The group feed uses the same cards, search and sorting as your clipboard screen.
+- **Copy new items in**, per group and per device: anything shared into the group lands directly on your clipboard as it arrives. Unlike the send rule, you set it on each device. Only live arrivals can trigger it, never backfill, so it cannot flood you.
+- **Comments:** discuss any shared item in a popover thread, with mentions.
+- **Remove from your devices:** delete an item someone shared with you and it goes from all your own devices at once, while it stays in the group for everyone else.
+- **Show removed items**, per device and on by default: when someone takes an item out of the group, a placeholder marks where it was and who removed it. An item shared into several groups gets its own placeholder in each one it was taken out of, and stays in the others. Turn it off and removed items simply vanish. While it is on, the trash button (**Clear placeholders**) clears the markers.
+
+## Members and keys
+
+<DocMock scale={1.1}>
+	<SpaceMembers />
+</DocMock>
+
+The members list shows who is in the group, who is online, and who owns it (a crown). Each group has its own key, individually wrapped for every member, so the server never holds a usable key. Any member who has the key can hand it to a newcomer, so you are not stuck waiting for the owner to come online; in the usual case the key arrives with the invite.
+
+<Diagram note="The server keeps one locked copy of the group key for each member, and can open none of them.">
+	<Flow
+		cols="minmax(0,1fr) 2rem minmax(0,1fr) 2rem minmax(0,1fr)"
+		pieces={[
+			{ t: 'k', row: 1, col: 1, cs: 5, name: 'Group key', st: 'one per group, locks every shared item key', tone: 'key' },
+			{ t: 'v', row: 2, col: 1, label: 'locked for' },
+			{ t: 'v', row: 2, col: 3, label: 'locked for' },
+			{ t: 'v', row: 2, col: 5, label: 'locked for' },
+			{ t: 'k', row: 3, col: 1, name: 'Ana', st: 'only Ana can open', tone: 'srv' },
+			{ t: 'k', row: 3, col: 3, name: 'Ben', st: 'only Ben can open', tone: 'srv' },
+			{ t: 'k', row: 3, col: 5, name: 'You', st: 'only you can open', tone: 'srv' },
+		]}
+	/>
+</Diagram>
+
+### Check who you are sharing with
+
+If your server uses signed sharing, each member has a **Security code** button. It opens a code of 60 digits that is the same on their screen and yours.
+
+1. Open the group's settings and find the person under **People**.
+2. Click **Security code**, and ask them to do the same next to your name.
+3. Compare the digits. If they are the same, click **The codes match**. The button then reads **Verified**.
+
+If the button reads **Code changed**, the person reset their account, or someone is posing as them. They get no new keys until you compare the new code and confirm it.
+
+If the owner of a group starts over with a new key, that group cannot take new members any more. The owner has to create a new group and invite everyone again.
+
+### When a member is removed
+
+When a member is removed or leaves, the owner's app makes a fresh key for everyone else the next time it is online. Until then the group keeps working with the current key. Old keys are kept so old items stay readable.
+
+<Diagram note="Each removal adds a new key for the members who are left. Older keys are kept, so earlier items still open.">
+	<Flow
+		cols="minmax(0,1fr) 7rem minmax(0,1fr) 7rem minmax(0,1fr)"
+		pieces={[
+			{ t: 'k', row: 1, col: 1, name: 'Key 1', st: 'kept' },
+			{ t: 'e', row: 1, col: 2, label: 'member removed' },
+			{ t: 'k', row: 1, col: 3, name: 'Key 2', st: 'kept' },
+			{ t: 'e', row: 1, col: 4, label: 'member removed' },
+			{ t: 'k', row: 1, col: 5, name: 'Key 3', st: 'current', tone: 'key' },
+		]}
+	/>
+</Diagram>
+
+## Leaving and deleting
+
+- **Leave group** (members): stops new items reaching you. What you already have stays. It happens on the first click, and an **Undo** toast gives you 5 seconds to take it back. An owner cannot leave their own group; they can only delete it.
+- **Delete group** (owner): stops sharing for everyone. Items already on people's devices stay theirs. The first click changes the button to **Confirm delete?**, a second click within 3 seconds confirms, and an **Undo** toast still gives you 5 seconds before the group is gone.

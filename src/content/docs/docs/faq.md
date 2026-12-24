@@ -5,7 +5,7 @@ description: Short answers to the questions that come up, each with a link to th
 
 ## Do I need an account?
 
-No. Everything except sync and spaces works without one, and you can add an account later without losing your history. See [Cloud sync](/docs/cloud-sync/).
+No. Everything except sync and groups works without one, and you can add an account later without losing your history. See [Cloud sync](/docs/cloud-sync/).
 
 ## Is it free?
 
@@ -29,7 +29,7 @@ Synced files are capped at 5 MB per entry. A bigger one stays on that computer, 
 
 ## Does someone I share with see my whole clipboard?
 
-No. You share items one at a time into a space. Automatic sharing is off until you turn it on, and never shares older items. See [Spaces and sharing](/docs/spaces/#sharing-into-a-space).
+No. You share items one at a time into a group. Automatic sharing is off until you turn it on, and never shares older items. See [Groups and sharing](/docs/groups/#sharing-into-a-group).
 
 ## Is there a Mac version?
 

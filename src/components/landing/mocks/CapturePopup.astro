@@ -3,7 +3,7 @@
  * The copy popup that Ctrl+Shift+C shows, matching the app's redesigned
  * copy-popup (copyPopup.css / CopyPopup.tsx): "Copied" title with the type
  * pill, a mono preview that fills the middle, and a CardMenu-style action row
- * (Pin, Groups, Share, then Delete past a divider) with the label ahead of the
+ * (Pin, Labels, Share, then Delete past a divider) with the label ahead of the
  * icon. Drawn at the app's visible container size, 328x248 - the 340x260 window
  * less its 6px transparent margin. The page that places it does the scaling.
  */
@@ -25,7 +25,7 @@ import { CHIP_ICONS, KIND_COLORS, MENU_ICONS, SRC_ICONS } from '../app-parts';
 	</div>
 	<div class="cp-actions">
 		<button class="cp-item cp-item--pin"><span>Pin</span><Fragment set:html={MENU_ICONS.pin} /></button>
-		<button class="cp-item cp-item--groups"><span>Groups</span><Fragment set:html={MENU_ICONS.tag} /></button>
+		<button class="cp-item cp-item--groups"><span>Labels</span><Fragment set:html={MENU_ICONS.tag} /></button>
 		<button class="cp-item cp-item--share"><span>Share</span><Fragment set:html={MENU_ICONS.share} /></button>
 		<span class="cp-divider"></span>
 		<button class="cp-item cp-item--danger"><span>Delete</span><Fragment set:html={MENU_ICONS.trash} /></button>

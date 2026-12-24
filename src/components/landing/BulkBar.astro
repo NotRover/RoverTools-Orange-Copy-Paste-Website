@@ -11,7 +11,7 @@ interface Props {
 	count?: number;
 	/** draw the Share flyout hanging open off its chip */
 	flyout?: boolean;
-	/** draw the first space as one the selection is already in */
+	/** draw the first group as one the selection is already in */
 	picked?: boolean;
 }
 
@@ -29,11 +29,11 @@ const CLOSE_ICON =
 	<span class="bulk-popup-chip bulk-popup-chip--copy"><Fragment set:html={MENU_ICONS.copy} /><span>Copy</span></span>
 	<span class="bulk-popup-chip bulk-popup-chip--pin"><Fragment set:html={MENU_ICONS.pin} /><span>Pin</span></span>
 	<span class="bulk-popup-chip bulk-popup-chip--save"><Fragment set:html={MENU_ICONS.star} /><span>Save</span></span>
-	<span class="bulk-popup-chip"><Fragment set:html={MENU_ICONS.tag} /><span>Groups</span><Fragment set:html={TB_ICONS.chevron} /></span>
+	<span class="bulk-popup-chip"><Fragment set:html={MENU_ICONS.tag} /><span>Labels</span><Fragment set:html={TB_ICONS.chevron} /></span>
 	<span class="bulk-popup-groups-wrap">
 		<span class:list={['bulk-popup-chip', flyout && 'bulk-popup-chip--groups-active']}><Fragment set:html={MENU_ICONS.share} /><span>Share</span><Fragment set:html={TB_ICONS.chevron} /></span>
 		<span class="bulk-popup-groups-flyout" hidden={!flyout}>
-			<span class="bulk-popup-flyout-header"><Fragment set:html={MENU_ICONS.share} /><span>Share to space</span></span>
+			<span class="bulk-popup-flyout-header"><Fragment set:html={MENU_ICONS.share} /><span>Share to group</span></span>
 			<span class="bulk-popup-flyout-spaces">
 				<span class:list={['bulk-popup-space-row', picked && 'bulk-popup-space-row--active']}><span class="bulk-popup-space-check">{picked && <Fragment set:html={CHIP_ICONS.check} />}</span><span class="bulk-popup-row-label">Design</span></span>
 				<span class="bulk-popup-space-row"><span class="bulk-popup-space-check"></span><span class="bulk-popup-row-label">Ops</span></span>

@@ -43,7 +43,7 @@ The mode is per device, so a laptop can sync live while a desktop stays manual. 
 | **Realtime** | Items from your other devices arrive the moment they are copied, and what you copy here uploads right away. |
 | **Manual** | Nothing new uploads on its own. Pick what to send with *Upload to cloud*, on an item or on a selection. Items already in the cloud stay up to date, removing one still removes it, and Refresh brings down what your other devices sent. |
 
-Spaces are not affected by the mode: what you share to a space goes out right away, and what others share with you always arrives live.
+Groups are not affected by the mode: what you share to a group goes out right away, and what others share with you always arrives live.
 
 ## Connection status
 
@@ -68,7 +68,7 @@ If the server stays out of reach for more than a few seconds, an amber bar appea
 
 ## What syncs
 
-Clipboard entries, notes, your groups and their colors, and each space's send rule. Every other setting stays on each computer; see [Which settings sync](/docs/settings/#which-settings-sync).
+Clipboard entries, notes, your labels and their colors, and each group's send rule. Every other setting stays on each computer; see [Which settings sync](/docs/settings/#which-settings-sync).
 
 ## How to restore your history from the cloud
 
@@ -91,7 +91,7 @@ The same restore runs without the button:
 - after every sign-in, including signing out and back in with the same account;
 - at startup and when you press **Refresh**, if this PC's own record lists items it no longer has;
 - at startup and when you press **Refresh**, if your account holds more of your own items than this PC;
-- the first time a space's key arrives on this PC, for that space's items.
+- the first time a group's key arrives on this PC, for that group's items.
 
 In **Manual** mode, the automatic restore waits until you press **Refresh** or **Restore**.
 
@@ -114,7 +114,7 @@ The Account screen shows your storage, a separate synced-item count, per-type br
 
 Each installation registers as a device, named automatically from its platform. The Account screen lists them with live online/offline presence, and you can revoke a device you no longer use. You cannot revoke the device you are signed in on; sign out on that one instead. A revoked device has to sign in again before it syncs.
 
-To stop this device sending anything new, switch it to **Manual**. Items already in the cloud still stay up to date, and spaces keep syncing; to stop completely, sign out.
+To stop this device sending anything new, switch it to **Manual**. Items already in the cloud still stay up to date, and groups keep syncing; to stop completely, sign out.
 
 To change your password, click **Change password** on a signed-in device, enter your **Current password** and the new one, and click **Save password**. Your synced items stay readable: the key that decrypts them stays the same, and only what wraps it changes.
 
@@ -123,8 +123,8 @@ To change your password, click **Change password** on a signed-in device, enter 
 Deleting a synced entry asks you to confirm first, because the removal travels to your other devices as well. The prompt spells out what the delete affects, and a *Don't ask again* option turns it off:
 
 - **Your own items** leave all your synced devices.
-- **An item someone shared with you** leaves all your devices, but stays in the space for everyone else.
-- **An item you shared into a space** also leaves that space for everyone.
+- **An item someone shared with you** leaves all your devices, but stays in the group for everyone else.
+- **An item you shared into a group** also leaves that group for everyone.
 
 <Diagram note="Delete reaches every computer you sync. Remove from cloud keeps the copy on this computer." min={34}>
 	<DeleteMatrix />
@@ -136,14 +136,14 @@ An item you delete while you are signed out leaves this PC only. It stays in the
 
 ## Offline and conflicts
 
-Changes you make offline, deletes included, wait on this computer and upload when you reconnect. Each item is sent as it is at that moment, so one you shared and then took out again is never sent to the space.
+Changes you make offline, deletes included, wait on this computer and upload when you reconnect. Each item is sent as it is at that moment, so one you shared and then took out again is never sent to the group.
 
 When two of your devices change the same item before they sync, both changes are kept where they can be:
 
 | What changed | What you get |
 |---|---|
-| Different things, such as a pin on one device and a group on the other | Both changes. |
-| The text or title of the same note, on both | The version that reached the cloud first stays in the note. Yours becomes a new note with "(conflicting copy)" after its title, outside every space. |
+| Different things, such as a pin on one device and a label on the other | Both changes. |
+| The text or title of the same note, on both | The version that reached the cloud first stays in the note. Yours becomes a new note with "(conflicting copy)" after its title, outside every group. |
 | A note edited on one device and deleted on the other | The note stays. |
 | Any other item changed on one device and deleted on the other | It is deleted. |
 

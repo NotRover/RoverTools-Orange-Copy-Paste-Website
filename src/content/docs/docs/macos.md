@@ -37,4 +37,4 @@ Updates from inside the app never trigger this. It only applies to a file you do
 - **The window hides when a popup closes with nothing else open.** That is how focus goes back to the app you were in, so the paste lands there.
 - **Run on startup** uses a Login Item under your account. Turn it on in Settings as on Windows.
 
-Everything else, from history and notes to sync and spaces, works the same way.
+Everything else, from history and notes to sync and groups, works the same way.

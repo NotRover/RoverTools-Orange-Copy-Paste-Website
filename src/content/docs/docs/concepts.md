@@ -13,9 +13,9 @@ The app uses a small set of words on its screens and in these docs. This page sa
 
 **Pinned.** An entry you pinned stays at hand on the **Pinned** tab of the paste popup, with its own number. You can pin up to **10** entries. Pinned entries are never dropped from history, survive restarts, and are kept by **Clear history**.
 
-**Saved.** Also a way to keep an entry, but without the 10-entry limit and without a place in the paste popup. Saving puts the entry in the built-in **Saved** group. Saved entries are kept exactly like pinned ones. Use pins for the few things you paste all the time, and Saved for everything else worth keeping.
+**Saved.** Also a way to keep an entry, but without the 10-entry limit and without a place in the paste popup. Saving puts the entry in the built-in **Saved** label. Saved entries are kept exactly like pinned ones. Use pins for the few things you paste all the time, and Saved for everything else worth keeping.
 
-**Group.** A label you put on entries and notes, with a color, to filter them later. One entry can be in several groups. Groups are shared between clipboard entries and notes.
+**Label.** A name and color you put on entries and notes to filter them later. One entry can have several labels. Labels are shared between clipboard entries and notes.
 
 **Note.** A document you write in the app, next to your history. Notes are always kept, and can hold clipboard entries inside them. See [Notes](/docs/notes/).
 
@@ -23,7 +23,7 @@ The app uses a small set of words on its screens and in these docs. This page sa
 
 ## Your account and devices
 
-**Account.** Optional. You only need one for sync and spaces. Its password does two jobs: it signs you in, and it decrypts your synced data. See [Cloud sync](/docs/cloud-sync/).
+**Account.** Optional. You only need one for sync and groups. Its password does two jobs: it signs you in, and it decrypts your synced data. See [Cloud sync](/docs/cloud-sync/).
 
 **Device.** Each computer where you sign in to your account. Devices are listed on the **Account & Sync** screen, where you can see which are online and revoke one you no longer use.
 
@@ -35,14 +35,14 @@ The app uses a small set of words on its screens and in these docs. This page sa
 
 ## Sharing
 
-**Space.** A shared feed that any number of people can join (sometimes called a shared clipboard or a team clipboard). Items shared into it reach every member in seconds. You can be in several spaces, and one item can be in several spaces. See [Spaces and sharing](/docs/spaces/).
+**Group.** A shared feed that any number of people can join (sometimes called a shared clipboard or a team clipboard). Items shared into it reach every member in seconds. You can be in several groups, and one item can be in several groups. See [Groups and sharing](/docs/groups/).
 
-**Owner and member.** The person who created a space is its **owner**. Everyone else is a **member**. Only the owner can invite by email, remove members, or delete the space.
+**Owner and member.** The person who created a group is its **owner**. Everyone else is a **member**. Only the owner can invite by email, remove members, or delete the group.
 
-**Invite code, and request to join.** Each space has an 8-character code, which also comes as a link. Someone who uses it sends a **request to join**, which the owner, or any member if the owner allows it, has to approve. An email invite from the owner skips the request.
+**Invite code, and request to join.** Each group has an 8-character code, which also comes as a link. Someone who uses it sends a **request to join**, which the owner, or any member if the owner allows it, has to approve. An email invite from the owner skips the request.
 
-**Space key.** Each space has its own key, which is what lets members read its items. The app hands it to new members for you. When a member is removed, the space gets a new key.
+**Group key.** Each group has its own key, which is what lets members read its items. The app hands it to new members for you. When a member is removed, the group gets a new key.
 
-**Security code.** A code of 60 digits that two members of a space compare to be sure nobody is posing as one of them. See [Check who you are sharing with](/docs/spaces/#check-who-you-are-sharing-with).
+**Security code.** A code of 60 digits that two members of a group compare to be sure nobody is posing as one of them. See [Check who you are sharing with](/docs/groups/#check-who-you-are-sharing-with).
 
-**Mine and From others.** Filters in your history. **Mine** is what you copied yourself, on any of your devices; **From others** is what other people shared into your spaces.
+**Mine and From others.** Filters in your history. **Mine** is what you copied yourself, on any of your devices; **From others** is what other people shared into your groups.

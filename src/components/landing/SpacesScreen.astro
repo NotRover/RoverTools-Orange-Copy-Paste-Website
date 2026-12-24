@@ -1,6 +1,6 @@
 ---
 /**
- * The spaces screen on its own, without the window around it, so the wide shot
+ * The groups screen on its own, without the window around it, so the wide shot
  * and the guided demo can both draw it and cannot drift apart.
  *
  * The app always draws all three panels - list, feed, rules - and lets you drag
@@ -29,8 +29,8 @@ const { listWidth = 252, rulesWidth = 272, gridId, arrival = false, feedExtra = 
    they are written as data rather than another dozen copies of the markup. */
 const FEED_EXTRA = [
 	{ text: 'The rail needs ends. A line that stops dead reads as a bug.', kind: 'text', label: 'Text', who: 'rio', age: '1d ago' },
-	{ text: 'docs.rovertools.app/spaces/invites', kind: 'url', label: 'URL', who: 'mei', age: '1d ago' },
-	{ text: 'space-key-handover.pdf', kind: 'document', label: 'Doc', who: 'You', age: '1d ago' },
+	{ text: 'docs.rovertools.app/groups/invites', kind: 'url', label: 'URL', who: 'mei', age: '1d ago' },
+	{ text: 'group-key-handover.pdf', kind: 'document', label: 'Doc', who: 'You', age: '1d ago' },
 	{ text: 'Members panel: show who is online before who joined first.', kind: 'text', label: 'Text', who: 'Ada Lovelace', age: '1d ago' },
 	{ text: 'invite-flow-v3 (5 files)', kind: 'file', label: 'File', who: 'rio', age: '1d ago' },
 	{ text: 'figma.com/file/orangecp/members-rail', kind: 'url', label: 'URL', who: 'You', age: '1d ago' },
@@ -100,7 +100,7 @@ const initials = (name: string) => {
 									arrival && (
 										<div class="oc-card sp-arrival" data-demo-arrival hidden>
 											<div class="oc-card-body">
-												<p class="oc-card-text">Rotate the space key before the beta, then re-wrap for everyone.</p>
+												<p class="oc-card-text">Rotate the group key before the beta, then re-wrap for everyone.</p>
 												<div class="oc-card-footer">
 													<span class="oc-chips">
 														<span class="oc-chip sp-source-chip--clip"><Fragment set:html={SRC_ICONS.clipboard} /><span class="oc-chip-label">Clipboard</span></span>
@@ -212,7 +212,7 @@ const initials = (name: string) => {
 									<div class="oc-card-html">
 										<h4>Handover</h4>
 										<ul>
-											<li>Rotate the space key</li>
+											<li>Rotate the group key</li>
 											<li>Re-wrap for the four of us</li>
 										</ul>
 									</div>
@@ -310,7 +310,7 @@ const initials = (name: string) => {
 
 							<div class="oc-card">
 								<div class="oc-card-body">
-									<p class="oc-card-text oc-card-text--clamp">figma.com/file/orangecp/spaces-rails</p>
+									<p class="oc-card-text oc-card-text--clamp">figma.com/file/orangecp/groups-rails</p>
 									<div class="oc-card-footer">
 										<span class="oc-chips">
 											<span class="oc-chip sp-source-chip--clip"><Fragment set:html={SRC_ICONS.clipboard} /><span class="oc-chip-label">Clipboard</span></span>
@@ -396,7 +396,7 @@ const initials = (name: string) => {
 					<div class="sp-toggle-row">
 						<span class="sp-toggle-text">
 							<span class="sp-toggle-title">Share new items out</span>
-							<span class="sp-toggle-desc">Off. Only items you share by hand go into this space.</span>
+							<span class="sp-toggle-desc">Off. Only items you share by hand go into this group.</span>
 						</span>
 						<span class="sp-switch"></span>
 					</div>
@@ -417,7 +417,7 @@ const initials = (name: string) => {
 					<div class="sp-toggle-row">
 						<span class="sp-toggle-text">
 							<span class="sp-toggle-title">Show removed items</span>
-							<span class="sp-toggle-desc">Items taken out of this space leave a line saying who removed them and when.</span>
+							<span class="sp-toggle-desc">Items taken out of this group leave a line saying who removed them and when.</span>
 						</span>
 						<span class="sp-switch sp-switch--on"></span>
 					</div>
@@ -465,15 +465,15 @@ const initials = (name: string) => {
 				</div>
 			</div>
 			<div class="sp-rules-foot">
-				<span class="sp-btn sp-btn--danger">Delete space</span>
+				<span class="sp-btn sp-btn--danger">Delete group</span>
 				<span class="sp-danger-note">Stops sharing for everyone. Items already on their devices stay.</span>
 			</div>
 		</aside>
 
-	<!-- the space list, ordered first -->
+	<!-- the group list, ordered first -->
 	<aside class="sp-panel-right" style={`width:${listWidth}px`}>
 		<div class="sp-panel-header">
-			<span class="sp-panel-title">Spaces</span>
+			<span class="sp-panel-title">Groups</span>
 			<span class="sp-conn-chip sp-conn-chip--on"><span class="sp-conn-dot"></span>Live</span>
 		</div>
 		<div class="sp-panel-scroll">

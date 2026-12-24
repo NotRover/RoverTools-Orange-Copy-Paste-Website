@@ -61,7 +61,7 @@ the service only presigns URLs, it never creates buckets.
 
 ## Configure
 
-Copy `.env.example` to `.env` and fill it in. The main groups:
+Copy `.env.example` to `.env` and fill it in. The main labels:
 
 ```bash
 # Database (Supabase connection string, asyncpg driver)
@@ -183,12 +183,12 @@ page and its versions, so users only have to type the server URL.
 In the installed app:
 
 1. Open Settings, pick **Developer** in the list beside the settings to jump to it, and turn on **Developer options**. Confirm, and the settings below the switch appear.
-2. Sign out if you are signed in: the Backend group hides its form while a session, a device record and the account keys belong to the current server, and shows an **Open Account** button instead.
+2. Sign out if you are signed in: the Backend section hides its form while a session, a device record and the account keys belong to the current server, and shows an **Open Account** button instead.
 3. Under **Backend**, enter the server URL and press **Discover**. The other fields fill in from the server; type them yourself if your server does not provide them.
 4. Press **Test connection**. It checks the health route, that the server speaks the API version this app expects, that the WebSocket route is reachable through your proxy, and that Supabase answers for the key. If the certificate is not trusted, the report shows its fingerprint and offers to pin it.
 5. Press **Save**, then sign up or sign in on the **Account** screen. Your account and this device should appear.
 
-**Reset to default**, the row above Update feed in the Developer group, returns to the server the app shipped with after a confirmation. Sign out first; the session and keys belong to the server you are on. Turning **Developer options** off does not undo the server; the steps are under [How to undo a developer setting](/docs/settings/#how-to-undo-a-developer-setting). What the section shows is listed on the [Settings](/docs/settings/#developer) page.
+**Reset to default**, the row above Update feed in the Developer section, returns to the server the app shipped with after a confirmation. Sign out first; the session and keys belong to the server you are on. Turning **Developer options** off does not undo the server; the steps are under [How to undo a developer setting](/docs/settings/#how-to-undo-a-developer-setting). What the section shows is listed on the [Settings](/docs/settings/#developer) page.
 
 For a build of your own, you can also compile the values in, so users never type them: set the
 three constants at the top of `src-tauri/src/sync/config.rs` in the app. They are safe to

@@ -5,7 +5,7 @@
  * whether or not anything is clicked in it, then plays out whatever that screen
  * is for with the app's own controls rather than describing it.
  *
- * The window is drawn at 1440x830 - the size the app has to be for the spaces
+ * The window is drawn at 1440x830 - the size the app has to be for the groups
  * screen to fit all three of its panels - and scaled as one block, so no
  * internal metric ever reflows. Everything on the toolbar is the shared
  * HistoryScreen; the overlays are the app's own parts (FilterCard, BulkBar) and
@@ -33,7 +33,7 @@ import '../../styles/mocks/spaces.css';
 const scenes = [
 	{ title: 'Clipboard', note: 'Everything you copied, and what you can do to it' },
 	{ title: 'Notes', note: 'Write things down without leaving the window' },
-	{ title: 'Spaces', note: 'A live feed shared with the people in it' },
+	{ title: 'Groups', note: 'A live feed shared with the people in it' },
 	{ title: 'Account', note: 'Devices, sync mode and what you are storing' },
 	{ title: 'Settings', note: 'Change how the app behaves' },
 	{ title: 'Shortcuts', note: 'Every key the app answers to' },
@@ -163,8 +163,8 @@ const sortOptions = ['Newest', 'Oldest', 'A to Z', 'Z to A', 'Type'];
 		   enough in it to fill them. Appended rather than interleaved: the
 		   scenes address the first nine by index. Nothing below mentions
 		   "invoice" - the search scene counts on there being exactly two. */
-		{ kind: 'text', content: 'Rotate the space key before the beta, then re-wrap for everyone.', age: '6h ago' },
-		{ kind: 'url', content: 'docs.rovertools.app/spaces/rules', age: '7h ago' },
+		{ kind: 'text', content: 'Rotate the group key before the beta, then re-wrap for everyone.', age: '6h ago' },
+		{ kind: 'url', content: 'docs.rovertools.app/groups/rules', age: '7h ago' },
 		{ kind: 'image', content: '#7f31c0ab Image Aug 21, 11:06 AM', thumb: 'chart', age: '8h ago' },
 		{ kind: 'file', content: 'brand-assets (3 files)', group: ['work', 'teal'], age: '9h ago' },
 		{
@@ -174,7 +174,7 @@ const sortOptions = ['Newest', 'Oldest', 'A to Z', 'Z to A', 'Type'];
 		},
 		{
 			kind: 'html',
-			content: '<h4>Handover</h4><ul><li>Rotate the space key</li><li>Re-wrap for the four of us</li></ul>',
+			content: '<h4>Handover</h4><ul><li>Rotate the group key</li><li>Re-wrap for the four of us</li></ul>',
 			group: ['release', 'amber'],
 			age: '13h ago',
 		},
@@ -208,7 +208,7 @@ const sortOptions = ['Newest', 'Oldest', 'A to Z', 'Z to A', 'Type'];
 	/* the notes grid and the pane it lives in: opening a note is a class on the
 	   pane, exactly as it is in the app */
 	const notesMain = notesScreen?.querySelector<HTMLElement>('.ns-main') ?? null;
-	/* the one card the spaces scene brings in, drawn with the rest of the feed
+	/* the one card the groups scene brings in, drawn with the rest of the feed
 	   and hidden until then, so a scene never has to build a card by hand */
 	const spArrival = spacesScreen?.querySelector<HTMLElement>('[data-demo-arrival]') ?? null;
 	const spMeta = spacesScreen?.querySelector<HTMLElement>('.sp-space-card.active .sp-space-card-meta') ?? null;
@@ -293,7 +293,7 @@ const sortOptions = ['Newest', 'Oldest', 'A to Z', 'Z to A', 'Type'];
 		if (mine !== token) throw CANCEL;
 	}
 
-	/* ---- the window's own coordinate space --------------------------------- */
+	/* ---- the window's own coordinate group --------------------------------- */
 	/* Everything is placed in the window's own 1440x830, never in screen pixels,
 	   so the choreography survives the zoom the whole block is drawn at. */
 	function zoom() {
@@ -485,8 +485,8 @@ const sortOptions = ['Newest', 'Oldest', 'A to Z', 'Z to A', 'Type'];
 		shortcutsNav?.classList.toggle('active', which === 'shortcuts');
 		userBtn?.classList.toggle('active', which === 'account');
 		gearBtn?.classList.toggle('active', which === 'settings');
-		/* the sidebar cloud is the spaces button. It wears the sync colour while
-		   the clipboard is up and the active highlight while spaces is. */
+		/* the sidebar cloud is the groups button. It wears the sync colour while
+		   the clipboard is up and the active highlight while groups is. */
 		syncNav?.classList.toggle('active', which === 'spaces');
 		if (syncNav) syncNav.style.color = which === 'spaces' ? '' : '#22c55e';
 		/* A pane on a screen that was hidden measured as having no height, so its
@@ -692,7 +692,7 @@ const sortOptions = ['Newest', 'Oldest', 'A to Z', 'Z to A', 'Type'];
 		if (gmCount) gmCount.textContent = '3';
 		const gmInput = gmPop?.querySelector('[data-gm-input]');
 		if (gmInput) {
-			gmInput.textContent = 'New group name...';
+			gmInput.textContent = 'New label name...';
 			gmInput.classList.remove('is-typed');
 		}
 		gmPop?.querySelector('[data-gm-add]')?.classList.remove('is-on');
@@ -816,7 +816,7 @@ const sortOptions = ['Newest', 'Oldest', 'A to Z', 'Z to A', 'Type'];
 		openMenuAt(p.x, p.y);
 		await hold(1000);
 
-		say('Groups lists what this entry can be tagged with.');
+		say('The labels menu lists what this entry can be tagged with.');
 		const groupsRow = menu.querySelector<HTMLElement>('.oc-menu-groups-wrap .oc-menu-item');
 		if (groupsRow) await clickOn(groupsRow, 0.5, 0.5);
 		menuGroups.hidden = false;
@@ -832,10 +832,10 @@ const sortOptions = ['Newest', 'Oldest', 'A to Z', 'Z to A', 'Type'];
 		menu.classList.remove('open');
 		ENTRIES[order[1]!]!.group = ['work', 'teal'];
 		render();
-		say('The chip shows on the card, and the group can be filtered on.');
+		say('The chip shows on the card, and the label can be filtered on.');
 		await hold(1800);
 
-		say('New groups come from the toolbar.');
+		say('New labels come from the toolbar.');
 		await clickOn(groupsBtn!, 0.5, 0.5, 780);
 		openPop(gmPop, groupsBtn, 6);
 		await hold(900);
@@ -864,7 +864,7 @@ const sortOptions = ['Newest', 'Oldest', 'A to Z', 'Z to A', 'Type'];
 			if (gmCount) gmCount.textContent = '4';
 			const badge = groupsBtn?.querySelector('.oc-tb-badge');
 			if (badge) badge.textContent = '4';
-			input.textContent = 'New group name...';
+			input.textContent = 'New label name...';
 			input.classList.remove('is-typed');
 		}
 		await hold(2000);
@@ -952,7 +952,7 @@ const sortOptions = ['Newest', 'Oldest', 'A to Z', 'Z to A', 'Type'];
 	}
 
 	async function sceneFilter() {
-		say('Filters cover type, cloud state, space and group.');
+		say('Filters cover type, cloud state, group and label.');
 		await clickOn(filterBtn!, 0.5, 0.5, 640);
 		filterBtn?.classList.add('is-on');
 		openPop(filterPop, filterBtn, 6);
@@ -998,14 +998,14 @@ const sortOptions = ['Newest', 'Oldest', 'A to Z', 'Z to A', 'Type'];
 	}
 
 	async function sceneSpaces() {
-		say('The cloud at the top of the sidebar opens Spaces.');
+		say('The cloud at the top of the sidebar opens Groups.');
 		await clickOn(syncNav!, 0.5, 0.5, 800);
 		showScreen('spaces');
 		await hold(1500);
 
 		const design = spacesScreen?.querySelector<HTMLElement>('.sp-space-card.active') ?? null;
 		if (design) {
-			say('Every space you are in, and how many of its people are online right now.');
+			say('Every group you are in, and how many of its people are online right now.');
 			await moveToEl(design, 0.5, 0.5, 700);
 			await hold(1700);
 		}
@@ -1013,7 +1013,7 @@ const sortOptions = ['Newest', 'Oldest', 'A to Z', 'Z to A', 'Type'];
 		say('The feed beside it is what the four of you have shared, newest first.');
 		await readThrough(spacesFeed);
 
-		say('The panel on the right is what this space is allowed to do on this machine.');
+		say('The panel on the right is what this group is allowed to do on this machine.');
 		await readThrough(spacesRules);
 
 		/* the card is already in the feed, drawn with the rest of it and hidden
@@ -1028,7 +1028,7 @@ const sortOptions = ['Newest', 'Oldest', 'A to Z', 'Z to A', 'Type'];
 			await hold(2300);
 		}
 
-		say('Copy new items in is on for this space, so it is on your clipboard too.');
+		say('Copy new items in is on for this group, so it is on your clipboard too.');
 		await hold(1900);
 	}
 
@@ -1089,7 +1089,7 @@ const sortOptions = ['Newest', 'Oldest', 'A to Z', 'Z to A', 'Type'];
 		const shareChip = bulkPop?.querySelector<HTMLElement>('.bulk-popup-groups-wrap .bulk-popup-chip');
 		const flyout = bulkPop?.querySelector<HTMLElement>('.bulk-popup-groups-flyout');
 		if (shareChip && flyout) {
-			say('Share to space lists the spaces this account is in.');
+			say('Share to group lists the groups this account is in.');
 			await clickOn(shareChip, 0.5, 0.5);
 			// the list opens on the click, never before it
 			shareChip.classList.add('bulk-popup-chip--groups-active');
@@ -1102,7 +1102,7 @@ const sortOptions = ['Newest', 'Oldest', 'A to Z', 'Z to A', 'Type'];
 				design.classList.add('bulk-popup-space-row--active');
 				const box = design.querySelector('.bulk-popup-space-check');
 				if (box) box.innerHTML = CHIP_ICONS.check;
-				say('Design ticked: those three go to that space, encrypted before they leave.');
+				say('Design ticked: those three go to that group, encrypted before they leave.');
 			}
 			await hold(1000);
 			flyout.hidden = true;
@@ -1118,7 +1118,7 @@ const sortOptions = ['Newest', 'Oldest', 'A to Z', 'Z to A', 'Type'];
 		selectBtn?.classList.remove('is-on');
 		selectBtn?.querySelector('.oc-tb-badge')?.remove();
 		render();
-		say('Closing the list ends select mode. Everyone in the space gets them on their own devices.');
+		say('Closing the list ends select mode. Everyone in the group gets them on their own devices.');
 		await hold(2300);
 	}
 
@@ -1130,7 +1130,7 @@ const sortOptions = ['Newest', 'Oldest', 'A to Z', 'Z to A', 'Type'];
 		showScreen('notes');
 		await hold(1300);
 
-		say('Notes sit in the same window, pinned first, tagged with the same groups.');
+		say('Notes sit in the same window, pinned first, tagged with the same labels.');
 		await readThrough(notesScroll);
 
 		const card = notesScroll?.querySelector<HTMLElement>('.ns-card') ?? null;
@@ -1180,7 +1180,7 @@ const sortOptions = ['Newest', 'Oldest', 'A to Z', 'Z to A', 'Type'];
 		showScreen('shortcuts');
 		await hold(1300);
 
-		say('Global capture and paste, the popup, cards, pins, groups, search.');
+		say('Global capture and paste, the popup, cards, pins, labels, search.');
 		await readThrough(shortcutsScroll);
 
 		say('Nothing on this page is a binding the app does not have.');
@@ -1214,7 +1214,7 @@ const sortOptions = ['Newest', 'Oldest', 'A to Z', 'Z to A', 'Type'];
 	async function chapSpaces() {
 		/* sharing starts on the clipboard, so the chapter does too: pick three,
 		   send them, then go and watch them land */
-		say('A space is a shared feed. Things get into one from the history.');
+		say('A group is a shared feed. Things get into one from the history.');
 		await hold(1400);
 		await sceneShare();
 		reset(false);
@@ -1449,7 +1449,7 @@ const sortOptions = ['Newest', 'Oldest', 'A to Z', 'Z to A', 'Type'];
 
 	/* ---- the window ---- */
 	/* Drawn at 1440x830 and scaled as one block, so nothing inside reflows at
-	   any breakpoint. That is the window the spaces screen needs for its three
+	   any breakpoint. That is the window the groups screen needs for its three
 	   panels, and the clipboard screen fills it the way the app does at that
 	   size - three wide columns rather than three narrow ones. */
 	.demo-frame {
@@ -1470,7 +1470,7 @@ const sortOptions = ['Newest', 'Oldest', 'A to Z', 'Z to A', 'Type'];
 	}
 
 	/* The static mocks hold exactly what fits, so their viewport is clipped. The
-	   demo's holds a real history, a real space list and a real feed, all longer
+	   demo's holds a real history, a real group list and a real feed, all longer
 	   than the window, so every surface the app scrolls scrolls here too, with
 	   the app's own geometry: ClipboardScreen.css for the viewport,
 	   SpacesScreen.css for the other three.
@@ -1530,7 +1530,7 @@ const sortOptions = ['Newest', 'Oldest', 'A to Z', 'Z to A', 'Type'];
 	}
 
 	/* `.oc-card` sets its own display, which beats the `hidden` attribute on
-	   its own, so the card the spaces scene brings in needs saying twice */
+	   its own, so the card the groups scene brings in needs saying twice */
 	.demo-window :global(.sp-arrival[hidden]) {
 		display: none;
 	}
@@ -1651,7 +1651,7 @@ const sortOptions = ['Newest', 'Oldest', 'A to Z', 'Z to A', 'Type'];
 
 	/* The card menu pops from its corner: `card-menu-pop` in CardMenu.css,
 	   0.11s, a little scale and four pixels of drop, origin top right. Its
-	   Groups flyout uses the same keyframes. Closing is instant, as in the app. */
+	   Labels flyout uses the same keyframes. Closing is instant, as in the app. */
 	.demo-window :global(.oc-menu) {
 		opacity: 0;
 		visibility: hidden;

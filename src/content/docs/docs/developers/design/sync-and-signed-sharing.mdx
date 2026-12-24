@@ -14,7 +14,7 @@ removing it, is not done yet.
 
 **Work could be lost.** Two devices that edited one note while offline kept only one of the edits.
 The send queue held finished ciphertext, so a retry could send old content to an old list of
-spaces. A change the server refused disappeared without a message.
+groups. A change the server refused disappeared without a message.
 
 **Nobody could see where an item stopped.** No id linked a copy on one device to its save on the
 server and its arrival on another.
@@ -33,15 +33,15 @@ No algorithm in use was broken, so AES-256-GCM and Argon2id stayed.
 | The server numbers every change in one order, and the next number waits until the last one is saved | A pull can never step past a change that was saved late |
 | An edit names the version it started from | The app can merge two edits. Two clocks cannot say which one is right |
 | When both devices changed a note's text, both versions are kept | The app cannot know which one the user wants |
-| The outbox stores "this item needs sending", not the encrypted bytes | Content, spaces and keys are read when it is sent, so a retry is never out of date |
+| The outbox stores "this item needs sending", not the encrypted bytes | Content, groups and keys are read when it is sent, so a retry is never out of date |
 | One database call for each push | It holds the ordering lock only briefly, and distance to the database costs one round trip |
 | Every action has a trace id, and every device confirms what it received | "Sent to 3, applied by 2" is an answer, not a search |
 | A deleted item's record is removed once every device has seen the deletion. A device silent for 180 days is not waited for | Nothing grows forever, and a device that was away compares what it has with the account |
-| Members keep the space key until the owner replaces it | Nobody is locked out because the owner is offline |
+| Members keep the group key until the owner replaces it | Nobody is locked out because the owner is offline |
 | Limits and switches live in the database, security rules in the app | An operator can tune the service. A server can never weaken the encryption |
-| With signed sharing, authors sign items, owners sign member lists, and whoever lets a person in signs the approval | Each app can check who wrote an item and who is in a space |
+| With signed sharing, authors sign items, owners sign member lists, and whoever lets a person in signs the approval | Each app can check who wrote an item and who is in a group |
 | Each app remembers a person's keys, and two people can compare a security code | A changed identity is noticed and has to be confirmed |
-| Space keys are handed over with X25519 and ML-KEM-768 together, as X-Wing | It stays safe if either one is broken |
+| Group keys are handed over with X25519 and ML-KEM-768 together, as X-Wing | It stays safe if either one is broken |
 
 ## Considered and dropped
 
@@ -50,7 +50,7 @@ Kept so nobody re-proposes them.
 **Encryption**
 
 - **MLS (RFC 9420).** It is the standard for group messaging, and is built so that new members
-  cannot read old messages. Spaces offer their history on purpose. It also needs ordered
+  cannot read old messages. Groups offer their history on purpose. It also needs ordered
   handshakes between devices that are often offline.
 - **ML-KEM alone.** If the newer algorithm fails, everything fails.
 - **The TLS way of joining the two secrets ([RFC 10024](https://www.rfc-editor.org/rfc/rfc10024.html)),
@@ -85,7 +85,7 @@ Kept so nobody re-proposes them.
 - The server still sees who shares with whom, item sizes and times. It also keeps a
   [short history of sync actions](/docs/security/#what-the-server-can-see).
 - Remembering keys trusts the first ones seen. Only comparing security codes closes that gap.
-- Someone removed from a space keeps what they already received. New items use the old key until the
+- Someone removed from a group keeps what they already received. New items use the old key until the
   owner's app next runs, but the server stops serving that person at once.
 - X-Wing is still an IETF draft. The library passes the test vectors of draft 11, and the wrapped keys
   can be made again if the draft changes.
@@ -99,4 +99,4 @@ Kept so nobody re-proposes them.
 | Outbox, merging, and how a device returns after a long absence | [client `docs/architecture.md`](https://github.com/NotRover/RoverTools-Orange-Copy-Paste-App/blob/main/orange-copy-paste-clipboard-app-rust/docs/architecture.md) |
 | The exact bytes of signed objects | [`FORMAT.md`](https://github.com/NotRover/RoverTools-Orange-Copy-Paste-App/blob/main/orange-copy-paste-clipboard-app-rust/src-tauri/src/sync/signed_objects/FORMAT.md) |
 | Who may do what | [`docs/permissions.md`](https://github.com/NotRover/RoverTools-Orange-Copy-Paste-App/blob/main/docs/permissions.md) |
-| How to compare a security code | [Check who you are sharing with](/docs/spaces/#check-who-you-are-sharing-with) |
+| How to compare a security code | [Check who you are sharing with](/docs/groups/#check-who-you-are-sharing-with) |

@@ -1,7 +1,7 @@
 ---
 import { CHIP_ICONS, GROUP_COLORS, KIND_COLORS, TYPE_LABELS, THUMBS } from './app-parts';
 
-/* The right-hand mock is a space feed drawn from the app's own entry cards, so it
+/* The right-hand mock is a group feed drawn from the app's own entry cards, so it
    reads as the same product as every other mockup on the page: the kind chip, the
    "shared by" owner chip, a real image thumbnail, and the accent glow the app
    puts on the entry that just landed on the clipboard - which is what auto-copy
@@ -32,13 +32,13 @@ const feed = [
 ] as const;
 ---
 
-<section class="section spaces" id="spaces">
+<section class="section spaces" id="groups">
 	<div class="wrap sp-grid">
 		<div class="sp-copy">
-			<p class="eyebrow reveal">Spaces</p>
+			<p class="eyebrow reveal">Groups</p>
 			<h2 class="section-title reveal">A clipboard you can share.</h2>
 			<p class="section-lead reveal">
-				A Space is a live, shared feed between any number of people. Share a clip or a
+				A group is a live, shared feed between any number of people. Share a clip or a
 				note into it and everyone sees it in seconds, still end-to-end encrypted with a
 				key the server never holds.
 			</p>
@@ -49,15 +49,15 @@ const feed = [
 					owner allows it.
 				</li>
 				<li>
-					<b>Auto-copy incoming.</b> Turn it on per space and shared items land straight
+					<b>Auto-copy incoming.</b> Turn it on per group and shared items land straight
 					on your clipboard as they arrive.
 				</li>
 				<li>
 					<b>Send filters, off by default.</b> Auto-share only the content, types or
-					groups you choose. Until you do, only items you share by hand go in.
+					labels you choose. Until you do, only items you share by hand go in.
 				</li>
 				<li>
-					<b>Talk about it in place.</b> Comment on anything shared into a space, with
+					<b>Talk about it in place.</b> Comment on anything shared into a group, with
 					mentions.
 				</li>
 			</ul>

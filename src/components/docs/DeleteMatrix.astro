@@ -4,7 +4,7 @@
  * "Deleting and removing" section of the cloud sync page; keep the two in step.
  * `-` means the item was never there.
  */
-const places = ['This computer', 'Your other computers', 'The space'];
+const places = ['This computer', 'Your other computers', 'The group'];
 const rows: { what: string; st: string; cells: ('removed' | 'kept' | '-')[] }[] = [
 	{ what: 'Delete', st: 'your own item', cells: ['removed', 'removed', '-'] },
 	{ what: 'Delete', st: 'shared with you', cells: ['removed', 'removed', 'kept'] },

@@ -1,6 +1,6 @@
 ---
 /**
- * The Manage Groups card the toolbar's groups button opens, from
+ * The Manage Labels card the toolbar's labels button opens, from
  * clipboard-screen/group-manager/GroupManagerCard.tsx. Metrics (250px wide,
  * 10px padding, the 10.5px uppercase title, the 28px add button) come from
  * GroupManagerCard.css. Styles are the global `gm-*` parts in landing.css.
@@ -8,7 +8,7 @@
 import { CHIP_ICONS, GROUP_COLORS, MENU_ICONS } from './app-parts';
 
 interface Props {
-	/** the groups in the list, as [name, colour key, count] */
+	/** the labels in the list, as [name, colour key, count] */
 	groups?: readonly (readonly [string, string, number])[];
 }
 
@@ -22,7 +22,7 @@ const { groups = [
 <div class="gm-card">
 	<div class="gm-header">
 		<Fragment set:html={MENU_ICONS.tag} />
-		<span class="gm-title">Manage Groups</span>
+		<span class="gm-title">Manage Labels</span>
 		<span class="gm-count" data-gm-count>{groups.length}</span>
 	</div>
 
@@ -56,7 +56,7 @@ const { groups = [
 	<div class="gm-divider"></div>
 
 	<div class="gm-add-row">
-		<span class="gm-add-input" data-gm-input>New group name...</span>
+		<span class="gm-add-input" data-gm-input>New label name...</span>
 		<span class="gm-add-btn" data-gm-add>Add</span>
 	</div>
 </div>

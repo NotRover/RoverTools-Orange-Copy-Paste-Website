@@ -1,0 +1,7 @@
+# Pages that moved when spaces were renamed to groups.
+/docs/spaces/* /docs/groups/ 301
+/docs/spaces /docs/groups/ 301
+/docs/developers/design/space-access/* /docs/developers/design/group-access/ 301
+/docs/developers/design/space-access /docs/developers/design/group-access/ 301
+/docs/developers/design/space-join-approval/* /docs/developers/design/group-join-approval/ 301
+/docs/developers/design/space-join-approval /docs/developers/design/group-join-approval/ 301

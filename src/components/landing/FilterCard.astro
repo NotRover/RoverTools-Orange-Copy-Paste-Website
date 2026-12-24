@@ -18,7 +18,7 @@ import {
 	TYPE_LABELS,
 } from './app-parts';
 
-/* Groups, with the hue each one carries elsewhere on the site. Every value is
+/* Labels, with the hue each one carries elsewhere on the site. Every value is
    a GROUP_COLORS entry from the app's types.ts, which is also what a user's
    own colour pick is limited to. */
 const GROUPS: [string, string, number][] = [
@@ -100,7 +100,7 @@ const GROUPS: [string, string, number][] = [
 		</div>
 		<div class="cs-seg">
 			<span class="cs-seg-btn cs-seg-btn--on">Any</span>
-			<span class="cs-seg-btn"><Fragment set:html={SRC_ICONS.shareNetwork11} />In a space<span class="cs-seg-count">24</span></span>
+			<span class="cs-seg-btn"><Fragment set:html={SRC_ICONS.shareNetwork11} />In a group<span class="cs-seg-count">24</span></span>
 			<span class="cs-seg-btn">Not shared<span class="cs-seg-count">104</span></span>
 		</div>
 		<div class="cs-chip-row">
@@ -111,7 +111,7 @@ const GROUPS: [string, string, number][] = [
 	</div>
 	<div class="cs-card-divider"></div>
 	<div class="cs-card-section">
-		<div class="cs-section-label">Groups<span class="cs-section-hint">any group</span></div>
+		<div class="cs-section-label">Labels<span class="cs-section-hint">any label</span></div>
 		<div class="cs-chip-row">
 			{
 				GROUPS.map(([name, hue, n]) => (

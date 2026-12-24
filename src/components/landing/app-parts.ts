@@ -154,7 +154,7 @@ export const KIND_COLORS: Record<string, string> = {
 	notes: '#eab308',
 };
 
-/* group tag colors, from GROUP_COLORS in the app's types.ts */
+/* label tag colors, from GROUP_COLORS in the app's types.ts */
 export const GROUP_COLORS: Record<string, string> = {
 	amber: '#f59e0b',
 	red: '#ef4444',
@@ -350,9 +350,9 @@ export const SRC_ICONS = {
 	laptop15: stroke(15, 2, T.deviceLaptop),
 	/** IconDeviceDesktop, 15px (device rows now show the OS logo instead) */
 	desktop15: stroke(15, 2, T.deviceDesktop),
-	/** the Spaces rows direction badge, shared out: IconArrowUpRight, 11px */
+	/** the Groups rows direction badge, shared out: IconArrowUpRight, 11px */
 	arrowUpRight11: stroke(11, 2, T.arrowUpRight),
-	/** the Spaces rows direction badge, shared in: IconArrowDownLeft, 11px */
+	/** the Groups rows direction badge, shared in: IconArrowDownLeft, 11px */
 	arrowDownLeft11: stroke(11, 2, T.arrowDownLeft),
 	/** the share mark on a note card (NoteCard.tsx): IconShare, 15px */
 	shareNetwork15: stroke(15, 2, T.share),
@@ -370,9 +370,9 @@ export const SRC_ICONS = {
 	clipboard11: stroke(11, 2, T.clipboard),
 	/** the feed segment's notes-only button: IconNote, 11px */
 	note11: stroke(11, 2, T.note),
-	/** the spaces toolbar's All-items button: IconLayoutGrid, 12px */
+	/** the groups toolbar's All-items button: IconLayoutGrid, 12px */
 	squares12: stroke(12, 2, T.layoutGrid),
-	/** the spaces toolbar's Rows layout button: the app's own RowsIcon (icons.tsx), 12px */
+	/** the groups toolbar's Rows layout button: the app's own RowsIcon (icons.tsx), 12px */
 	rows12: stroke(12, 2, '<rect x="3" y="4" width="18" height="5" rx="1.5"/><rect x="3" y="12.5" width="18" height="5" rx="1.5"/>'),
 	/** comment count on a shared item: IconMessageCircle, 10px */
 	chat10: stroke(10, 2, T.messageCircle),
@@ -380,9 +380,9 @@ export const SRC_ICONS = {
 	clipboard: stroke(9, 2, T.clipboard),
 	/** source chip on a shared note: IconNote, 9px */
 	note: stroke(9, 2, T.note),
-	/** auto-copy flag on a space row: IconClipboard, 9px */
+	/** auto-copy flag on a group row: IconClipboard, 9px */
 	clipboard9: stroke(9, 2, T.clipboard),
-	/** share-rule flag on a space row: IconFilter, 9px */
+	/** share-rule flag on a group row: IconFilter, 9px */
 	funnel9: stroke(9, 2, T.filter),
 	/** Local segment in the Cloud filter: IconCloudOff, 11px */
 	cloudSlash11: stroke(11, 2, T.cloudOff),
@@ -472,7 +472,7 @@ export const MENU_ICONS = {
 	cloudUp: stroke(13, 2, T.cloudUp),
 	/** IconShare, 13px */
 	share: stroke(13, 2, T.share),
-	/** the app's own TagIcon (icons.tsx) at 13px, as the copy popup draws it - the Groups row */
+	/** the app's own TagIcon (icons.tsx) at 13px, as the copy popup draws it - the Labels row */
 	tag: stroke(13, 2.2, '<path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/>'),
 	/** IconChevronDown, 11px - the note editor's menu caret */
 	caret: stroke(11, 2, T.chevronDown),

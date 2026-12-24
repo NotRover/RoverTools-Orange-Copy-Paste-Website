@@ -17,7 +17,7 @@ OS integration, and cryptography; React is the UI. With sync off or the server u
 app is fully functional and queues work locally.
 
 **The backend** verifies the JWTs Supabase issues (it never signs one), stores ciphertext,
-fans changes out to a user's other devices and space members over a WebSocket, and hands out
+fans changes out to a user's other devices and group members over a WebSocket, and hands out
 presigned URLs for encrypted blobs. It is stateless, so it scales to N replicas; cross-replica
 delivery goes through Redis pub/sub.
 
@@ -75,7 +75,7 @@ delivery goes through Redis pub/sub.
 5. Entries are encrypted locally, pushed, and pulled. A push names the version it started from.
    If the server holds a newer one, it returns that, and the client merges the two and pushes
    again. The server cannot merge, because it cannot read either copy.
-6. The WebSocket streams live changes from other devices and space members.
+6. The WebSocket streams live changes from other devices and group members.
 
 <Diagram note="Replicas share nothing in memory. A change reaches a socket on another replica through Redis.">
 	<Flow
@@ -101,8 +101,8 @@ Deletes travel as tombstones (a push carrying a deletion marker, not a delete re
 server takes a deletion over any stored version; a note edited elsewhere at the same time is
 sent again by the device that edited it. The server forgets a tombstone once every device has
 seen it, and a device away for longer compares what it has with the account when it returns.
-Sharing is one primitive, the **Space**: persistent, multi-member,
-with a random space key distributed to members by wrapping it for each member's X25519 public
+Sharing is one primitive, the **Group**: persistent, multi-member,
+with a random group key distributed to members by wrapping it for each member's X25519 public
 key.
 
 ## Following one action

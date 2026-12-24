@@ -17,7 +17,7 @@ Find the message you saw, or the problem you have, and follow the fix. Messages 
 
 **"Orange Copy Paste is damaged and can't be opened" (Mac).** The downloaded build is not signed with an Apple certificate. Clear the quarantine flag once; the command is in [First launch](/docs/macos/#first-launch).
 
-**I pointed the app at my own server and want the default back.** Sign out, then in Settings under **Developer** press **Reset to default**. Turning the **Developer options** switch off does not do it; it only hides the group. The full list, including the update feed, is [How to undo a developer setting](/docs/settings/#how-to-undo-a-developer-setting).
+**I pointed the app at my own server and want the default back.** Sign out, then in Settings under **Developer** press **Reset to default**. Turning the **Developer options** switch off does not do it; it only hides the label. The full list, including the update feed, is [How to undo a developer setting](/docs/settings/#how-to-undo-a-developer-setting).
 
 **The paste popup opens, but nothing is pasted (Linux).** The app types the paste with a helper tool, and it is missing. Install `xdotool` on X11, `wtype` on Sway, Hyprland or River, or `ydotool` with `ydotoold` running on GNOME or KDE Wayland. See [Runtime packages](/docs/linux/#runtime-packages).
 
@@ -47,7 +47,7 @@ These messages appear under **Popups** in Settings when the app refuses a new co
 
 **My clipboard history is empty on a new PC, or after a restart.** Older versions cleared unsaved history when the app restarted, and a PC that signed out and back in could stop downloading items it had synced before. Update to the latest version (**Check now** under **Updates** in Settings). Then:
 
-1. If you use cloud sync, start the app signed in. What your account holds comes back on its own, including your spaces' items. In **Manual** mode, press **Refresh** on the **Account & Sync** screen.
+1. If you use cloud sync, start the app signed in. What your account holds comes back on its own, including your groups' items. In **Manual** mode, press **Refresh** on the **Account & Sync** screen.
 2. If anything is still missing, click **Restore** on the **Restore from cloud** line of the **Account & Sync** screen. See [How to restore your history from the cloud](/docs/cloud-sync/#how-to-restore-your-history-from-the-cloud).
 3. Check that **Keep history across restarts** is on in [Settings](/docs/settings/#history).
 
@@ -93,7 +93,7 @@ Entries that never reached the cloud and were cleared by an older version cannot
 
 **"This device has never held your encryption key ..."** This computer has not been signed in to your account before, so a new password alone cannot decrypt your synced data. Enter your **Recovery code** and click **Use the recovery code**, or reset from a computer you have signed in on before. The last resort is **Start over with a new key**, which loses everything synced so far.
 
-**"That recovery code does not match this account."** Check the code. Dashes, spaces and upper or lower case do not matter.
+**"That recovery code does not match this account."** Check the code. Dashes, groups and upper or lower case do not matter.
 
 **"This account has no recovery code."** Reset from a computer you have signed in on before, or use **Start over with a new key**.
 
@@ -111,8 +111,8 @@ Entries that never reached the cloud and were cleared by an older version cannot
 | "Your account is full." | Remove some synced items to make room, then **Try again**. |
 | "The file could not be read." | It may have been moved or deleted. Copy it again. |
 | "The server could not find the uploaded file." | Click **Try again**. |
-| "You are no longer in a space this item is shared in." | Stop sharing the item there, then **Try again**. |
-| "Only the member who wrote this can change it in the space." | Nothing. Only the author can edit an item in a space. |
+| "You are no longer in a group this item is shared in." | Stop sharing the item there, then **Try again**. |
+| "Only the member who wrote this can change it in the group." | Nothing. Only the author can edit an item in a group. |
 | "Update the app to sync this item." | [Update the app](/docs/updates/), then **Try again**. |
 | "The server refused this item." | Click **Try again**. If it comes back, [open an issue](https://github.com/NotRover/RoverTools-Orange-Copy-Paste-App/issues). |
 | "The server refused to delete this item." | It is still in the cloud. Click **Try again**. |
@@ -125,7 +125,7 @@ Entries that never reached the cloud and were cleared by an older version cannot
 
 **"items are waiting to sync"** This computer is set to **Manual**, so new items only upload when you choose. Upload them with **Upload to cloud**, or switch to another mode under **Automatic syncing**. See [Sync modes](/docs/cloud-sync/#sync-modes).
 
-**My settings changed on every device after I signed in on a new PC.** Older versions sent the new PC's settings over your account's, so its defaults reached your other devices. Update the app on every device. Settings now stay on each device, except your groups and space send rules, so set the theme, layout and anything else again on each device where it changed. See [Which settings sync](/docs/settings/#which-settings-sync).
+**My settings changed on every device after I signed in on a new PC.** Older versions sent the new PC's settings over your account's, so its defaults reached your other devices. Update the app on every device. Settings now stay on each device, except your labels and group send rules, so set the theme, layout and anything else again on each device where it changed. See [Which settings sync](/docs/settings/#which-settings-sync).
 
 **The sync status shows "Offline".** The app cannot reach the server. Changes wait on this computer and upload when you are back online.
 
@@ -135,23 +135,23 @@ Entries that never reached the cloud and were cleared by an older version cannot
 
 **"Your disk is refusing to save."** The app cannot write to its data folder. Free up disk space, and check that antivirus software is not blocking the folder.
 
-## Spaces
+## Groups
 
 **"That code did not work. Check it, or ask for a new invite link."** The code is wrong or has expired. Check the code: it is 8 characters. Invite codes last 72 hours, so if it is older, ask a member for a new one.
 
-**"Asked to join ... Somebody in it has to let you in."** This is expected: a code sends a request, and the owner has to approve it, or any member if the owner allows it. See [Creating and joining](/docs/spaces/#creating-and-joining).
+**"Asked to join ... Somebody in it has to let you in."** This is expected: a code sends a request, and the owner has to approve it, or any member if the owner allows it. See [Creating and joining](/docs/groups/#creating-and-joining).
 
 **"No account uses that email yet. Ask them to sign up first."** An email invite only works for someone who already has an account. Ask them to sign up, or send them the invite link.
 
-**"Only the owner can invite people to this space."** Ask the owner to invite them, or share the invite code or link.
+**"Only the owner can invite people to this group."** Ask the owner to invite them, or share the invite code or link.
 
-**"Could not leave the space."** If you own the space, you cannot leave it. Use **Delete space** instead.
+**"Could not leave the group."** If you own the group, you cannot leave it. Use **Delete group** instead.
 
-**"Waiting for this space's key"** You are in the space, but no member has sent you its key yet. It arrives on its own once any member with the key opens the app. You do not need to rejoin.
+**"Waiting for this group's key"** You are in the group, but no member has sent you its key yet. It arrives on its own once any member with the key opens the app. You do not need to rejoin.
 
-**"The key sent for ... does not match the one its owner published, so it was not used."** The app refused a key that did not match the owner's published fingerprint. Ask the space owner to check the space; the feed stays unreadable until a correct key arrives.
+**"The key sent for ... does not match the one its owner published, so it was not used."** The app refused a key that did not match the owner's published fingerprint. Ask the group owner to check the group; the feed stays unreadable until a correct key arrives.
 
-**"The security code of ... changed"** The person reset their account, or someone is posing as them. Call them and [compare the new code](/docs/spaces/#check-who-you-are-sharing-with). Until you confirm it, they get no new keys from you.
+**"The security code of ... changed"** The person reset their account, or someone is posing as them. [Compare the new code](/docs/groups/#check-who-you-are-sharing-with). Until you confirm it, they get no new keys from you.
 
 ## Updates
 
@@ -159,4 +159,4 @@ Entries that never reached the cloud and were cleared by an older version cannot
 
 **Updates never install on their own.** Automatic installs happen on the splash screen, so **Show splash screen on startup** has to be on, and a version you skipped is never installed automatically. Linux has no splash screen, so it never installs on its own; install from the update banner. See [Updates](/docs/updates/).
 
-**My theme, layouts, filters or groups reset after updating (Windows).** Updating from version 0.3.7 or older to any version from 0.3.8 to 0.4.2 reset them. Update to the latest version. If you are signed in, it brings back your groups and their colors from your account when it starts, unless the reset already reached your account. Set anything that is still reset again on each PC: the theme, layouts and filters do not sync. See [Which settings sync](/docs/settings/#which-settings-sync).
+**My theme, layouts, filters or labels reset after updating (Windows).** Updating from version 0.3.7 or older to any version from 0.3.8 to 0.4.2 reset them. Update to the latest version. If you are signed in, it brings back your labels and their colors from your account when it starts, unless the reset already reached your account. Set anything that is still reset again on each PC: the theme, layouts and filters do not sync. See [Which settings sync](/docs/settings/#which-settings-sync).

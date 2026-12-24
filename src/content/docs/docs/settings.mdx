@@ -7,7 +7,7 @@ import DocMock from '../../../components/docs/DocMock.astro';
 import AppShell from '../../../components/landing/AppShell.astro';
 import SettingsMock from '../../../components/landing/SettingsMock.astro';
 
-Every preference on the Settings screen, in the order the screen shows them. Every group is on the screen in one scroll. The list beside them has one entry per group: pick one to jump to it, and the entry for the group you are looking at is lit. A yellow asterisk marks a setting you have changed from its default, and the list entry of the group it is in. The search box above the list shows only the settings whose name or description contains what you typed; clear it, or press Escape in the box, to see everything again.
+Every preference on the Settings screen, in the order the screen shows them. Every section is on the screen in one scroll. The list beside them has one entry per section: pick one to jump to it, and the entry for the section you are looking at is lit. A yellow asterisk marks a setting you have changed from its default, and the list entry of the section it is in. The search box above the list shows only the settings whose name or description contains what you typed; clear it, or press Escape in the box, to see everything again.
 
 <DocMock scale={0.6}>
 	<AppShell nav="settings">
@@ -19,14 +19,14 @@ Every preference on the Settings screen, in the order the screen shows them. Eve
 
 With [cloud sync](/docs/cloud-sync/) on, four things follow your account to every device:
 
-- your group list
-- the group colors
-- each space's send rule: **Share new items out** and its filters on the [Spaces](/docs/spaces/#sharing-into-a-space) screen, where a small cloud next to it marks this
+- your label list
+- the label colors
+- each group's send rule: **Share new items out** and its filters on the [Groups](/docs/groups/#sharing-into-a-group) screen, where a small cloud next to it marks this
 - **Token formats**, under [History](#history)
 
 Everything else stays on the device you set it on, including the theme, the clipboard layout and sort order, and every other setting on this page.
 
-When you sign in, this PC first takes your account's groups, send rules and token formats. After that it sends only what you change on this PC, so signing in on a new PC does not replace what your other devices use. An empty group list does not travel: deleting your last group removes it on this PC only.
+When you sign in, this PC first takes your account's labels, send rules and token formats. After that it sends only what you change on this PC, so signing in on a new PC does not replace what your other devices use. An empty label list does not travel: deleting your last label removes it on this PC only.
 
 Older versions also synced **Close to system tray**, **Start minimized**, **In-app popup** with its **Copy operations** and **Paste operations** choices, the clipboard layout and sort order, and **Number-key paste slots**. After you update, each device keeps the value it has, and from then on you set these on each device. Devices still on an older version keep syncing them with each other until you update them too.
 
@@ -40,7 +40,7 @@ Older versions also synced **Close to system tray**, **Start minimized**, **In-a
 
 ## Popups
 
-- **Copy popup:** on by default. Shows what the copy shortcut saved, with buttons to pin, group or share it. When off, the copy shortcut still saves the selection to history, without the popup.
+- **Copy popup:** on by default. Shows what the copy shortcut saved, with buttons to pin, label or share it. When off, the copy shortcut still saves the selection to history, without the popup.
 - **Copy shortcut:** <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> by default (<kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> on a Mac). Saves the selected text, image or file to history.
 - **Quick paste popup:** on by default. Opens your recent and pinned entries with the quick paste shortcut. When off, the app stops listening for that shortcut, so other apps can use it.
 - **Quick paste shortcut:** <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> by default (<kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> on a Mac). Opens the [quick-paste popup](/docs/quick-paste/). Greyed out while **Quick paste popup** is off.
@@ -52,7 +52,7 @@ Click a shortcut's keys to record a new combination; <kbd>Esc</kbd> cancels. **R
 Both are on by default, because each action reaches beyond the device you are on.
 
 - **Confirm before deleting synced items:** asks first when you delete an item that has a cloud copy, since the delete also removes it from your other devices.
-- **Confirm before removing from a space:** asks first when you take an item out of a space, since it leaves the space for everyone in it.
+- **Confirm before removing from a group:** asks first when you take an item out of a group, since it leaves the group for everyone in it.
 - **Confirm before removing everything from the cloud:** asks first when **Remove from cloud** on the Account screen takes all your items off the server and your other devices.
 
 Each confirmation dialog has its own *Don't ask again*, so you can silence one without the other.
@@ -64,7 +64,7 @@ Each confirmation dialog has its own *Don't ask again*, so you can silence one w
 
 ## Sounds
 
-- **Test sounds:** play each cue once: **Arrived** (a shared item came in), **Invite** (a join request), **Space ready** (a space opened up for you), and **Refused** (an action was turned down).
+- **Test sounds:** play each cue once: **Arrived** (a shared item came in), **Invite** (a join request), **Group ready** (a group opened up for you), and **Refused** (an action was turned down).
 - **Sounds:** on by default. Turns every cue on or off. Under it, **Copying** and **Pasting** add a sound for each copy and paste; both ship off because they fire constantly.
 
 Sounds are generated by the app; no audio files are involved.
@@ -75,9 +75,9 @@ Sounds are generated by the app; no audio files are involved.
 
 ## History
 
-- **Keep history across restarts:** on by default. Applies to this PC only. When on, your whole history stays when the app or the PC restarts. When off, only pinned and Saved entries, and anything in the cloud or a space, stay; everything else is cleared when the app restarts.
+- **Keep history across restarts:** on by default. Applies to this PC only. When on, your whole history stays when the app or the PC restarts. When off, only pinned and Saved entries, and anything in the cloud or a group, stay; everything else is cleared when the app restarts.
 - **Click a card to view it:** off by default. When off, a click copies the entry and a double click opens it. When on, a click opens it and a double click copies.
-- **Auto-save copied entries:** on by default. Applies to this PC only. Adds every new capture to the Saved group. **Clear history** keeps Saved entries, so while this is on, **Clear history** removes only entries captured while it was off.
+- **Auto-save copied entries:** on by default. Applies to this PC only. Adds every new capture to the Saved label. **Clear history** keeps Saved entries, so while this is on, **Clear history** removes only entries captured while it was off.
 - **Move repeat copies to the top:** on by default. Applies to this PC only. Copying something already in your history moves that entry to the top instead of adding it again. Turn it off to keep every copy as its own entry.
 - **Keep password manager copies:** on by default. Applies to this PC only. A copy your password manager marks as private is kept as a [secret](/docs/clipboard-history/#secrets), hidden until you choose to see it. Turn it off to leave these copies out of your history.
 - **Token formats:** the prefixes that name a kind of token. A [secret](/docs/clipboard-history/#secrets) that starts with one shows that kind and its last 4 characters. Type a prefix and a name, such as `sk-` and OpenAI key, and click **Add**; click the X on a row to remove it. **Built-in formats** lists the ones the app knows, each with a checkbox to switch it off. A prefix of your own that matches a built-in one renames it. When two prefixes match, the longer one wins. A prefix is 2 to 32 characters with no spaces, and a token must be one line of at least 20 characters. Syncs to your other devices.
@@ -102,7 +102,7 @@ How checks, installs and the beta channel behave is on the [Updates](/docs/updat
 
 ## Developer
 
-The last group on the screen. It starts with the **Developer options** switch, off by default; turning it on asks you to confirm, and the settings below then appear. Everything here stays on this PC and nothing in it syncs.
+The last section on the screen. It starts with the **Developer options** switch, off by default; turning it on asks you to confirm, and the settings below then appear. Everything here stays on this PC and nothing in it syncs.
 
 - **Backend:** the server this install talks to. The label says **(default)** or **(custom)**. Enter your server URL and press **Discover** to fill in the Supabase URL, publishable key and reset page from the server, or type them yourself. **Test connection** tries the profile without saving it and lists what passed. **Save** takes effect at the next sign-in. While you are signed in the form is hidden, and an **Open Account** button takes you to the Account screen to sign out first. The setup is described on the [Self-hosting](/docs/developers/self-hosting/#point-the-app-at-your-server) page.
 - **Allow plain http on private networks:** off by default. Lets the server and Supabase URLs use `http://` to an address on your LAN, Tailscale network or a `.local` name. Anyone on that network can read the traffic. Public hosts still need `https://`.
@@ -113,7 +113,7 @@ The last group on the screen. It starts with the **Developer options** switch, o
 
 ### How to undo a developer setting
 
-Turning **Developer options** off only hides the group. A custom server or a custom update feed stays in effect until you undo it. To see whether one is set, turn the switch on: **Backend** reads **(custom)**, or **Update feed** has a URL. To get back to a stock install:
+Turning **Developer options** off only hides the label. A custom server or a custom update feed stays in effect until you undo it. To see whether one is set, turn the switch on: **Backend** reads **(custom)**, or **Update feed** has a URL. To get back to a stock install:
 
 1. Sign out on the **Account** screen if you are signed in.
 2. Under **Backend**, press **Reset to default** and confirm. The label goes back to **(default)**.

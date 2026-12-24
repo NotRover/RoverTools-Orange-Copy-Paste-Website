@@ -1,6 +1,6 @@
 ---
 title: Clipboard history
-description: Capture, pin, save, hide, group, search and filter everything you copy.
+description: Capture, pin, save, hide, label, search and filter everything you copy.
 ---
 
 import DocMock from '../../../components/docs/DocMock.astro';
@@ -9,7 +9,7 @@ import GroupManager from '../../../components/landing/GroupManager.astro';
 import FilterCard from '../../../components/landing/FilterCard.astro';
 import BulkBar from '../../../components/landing/BulkBar.astro';
 
-Everything you copy lands in a searchable history with no entry limit, and by default it stays when the app or your PC restarts. This page covers what gets captured, the limits, pinning and saving, secrets, groups, search and filters, and acting on many entries at once.
+Everything you copy lands in a searchable history with no entry limit, and by default it stays when the app or your PC restarts. This page covers what gets captured, the limits, pinning and saving, secrets, labels, search and filters, and acting on many entries at once.
 
 <DocMock scale={0.6}>
 	<HistoryShot />
@@ -17,7 +17,7 @@ Everything you copy lands in a searchable history with no entry limit, and by de
 
 ## What gets captured
 
-A background watcher checks the clipboard a few times a second and records every new copy: plain text, links, rich HTML (with a plain-text fallback kept alongside), images, files and folders. Copies made by the app itself are never re-captured. Copying something that is already in your history moves that entry to the top instead of adding it again, and it keeps its pin, groups and label. To keep every copy as its own entry, turn off **Move repeat copies to the top** in [Settings](/docs/settings/#history). A copy identical to the newest entry is always skipped. An image copied again after the app restarts is added as a new entry.
+A background watcher checks the clipboard a few times a second and records every new copy: plain text, links, rich HTML (with a plain-text fallback kept alongside), images, files and folders. Copies made by the app itself are never re-captured. Copying something that is already in your history moves that entry to the top instead of adding it again, and it keeps its pin, labels and label. To keep every copy as its own entry, turn off **Move repeat copies to the top** in [Settings](/docs/settings/#history). A copy identical to the newest entry is always skipped. An image copied again after the app restarts is added as a new entry.
 
 Images are saved to disk at full quality the moment they arrive and previewed from there, which keeps the app light even with large screenshots. Copied videos play directly on the card with play, seek and mute controls. Multi-file copies show a thumbnail strip with a +N chip that expands to the full list.
 
@@ -26,7 +26,7 @@ The entry on the system clipboard glows orange from its left edge and has an *In
 ## Limits
 
 - History has **no entry limit**. Nothing is dropped as it grows.
-- With **Keep history across restarts** off, only pinned and Saved entries, and anything in the cloud or a space, stay when the app restarts. It is on by default. See [Settings](/docs/settings/#history).
+- With **Keep history across restarts** off, only pinned and Saved entries, and anything in the cloud or a group, stay when the app restarts. It is on by default. See [Settings](/docs/settings/#history).
 - Up to **10 entries can be pinned**. The 11th pin shows a toast instead.
 - The footer of a card shows a cloud icon once the entry has reached the server, and a shield once its text is encrypted on this PC (see [Settings](/docs/settings/#data)).
 - A single copy larger than about **4 MB** of text, rich text, or file paths is refused with a toast (a desktop notification on Linux) rather than truncated, and your ordinary paste still works. Images are exempt, since they are stored as files on disk. This is separate from the [cloud sync](/docs/cloud-sync/) size caps.
@@ -50,21 +50,21 @@ A secret is a text entry hidden behind grey bars, such as a password or an API k
 - **Password managers:** a copy your password manager marks as private is kept as a secret. To leave these copies out of your history instead, turn off **Keep password manager copies** in [Settings](/docs/settings/#history).
 - **Known keys:** a long token of a known kind, such as a GitHub or Stripe key, shows its kind, its prefix and its last four characters, so you can tell two apart without showing them. To add your own kinds, or switch built-in ones off, use **Token formats** in [Settings](/docs/settings/#history).
 - **Search** finds a secret by its label, its kind or the text it hides. The text stays hidden: a secret found that way says **Matches the hidden text** under its bars. The **Secrets** quick filter lists only secrets.
-- **Sharing:** **Share new items out** never sends a secret on its own. You can still share one by hand, after you confirm; everyone in that space can then show it.
+- **Sharing:** **Share new items out** never sends a secret on its own. You can still share one by hand, after you confirm; everyone in that group can then show it.
 - **Copying out:** when the app puts a secret on your clipboard, it asks the system to keep it out of clipboard history and cloud clipboard.
 - **On disk:** the text of a secret is always encrypted on this PC, even with **Encrypt history and notes on this PC** off.
 
 Only text and rich text can be secrets, not images or files.
 
-## Groups
+## Labels
 
 <DocMock scale={1.25}>
 	<GroupManager />
 </DocMock>
 
-Groups are colored tags you define. Create, rename, recolor and delete them from the Group Manager, or assign them from an entry's right-click menu. A group keeps the same color everywhere (you can override it with the color swatches), and deleting a group gives you a 5 second undo toast.
+Labels are colored tags you define. Create, rename, recolor and delete them from **Manage Labels**, or assign them from an entry's right-click menu. A label keeps the same color everywhere (you can override it with the color swatches), and deleting a label gives you a 5 second undo toast.
 
-`Pinned`, `Saved` and `Secret` are system groups; those names are reserved.
+`Pinned`, `Saved` and `Secret` are system labels; those names are reserved.
 
 ## Search and filters
 
@@ -72,12 +72,12 @@ Groups are colored tags you define. Create, rename, recolor and delete them from
 	<FilterCard />
 </DocMock>
 
-Search matches entry content and group names, and highlights each match on the cards and in an entry you open. When the match is further into a long entry than its card shows, the card shows the part around the match instead. While the box holds a query it stays highlighted, so a filtered list is never mistaken for your whole history. Filters stack on top:
+Search matches entry content and label names, and highlights each match on the cards and in an entry you open. When the match is further into a long entry than its card shows, the card shows the part around the match instead. While the box holds a query it stays highlighted, so a filtered list is never mistaken for your whole history. Filters stack on top:
 
 - **Quick:** Pinned, Saved, Secrets, and, once you are signed in, Mine or From others.
 - **Type:** text, url, html, image, video, document, file, folder.
-- **Cloud:** once you are signed in, Any, In cloud, or Local. Once you are in a space, the same section also filters by sharing: Any, In a space, Not shared, or one chip per space.
-- **Groups:** any of your groups.
+- **Cloud:** once you are signed in, Any, In cloud, or Local. Once you are in a group, the same section also filters by sharing: Any, In a group, Not shared, or one chip per group.
+- **Labels:** any of your labels.
 - **Date:** Any time, Today, 7 days, or Range, which lets you pick the start and end dates.
 
 Every filter option shows the number of items it would leave you *before* you apply it.
@@ -90,7 +90,7 @@ While you are signed out, or while the app is reconnecting to your account, the 
 	<BulkBar flyout={false} />
 </DocMock>
 
-Select multiple entries (with range select) to copy them as one item, pin, save, assign groups, share with a space, upload to or remove from your account, remove from a space, or delete, all in one action. Copy joins the selected entries into a single clipboard payload; it is unavailable when the selection mixes text and files, which the clipboard cannot carry as one item. To start, choose **Select** from an entry's right-click menu, which turns on selection mode with that entry picked. Selected entries glow orange from the left edge. Each action ends selection mode once it runs. The **Groups** and **Share** menus end it when you close them, so you can tick several groups or spaces first. <kbd>Esc</kbd> or a click outside the entries also exits selection mode.
+Select multiple entries (with range select) to copy them as one item, pin, save, assign labels, share with a group, upload to or remove from your account, remove from a group, or delete, all in one action. Copy joins the selected entries into a single clipboard payload; it is unavailable when the selection mixes text and files, which the clipboard cannot carry as one item. To start, choose **Select** from an entry's right-click menu, which turns on selection mode with that entry picked. Selected entries glow orange from the left edge. Each action ends selection mode once it runs. The **Labels** and **Share** menus end it when you close them, so you can tick several labels or groups first. <kbd>Esc</kbd> or a click outside the entries also exits selection mode.
 
 ## Opening an entry
 
@@ -98,4 +98,4 @@ A single click copies the entry straight back to the clipboard; a double click o
 
 ## Sorting and layout
 
-Sort by Newest, Oldest, A to Z, Z to A, or Type. Switch between **Tiles view**, **Grid view** and **Single column** from the top bar. Entries group under collapsible day headers (Today, Yesterday, then dates), and long histories render progressively so scrolling stays smooth.
+Sort by Newest, Oldest, A to Z, Z to A, or Type. Switch between **Tiles view**, **Grid view** and **Single column** from the top bar. Entries are grouped under collapsible day headers (Today, Yesterday, then dates), and long histories render progressively so scrolling stays smooth.

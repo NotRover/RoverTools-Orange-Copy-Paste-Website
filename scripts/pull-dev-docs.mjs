@@ -65,7 +65,7 @@ const DOCS = [
 		out: 'permissions',
 		title: 'Permissions',
 		description:
-			'Who may do what to an entry or inside a space, and where it is enforced. Mirrored from the workspace repo.',
+			'Who may do what to an entry or inside a group, and where it is enforced. Mirrored from the workspace repo.',
 		repo: 'workspace',
 		blob: RUST_BLOB + 'docs/permissions.md',
 		raw: RUST_RAW + 'docs/permissions.md',

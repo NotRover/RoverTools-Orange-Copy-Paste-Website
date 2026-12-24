@@ -27,11 +27,11 @@ const general = [
 const history = [
 	[
 		'Keep history across restarts',
-		'Unsaved entries stay when the app or PC restarts. Pinned and Saved entries, and anything in the cloud or a space, are always kept. Applies to this PC only.',
+		'Unsaved entries stay when the app or PC restarts. Pinned and Saved entries, and anything in the cloud or a group, are always kept. Applies to this PC only.',
 		true,
 	],
 	['Click a card to view it', 'A double click copies instead. Off, a click copies and a double click opens it too.', false],
-	['Auto-save copied entries', 'Automatically add every new clipboard entry to the Saved group. Applies to this PC only.', true],
+	['Auto-save copied entries', 'Automatically add every new clipboard entry to the Saved label. Applies to this PC only.', true],
 	[
 		'Move repeat copies to the top',
 		'Copying something already in your history moves it to the top instead of adding it again. Turn off to keep every copy. Applies to this PC only.',
@@ -80,8 +80,8 @@ const confirmations = [
 		true,
 	],
 	[
-		'Confirm before removing from a space',
-		'Ask first when taking an item out of a space, since it is removed for everyone in that space.',
+		'Confirm before removing from a group',
+		'Ask first when taking an item out of a group, since it is removed for everyone in that group.',
 		true,
 	],
 	[
@@ -107,7 +107,7 @@ const navSections = [
 const navActive = 'General';
 const navMarked = ['History'];
 
-const cueTests = ['Arrived', 'Invite', 'Space ready', 'Refused'];
+const cueTests = ['Arrived', 'Invite', 'Group ready', 'Refused'];
 const slotOptions = [5, 7, 9];
 ---
 
@@ -245,7 +245,7 @@ const slotOptions = [5, 7, 9];
 					<div class="set-row-header">
 						<span class="set-row-info">
 							<span class="set-row-label">Sounds</span>
-							<span class="set-row-desc">Shared items, invites, and spaces opening up.</span>
+							<span class="set-row-desc">Shared items, invites, and groups opening up.</span>
 						</span>
 						<span class="set-toggle is-on"><span class="set-toggle-knob" /></span>
 					</div>

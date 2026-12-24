@@ -10,7 +10,7 @@ import { CHIP_ICONS, GROUP_COLORS, KIND_COLORS, TYPE_LABELS } from './app-parts'
 const earlier = [
 	{
 		kind: 'text',
-		text: 'Rotate the space key before the beta goes out, then re-wrap for everyone.',
+		text: 'Rotate the group key before the beta goes out, then re-wrap for everyone.',
 		group: ['release', 'amber'],
 	},
 	{ kind: 'document', text: 'meeting-notes-aug-20.md' },
@@ -198,7 +198,7 @@ const others = {
 	const keys = document.querySelectorAll<HTMLElement>('[data-key]');
 	const shiftKey = document.querySelector<HTMLElement>('[data-shift]');
 	const cursor = document.getElementById('fcur');
-	/* the window itself, not the cursor's parent: the coordinate space has to be
+	/* the window itself, not the cursor's parent: the coordinate group has to be
 	   the 920x560 the mock is drawn at, and the same box the menu is positioned
 	   against */
 	const win = document.querySelector<HTMLElement>('.hero-demo .oc-window');

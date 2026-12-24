@@ -17,13 +17,13 @@ import {
 export interface MockEntry {
 	kind: string;
 	content: string;
-	/** [name, colour key] of the group chip, when the entry is in one */
+	/** [name, colour key] of the label chip, when the entry is in one */
 	group?: readonly [string, string];
 	/** key into THUMBS, for image and video entries */
 	thumb?: string;
-	/** name of the space member it arrived from, when it is not yours */
+	/** name of the group member it arrived from, when it is not yours */
 	owner?: string;
-	/** how many spaces it is shared into */
+	/** how many groups it is shared into */
 	spaces?: number;
 	/** it has a cloud copy: 'synced', or 'pending' while the push is queued */
 	sync?: 'synced' | 'pending';

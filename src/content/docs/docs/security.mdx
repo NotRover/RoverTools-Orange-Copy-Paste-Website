@@ -29,14 +29,14 @@ Everything you sync is encrypted on your computer before it leaves, and the serv
 			{ t: 'v', row: 4, col: 1, label: 'after a restart', dir: 'up' },
 			{ t: 'v', row: 4, col: 3, label: 'also locks', dir: 'up' },
 			{ t: 'k', row: 5, col: 1, name: 'Device key', st: 'credential store', tone: 'key' },
-			{ t: 'k', row: 5, col: 3, name: 'Space key', st: 'one per space', tone: 'key' },
+			{ t: 'k', row: 5, col: 3, name: 'Group key', st: 'one per group', tone: 'key' },
 		]}
 	/>
 </Diagram>
 
 1. When you sign in, the app turns your password into two separate keys on your computer. One is a **login key**, and it is the only thing sent to the server. The other, the **local key**, stays on your computer and decrypts your data. The password itself is never sent, and one key cannot be worked out from the other.
 2. The local key decrypts your **master key**. The master key is held only in memory while the app runs, never written to disk or logs, and never sent anywhere unencrypted.
-3. Every clipboard entry and note gets its own random key, and the item is encrypted with **AES-256-GCM** under it. That item key is then locked with your master key, and with the space key of each space the item is shared into.
+3. Every clipboard entry and note gets its own random key, and the item is encrypted with **AES-256-GCM** under it. That item key is then locked with your master key, and with the group key of each group the item is shared into.
 4. The server stores the encrypted items and the locked keys. Your settings are encrypted the same way before upload.
 5. Each device has its own key pair, kept in your system's credential store: Windows Credential Manager, the macOS Keychain, GNOME Keyring or KWallet. That is how a computer you have signed in on before can decrypt your data again after a restart without asking for your password.
 
@@ -45,10 +45,10 @@ Each encrypted item is also tied to its own ID, so the server cannot swap the en
 ## What this means for you
 
 - **Your login does not decrypt your data.** The server checks the login key when you sign in, but that key opens nothing. Resetting your password on the server side cannot expose your items.
-- **Sharing does not re-encrypt anything.** Sharing an item into a space locks that item's key once more, for the space. The encrypted content stays as it is.
-- **Removing someone from a space changes its key** for everyone who is left. Older keys are kept so earlier items stay readable to the members.
-- **Members can be checked.** If your server uses signed sharing, each item and each list of members carries a signature that your app checks. You can also [compare a security code](/docs/spaces/#check-who-you-are-sharing-with) with a person, to be sure nobody is between you.
-- **Space keys can be checked.** If the space owner has published a fingerprint of the space key, the app checks every key it receives against it and refuses one that does not match.
+- **Sharing does not re-encrypt anything.** Sharing an item into a group locks that item's key once more, for the group. The encrypted content stays as it is.
+- **Removing someone from a group changes its key** for everyone who is left. Older keys are kept so earlier items stay readable to the members.
+- **Members can be checked.** If your server uses signed sharing, each item and each list of members carries a signature that your app checks. You can also [compare a security code](/docs/groups/#check-who-you-are-sharing-with) with a person, to be sure nobody is between you.
+- **Group keys can be checked.** If the group owner has published a fingerprint of the group key, the app checks every key it receives against it and refuses one that does not match.
 
 ## Recovery
 
@@ -80,11 +80,11 @@ If you lose your password and your recovery code, and have no computer that was 
 The server needs some information to route and store your items, and it is not encrypted:
 
 - Your account email and display name, device names, and which devices are online.
-- For each item: whether it is a clipboard entry or a note, its type (text, image, HTML or file), whether it is pinned, its size, when it was created and changed, and which spaces it is in.
-- Space names, icons and colors, who is in each space, and who owns it.
+- For each item: whether it is a clipboard entry or a note, its type (text, image, HTML or file), whether it is pinned, its size, when it was created and changed, and which groups it is in.
+- Group names, icons and colors, who is in each group, and who owns it.
 - A short history of sync: which device sent an item, which devices received it, how long that took, and the reason if it failed. This is what lets us find out why something did not sync. It is kept for 14 days, and the part about receiving devices for 3 days.
 
-It cannot see what an item says, its preview, your group names, your settings, or comments in a space. Those are all encrypted.
+It cannot see what an item says, its preview, your label names, your settings, or comments in a group. Those are all encrypted.
 
 <Diagram note="One clipboard entry as the server stores it. It can route and count the item, but not read it." min={34}>
 	<ServerRecord />
@@ -92,7 +92,7 @@ It cannot see what an item says, its preview, your group names, your settings, o
 
 ## Limits
 
-- **Your local data is plain unless you turn encryption on.** By default, history and notes are stored readable on your computer, and encryption protects what leaves it. **Encrypt history and notes on this PC** in [Settings](/docs/settings/#data) encrypts the text of every entry and note with a key kept in your credential store; images and files saved to disk stay plain, and so do details like times, types, pins and groups. The text and name of a [secret](/docs/clipboard-history/#secrets) are always encrypted, whether this setting is on or off. Anyone who can sign in to your system account can still read it. If other people can get into your computer, use your system's disk encryption as well.
+- **Your local data is plain unless you turn encryption on.** By default, history and notes are stored readable on your computer, and encryption protects what leaves it. **Encrypt history and notes on this PC** in [Settings](/docs/settings/#data) encrypts the text of every entry and note with a key kept in your credential store; images and files saved to disk stay plain, and so do details like times, types, pins and labels. The text and name of a [secret](/docs/clipboard-history/#secrets) are always encrypted, whether this setting is on or off. Anyone who can sign in to your system account can still read it. If other people can get into your computer, use your system's disk encryption as well.
 - **Your device key is only as safe as your system account.** Anyone who can sign in to your system account can reach your credential store, and with it your synced data.
 - **Updates are signed.** The app only installs an update whose signature matches the key built into it.
 - **Google sign-in happens in your own browser**, which then hands back to the app through an address that only exists on your computer. The app has no built-in browser window that could see your Google password.
