@@ -5,6 +5,16 @@ description: What a message or problem means, and what to do about it.
 
 Find the message you saw, or the problem you have, and follow the fix. Messages are quoted as the app shows them. If yours is not here, [open an issue](https://github.com/NotRover/RoverTools-Orange-Copy-Paste-App/issues) with the exact text.
 
+## Starting the app
+
+The app draws its windows with the Microsoft Edge WebView2 Runtime. Most PCs have it; some Windows 10 PCs do not. Setup checks for it after copying the files, and the app checks again each time it starts, so the two messages below can appear at either point. Both show Microsoft's download page as a link you can click: [developer.microsoft.com/en-us/microsoft-edge/webview2](https://developer.microsoft.com/en-us/microsoft-edge/webview2/).
+
+**"Orange Copy Paste needs the Microsoft Edge WebView2 Runtime" (Windows)** Click **Yes**. The app downloads Microsoft's installer, checks that Microsoft signed it, and runs it, and a Microsoft window shows the progress. This needs an internet connection. To install it yourself instead, click the link in the message.
+
+**"Orange Copy Paste cannot open without the Microsoft Edge WebView2 Runtime" (Windows)** You clicked **No**, or the install did not work, for example because the PC is offline; the message says which step failed. Setup still finishes. Click the link in the message, or **Yes** to open it, then download and run the **Evergreen Bootstrapper** and open Orange Copy Paste again.
+
+**"Orange Copy Paste could not start" (Windows)** Something the app needs failed before its window opened, and the error is under that line. If it mentions the webview runtime or WebView2, install the runtime from the link in the message, then open the app again. For any other error, [open an issue](https://github.com/NotRover/RoverTools-Orange-Copy-Paste-App/issues) and attach the log file the message names, `%APPDATA%\io.github.notrover.orange-copy-paste\logs\app.log`.
+
 ## Copying and pasting
 
 **Pressing <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> does nothing.** Check that the app is running: its icon should be in the system tray. On a Mac the default is <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> and the icon is in the menu bar. Then open Settings and look under **Popups**: if **Quick paste popup** is off, turn it on, and if **Quick paste shortcut** shows other keys, press those. On Linux with Wayland, the built-in shortcuts do not work; follow [How to set up hotkeys on Wayland](/docs/linux/#how-to-set-up-hotkeys-on-wayland).
