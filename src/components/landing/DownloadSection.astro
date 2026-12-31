@@ -2,17 +2,16 @@
 /**
  * The installers, linked directly.
  *
- * The links are baked in at build time and refreshed in the browser, so a
- * release published since the last site build still lands on the right file.
- * `data-dl` is what the script updates; if GitHub cannot be reached at either
- * point, every button falls back to the releases page.
+ * Every button links to the site's own /download address, which redirects to
+ * that file in the newest stable release (functions/download/[file].ts), so a
+ * release shows here without a site build. The version label is filled in by
+ * the script below from /api/latest, and stays hidden if that fails.
  */
 import { Icon } from 'astro-icon/components';
-import { fetchBuild, RELEASES_PAGE } from '../../lib/releases';
+import { DOWNLOAD_PATHS } from '../../lib/releases';
 import { REPO_URL } from '../../lib/github';
 import { osLogo } from './app-parts';
 
-const build = await fetchBuild();
 ---
 
 <section class="section dl" id="download">
@@ -28,31 +27,31 @@ const build = await fetchBuild();
 		    visitor's own platform gets the orange button (the script below). */}
 		<div class="dl-cards">
 			<div class="dl-card reveal">
-				<h3><span class="dl-logo" set:html={osLogo('windows', 22)} /><span class="dl-name">Windows</span><span class="dl-ver" data-dl-version hidden={!build}>{build ? `v${build.version}` : ''}</span></h3>
+				<h3><span class="dl-logo" set:html={osLogo('windows', 22)} /><span class="dl-name">Windows</span><span class="dl-ver" data-dl-version hidden></span></h3>
 				<p>An installer for Windows 10 and 11. It installs for your user only, so no admin rights are needed.</p>
 				<div class="dl-row">
-					<a class="btn btn-primary" data-main="windows" data-dl="windows" href={build?.windows ?? RELEASES_PAGE}>
+					<a class="btn btn-primary" data-main="windows" href={DOWNLOAD_PATHS.windows}>
 						Download the installer
 					</a>
 					<a class="dl-note-link" href="/docs/getting-started/">Setup notes</a>
 				</div>
 			</div>
 			<div class="dl-card reveal">
-				<h3><span class="dl-logo" set:html={osLogo('linux', 22)} /><span class="dl-name">Linux</span><span class="dl-beta">Beta</span><span class="dl-ver" data-dl-version hidden={!build}>{build ? `v${build.version}` : ''}</span></h3>
+				<h3><span class="dl-logo" set:html={osLogo('linux', 22)} /><span class="dl-name">Linux</span><span class="dl-beta">Beta</span><span class="dl-ver" data-dl-version hidden></span></h3>
 				<p>A .deb for Debian, Ubuntu and their relatives. Best on X11; Wayland needs one setup step.</p>
 				<div class="dl-row">
-					<a class="btn btn-ghost" data-main="linux" data-dl="deb" href={build?.deb ?? RELEASES_PAGE}>Download the .deb</a>
+					<a class="btn btn-ghost" data-main="linux" href={DOWNLOAD_PATHS.deb}>Download the .deb</a>
 					<a class="dl-note-link" href="/docs/linux/">Setup notes</a>
 				</div>
 			</div>
 			<div class="dl-card reveal">
-				<h3><span class="dl-logo" set:html={osLogo('apple', 22)} /><span class="dl-name">macOS</span><span class="dl-beta">Beta</span><span class="dl-ver" data-dl-version hidden={!build}>{build ? `v${build.version}` : ''}</span></h3>
+				<h3><span class="dl-logo" set:html={osLogo('apple', 22)} /><span class="dl-name">macOS</span><span class="dl-beta">Beta</span><span class="dl-ver" data-dl-version hidden></span></h3>
 				<p>One disk image per chip, for macOS 10.15 and later. The first launch asks for one permission.</p>
 				<div class="dl-row">
-					<a class="btn btn-ghost" data-main="mac" data-dl="macArm" href={build?.macArm ?? RELEASES_PAGE}>
+					<a class="btn btn-ghost" data-main="mac" href={DOWNLOAD_PATHS.macArm}>
 						Apple silicon
 					</a>
-					<a class="btn btn-ghost" data-dl="macIntel" href={build?.macIntel ?? RELEASES_PAGE}>Intel</a>
+					<a class="btn btn-ghost" href={DOWNLOAD_PATHS.macIntel}>Intel</a>
 					<a class="dl-note-link" href="/docs/macos/">Setup notes</a>
 				</div>
 			</div>
@@ -68,7 +67,7 @@ const build = await fetchBuild();
 			<a href={REPO_URL} target="_blank" rel="noopener">
 				<Icon name="lucide:github" size={16} />Open source. Browse the code on GitHub.
 			</a>
-			<a data-dl="page" href={build?.page ?? RELEASES_PAGE}>
+			<a href={DOWNLOAD_PATHS.page}>
 				<Icon name="lucide:file-text" size={16} />Release notes
 			</a>
 		</p>
@@ -177,8 +176,8 @@ const build = await fetchBuild();
 
 	/* The version sits at the far end of the heading row, in the card's top
 	   corner, level with the name and the same on every card. It is hidden
-	   when GitHub could not be asked, at build time or in the browser: no
-	   number beats a vague one. */
+	   until the script has the number, and stays hidden if it cannot get one:
+	   no number beats a vague one. */
 	.dl-ver {
 		margin-left: auto;
 		align-self: center;
@@ -265,11 +264,8 @@ const build = await fetchBuild();
 </style>
 
 <script>
-	/* The baked-in links are only as fresh as the last site build, and a release
-	   lands without one. This asks GitHub for the current build and repoints the
-	   buttons if it has moved on. It is allowed to fail - unauthenticated calls
-	   are rate limited per address, and the links it would replace already work. */
-	import { fetchBuild } from '../../lib/releases';
+	/* The buttons work without this script. It only adds the version label, from
+	   the site's /api/latest, and leaves it hidden if that cannot be reached. */
 
 	/* Orange goes on the visitor's own platform only, the same guess the hero
 	   makes: Windows unless the browser says Mac or Linux. The page is built
@@ -290,15 +286,14 @@ const build = await fetchBuild();
 		}
 	}
 
-	const build = await fetchBuild();
-	if (build) {
-		for (const el of document.querySelectorAll<HTMLAnchorElement>('a[data-dl]')) {
-			const href = build[el.dataset.dl as 'windows' | 'deb' | 'macArm' | 'macIntel' | 'page'];
-			if (href) el.href = href;
-		}
-		for (const el of document.querySelectorAll('[data-dl-version]')) {
-			el.textContent = `v${build.version}`;
-			(el as HTMLElement).hidden = false;
-		}
-	}
+	fetch('/api/latest')
+		.then((response) => (response.ok ? response.json() : null))
+		.then((build: { version?: string } | null) => {
+			if (!build?.version) return;
+			for (const el of document.querySelectorAll<HTMLElement>('[data-dl-version]')) {
+				el.textContent = `v${build.version}`;
+				el.hidden = false;
+			}
+		})
+		.catch(() => {});
 </script>

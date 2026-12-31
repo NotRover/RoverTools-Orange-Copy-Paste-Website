@@ -1,5 +1,6 @@
-# Cloudflare Pages config. The site is fully static, so Pages only needs to know
-# where the build lands - there are no Functions, bindings or runtime.
+# Cloudflare Pages config. The site is static apart from the download Functions
+# in functions/ (see the README's Download links), which Pages finds on its own,
+# so this only needs to know where the build lands. No bindings.
 #
 # The name is the pages.dev hostname, so it is also the public preview URL:
 # orange-copy-paste-app.pages.dev. Renaming it renames that.
