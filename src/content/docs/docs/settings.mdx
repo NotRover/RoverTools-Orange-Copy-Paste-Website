@@ -1,128 +1,215 @@
 ---
 title: Settings
-description: Every preference on the Settings screen, page by page.
+description: Every setting in Orange Copy Paste, page by page, with what it does and its default.
 ---
 
-import DocMock from '../../../components/docs/DocMock.astro';
-import AppShell from '../../../components/landing/AppShell.astro';
-import SettingsMock from '../../../components/landing/SettingsMock.astro';
+import Shot from '../../../components/docs/Shot.astro';
 
-Every preference on the Settings screen, in the order the screen shows them. Every section is on the screen in one scroll. The list beside them has one entry per section: pick one to jump to it, and the entry for the section you are looking at is lit. A yellow asterisk marks a setting you have changed from its default, and the list entry of the section it is in. The search box above the list shows only the settings whose name or description contains what you typed; clear it, or press Escape in the box, to see everything again.
+Every setting in the app, in the order the **Settings** screen shows them, with its default. To open the screen, click the gear at the bottom of the sidebar.
 
-<DocMock scale={0.6}>
-	<AppShell nav="settings">
-		<SettingsMock />
-	</AppShell>
-</DocMock>
+The list on the left has six pages: **General**, **Clipboard**, **Popups**, **Alerts**, **Privacy and data** and **Updates**. Click one to open it. **Search settings**, above the list, looks through all six pages at once. Press <kbd>Esc</kbd> in the box to clear it.
 
-## Which settings sync
+- A yellow asterisk marks a setting you changed from its default, and the page it is on.
+- A cloud icon marks a setting that is the same on all your devices.
 
-With [cloud sync](/docs/cloud-sync/) on, four things follow your account to every device:
-
-- your label list
-- the label colors
-- each group's send rule: **Share new items out** and its filters on the [Groups](/docs/groups/#sharing-into-a-group) screen, where a small cloud next to it marks this
-- **Token formats**, under [History](#history)
-
-Everything else stays on the device you set it on, including the theme, the clipboard layout and sort order, and every other setting on this page.
-
-When you sign in, this PC first takes your account's labels, send rules and token formats. After that it sends only what you change on this PC, so signing in on a new PC does not replace what your other devices use. An empty label list does not travel: deleting your last label removes it on this PC only.
-
-Older versions also synced **Close to system tray**, **Start minimized**, **In-app popup** with its **Copy operations** and **Paste operations** choices, the clipboard layout and sort order, and **Number-key paste slots**. After you update, each device keeps the value it has, and from then on you set these on each device. Devices still on an older version keep syncing them with each other until you update them too.
+The defaults below are those of a new install. If you updated from a version before 1.0, see [After an update from an older version](#after-an-update-from-an-older-version).
 
 ## General
 
-- **Close to system tray:** off by default. When on, closing the window minimizes the app to the tray instead of quitting.
-- **Run on startup:** off by default. Launches the app when you sign in to your computer, on Windows, macOS and Linux.
-- **Start minimized:** off by default. Starts the app hidden in the tray.
-- **Show splash screen on startup:** on by default. Shows a small notice by the tray at launch while the app checks for updates. It is also where automatic installs happen; see [Updates](/docs/updates/). Not on Linux.
-- **Show sync badges on cards:** on by default. The cloud icon that marks whether an entry has reached the server. Turning it off changes nothing about what syncs.
+<Shot name="settings-general" alt="The General page of Settings, with the list of pages on the left and the Startup and Window switches on the right." />
+
+### Startup
+
+- **Run on startup:** on. Opens the app when you sign in to your computer. On Windows, the last page of the setup window has the same switch.
+- **Start minimized:** on. The app starts in the system tray (the menu bar on a Mac), with no window.
+- **Splash screen:** on. Shows a small notice in the corner of the screen while the app starts and checks for updates. Automatic installs need it; see [Updates](/docs/updates/#installing-automatically). Not on Linux.
+
+### Window
+
+- **Close to system tray:** on. The app keeps running in the tray when you close its window. When off, closing the window quits the app.
+
+## Clipboard
+
+<Shot name="settings-clipboard" alt="The Clipboard page of Settings, with the History and Cards switches." />
+
+### History
+
+- **Keep history across restarts:** on. Your whole history stays when the app or the computer restarts. When off, the app deletes items when it quits, except pinned items, Saved items, and anything in the cloud or a group.
+- **Auto-save copied entries:** on. Adds each new copy to the **Saved** label. **Clear unsaved** keeps Saved items, so while this is on it removes only items you copied while it was off.
+- **Move repeat copies to the top:** on. When you copy something that is already in your history, that item moves to the top. When off, the copy is added as a new item.
+
+### Cards
+
+- **Click a card to view it:** off. A click copies the item and a double click opens it. When on, a click opens it and a double click copies it.
+- **Sync badges on cards:** on. A cloud icon on a card or a note shows whether it has synced. Turning this off does not change what syncs.
 
 ## Popups
 
-- **Copy popup:** on by default. Shows what the copy shortcut saved, with buttons to pin, label or share it. When off, the copy shortcut still saves the selection to history, without the popup.
-- **Copy shortcut:** <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> by default (<kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> on a Mac). Saves the selected text, image or file to history.
-- **Quick paste popup:** on by default. Opens your recent and pinned entries with the quick paste shortcut. When off, the app stops listening for that shortcut, so other apps can use it.
-- **Quick paste shortcut:** <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> by default (<kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> on a Mac). Opens the [quick-paste popup](/docs/quick-paste/). Greyed out while **Quick paste popup** is off.
+What the two popups do, and how to use them, is on the [Quick paste and capture](/docs/quick-paste/) page.
 
-Click a shortcut's keys to record a new combination; <kbd>Esc</kbd> cancels. **Reset** appears next to a changed shortcut and puts the default back. A combination the app refuses leaves the old one in place, with a message under the section. Steps: [How to change the popup shortcuts](/docs/quick-paste/#how-to-change-the-popup-shortcuts). Rules: [Popup shortcut rules](/docs/shortcuts/#popup-shortcut-rules).
+<Shot name="settings-popups" alt="The Popups page of Settings. Each popup has a switch, a shortcut, and a choice of layouts with a preview under it." />
 
-## Confirmations
+### Copy
 
-Both are on by default, because each action reaches beyond the device you are on.
+- **Copy popup:** on. Opens when you copy with the shortcut below. When off, the shortcut still saves the item, without the popup.
+- **Copy shortcut:** <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> (<kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> on a Mac). Saves the selected text, image or file to your history.
+- **Layout:** **Tiles**. The preview under the choice shows the popup as it will look. The options are:
+  - **Tiles:** a preview, with named buttons in a row under it.
+  - **Compact:** one line with the buttons, and no preview.
+  - **Preview on top:** the item and its preview in one box, with the buttons under it.
+  - **Cards:** a preview, with the buttons down the side.
 
-- **Confirm before deleting synced items:** asks first when you delete an item that has a cloud copy, since the delete also removes it from your other devices.
-- **Confirm before removing from a group:** asks first when you take an item out of a group, since it leaves the group for everyone in it.
-- **Confirm before removing everything from the cloud:** asks first when **Remove from cloud** on the Account screen takes all your items off the server and your other devices.
+### Quick paste
 
-Each confirmation dialog has its own *Don't ask again*, so you can silence one without the other.
+- **Quick paste popup:** on. Shows your recent and pinned items. When off, the app lets go of the shortcut below, so other apps can use those keys.
+- **Quick paste shortcut:** <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> (<kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> on a Mac). Opens the popup. You cannot change it while **Quick paste popup** is off.
+- **Layout:** **Cards**. The options are:
+  - **Tiles:** a list, with a preview of the selected item beside it.
+  - **Preview on top:** the preview above a list with one line for each item.
+  - **Cards:** a grid with three items in a row.
+- **Stay open after copying:** on. The popup stays open when you copy an item without pasting it. Pasting always closes the popup.
 
-## Notifications
+To set a shortcut, click **Change** beside its keys and press the new ones. <kbd>Esc</kbd> cancels. **Reset** shows beside a shortcut you changed, and puts the default back. Steps: [How to change the popup shortcuts](/docs/quick-paste/#how-to-change-the-popup-shortcuts). Which keys the app accepts: [Popup shortcut rules](/docs/shortcuts/#popup-shortcut-rules).
 
-- **Desktop notifications:** on by default. System notifications while the app is in the background.
-- **In-app popup:** on by default. The small toast at the bottom right, with separate checkboxes for **Copy operations** and **Paste operations**. Not on Linux.
+### Both popups
 
-## Sounds
+- **Keyboard controls:** on. The popups react to keys, such as a number to paste that item. When off, keys only search and close. The keys are listed in the [Shortcuts reference](/docs/shortcuts/).
 
-- **Test sounds:** play each cue once: **Arrived** (a shared item came in), **Invite** (a join request), **Group ready** (a group opened up for you), and **Refused** (an action was turned down).
-- **Sounds:** on by default. Turns every cue on or off. Under it, **Copying** and **Pasting** add a sound for each copy and paste; both ship off because they fire constantly.
+## Alerts
 
-Sounds are generated by the app; no audio files are involved.
+<Shot name="settings-alerts" alt="The Alerts page of Settings, with the Notifications, Sounds and Ask before switches." />
 
-## Quick Paste
+### Notifications
 
-- **Number-key paste slots:** how many entries the [quick-paste popup](/docs/quick-paste/) numbers for one-key paste, from 3 to 10. Default 3.
+- **Desktop notifications:** on. Shows notifications from your system while the app is in the background. Invites and comments in a group also show while you use another screen of the app.
+- **In-app popup:** on. Shows a small message at the bottom right of the screen. Not on Linux. Two switches under it choose when:
+  - **When you copy:** on.
+  - **When you paste:** on.
 
-## History
+### Sounds
 
-- **Keep history across restarts:** on by default. Applies to this PC only. When on, your whole history stays when the app or the PC restarts. When off, only pinned and Saved entries, and anything in the cloud or a group, stay; everything else is cleared when the app restarts.
-- **Click a card to view it:** off by default. When off, a click copies the entry and a double click opens it. When on, a click opens it and a double click copies.
-- **Auto-save copied entries:** on by default. Applies to this PC only. Adds every new capture to the Saved label. **Clear history** keeps Saved entries, so while this is on, **Clear history** removes only entries captured while it was off.
-- **Move repeat copies to the top:** on by default. Applies to this PC only. Copying something already in your history moves that entry to the top instead of adding it again. Turn it off to keep every copy as its own entry.
-- **Keep password manager copies:** on by default. Applies to this PC only. A copy your password manager marks as private is kept as a [secret](/docs/clipboard-history/#secrets), hidden until you choose to see it. Turn it off to leave these copies out of your history.
-- **Token formats:** the prefixes that name a kind of token. A [secret](/docs/clipboard-history/#secrets) that starts with one shows that kind and its last 4 characters. Type a prefix and a name, such as `sk-` and OpenAI key, and click **Add**; click the X on a row to remove it. **Built-in formats** lists the ones the app knows, each with a checkbox to switch it off. A prefix of your own that matches a built-in one renames it. When two prefixes match, the longer one wins. A prefix is 2 to 32 characters with no spaces, and a token must be one line of at least 20 characters. Syncs to your other devices.
-- **Keep paste popup open after copying:** on by default. Copying an entry from the paste popup leaves the popup open. Pasting still closes it.
+- **Sounds:** on. Plays a sound for shared items, invites and groups. Two switches under it add more:
+  - **When you copy:** off.
+  - **When you paste:** off.
+- **Test sounds:** four buttons, each of which plays one sound. **Arrived** is for a shared item that came in, **Invite** for an invite or a request to join, **Group ready** for a group you can now use, and **Refused** for something that was turned down.
 
-Older versions had **Keep history across restarts** and **Auto-save copied entries** off by default, and synced both between your devices. After you update, a PC that already has a value for either one keeps it, and a PC that never had one gets the new default, on. On each PC where you want your history kept, check that **Keep history across restarts** is on.
+### Ask before
 
-## Data
+Each of these asks you to confirm first. The question has a **Don't ask again** box, which turns off that one setting.
 
-- **Encrypt history and notes on this PC:** off by default. Applies to this PC only. When on, the text of every entry and note in the local database is encrypted with a key kept in this PC's credential store (Windows Credential Manager, the macOS Keychain, or the Secret Service on Linux). Images and files saved to disk are not. Turning it on or off rewrites every entry, which can take a few seconds on a large history; the switch moves once that is done. Each encrypted entry shows a shield next to the cloud icon on its card. If the app cannot read the key, the switch stays on and a note under it says new entries are being stored in plain text.
-- **Open data folder:** the **Open** button shows the folder holding your history, pinned entries, notes and settings.
-- **Open log folder:** the **Open** button shows the folder holding the app log. Attach `app.log` to a bug report; it holds no clipboard contents.
+- **Deleting synced items:** on. Deleting an item that is in the cloud also removes it from your other devices.
+- **Removing from a group:** on. The item is removed for everyone in the group.
+- **Removing everything from the cloud:** on. Removes all your items from the server and your other devices. The button is on the **Account** screen.
+
+## Privacy and data
+
+<Shot name="settings-privacy" alt="The Privacy and data page of Settings, with encryption, the list of secrets and keys the app knows, and the data and log folders." />
+
+### Privacy
+
+- **Encrypt history and notes:** off. Encrypts the text of every item and note on this device, with a key kept in your system's credential store: Windows Credential Manager, the macOS Keychain, or the Secret Service on Linux. Images and files are not encrypted. Switching it on or off can take a few seconds. An encrypted item has a shield on its card.
+
+The text of a [secret](/docs/clipboard-history/#secrets) is always encrypted on your device, also while this is off.
+
+If the app cannot read its key, a message under the switch says so, and new items are stored as plain text until it can.
+
+### Secrets
+
+- **Keep password manager copies:** on. Text your password manager marks as private is kept as a [secret](/docs/clipboard-history/#secrets), hidden until you choose to see it. When off, it is not kept at all. Images and files marked as private are never kept.
+- **Detect secrets and keys automatically:** on. Synced. When you copy a key the app knows by how it starts, such as a GitHub token, it is kept as a secret. The card shows the kind of key, how it starts and its last 4 characters. When off, no copy becomes a secret because of its text.
+
+The list under the switch holds the kinds of key the app knows:
+
+- **Built-in kinds:** the list starts with a few built-in kinds. The button under them, such as **Show 76 more**, opens all of them, each with a checkbox to turn it off.
+- **Add:** adds a kind of your own. Enter a name, such as `Shop API key`, and the characters it starts with, such as `shop_`. You can add up to 50. The start is 2 to 32 characters with no spaces, and the name is up to 40 characters.
+- **Same start twice:** if yours matches a built-in kind, your name is used. When two kinds match a key, the longer start is used.
+- **What counts as a key:** one line of at least 20 characters, with a digit somewhere after the start. Private key files, such as an SSH key, are also recognized.
+
+### Files on this PC
+
+Each row shows where the folder is now. **Reset** shows on a folder you changed, and moves it back to the standard place.
+
+- **Data folder:** your history, notes, images and settings. **Open** shows the folder. **Change** moves it; see [How to move your data folder](#how-to-move-your-data-folder).
+- **Log folder:** `app.log`, the file to attach to a bug report. It is in the data folder until you choose another place. **Open** shows the folder. **Change** moves the log at once, without a restart.
 
 ## Updates
 
-- **App version:** your current version, with **Check now**, then **Download**, then **Restart & install**, and the release notes inline.
-- **Check for updates automatically:** on by default. Turning it off also turns off automatic installs.
-- **Install updates automatically:** off by default. Not on Linux.
-- **Get beta versions:** off by default.
+How checks, installs and beta versions work is on the [Updates](/docs/updates/) page.
 
-How checks, installs and the beta channel behave is on the [Updates](/docs/updates/) page.
+<Shot name="settings-updates" alt="The Updates page of Settings, with the version, the Check now button and the update switches." />
 
-## Developer
+### App updates
 
-The last section on the screen. It starts with the **Developer options** switch, off by default; turning it on asks you to confirm, and the settings below then appear. Everything here stays on this PC and nothing in it syncs.
+- **Version:** the version you have. The button is **Check now**, then **Download** when there is a new version, then **Restart & install**. The release notes of the new version show under it.
+- **Check automatically:** on. Looks for a new version shortly after the app starts, and every 6 hours while it runs. Turning it off also turns off **Install automatically**.
+- **Install automatically:** on. Installs a new version when the app starts, never while you are working. Not on Linux.
+- **Beta versions:** off. Also offers you versions that are still being tested. Turning it off does not bring back an older version.
 
-- **Backend:** the server this install talks to. The label says **(default)** or **(custom)**. Enter your server URL and press **Discover** to fill in the Supabase URL, publishable key and reset page from the server, or type them yourself. **Test connection** tries the profile without saving it and lists what passed. **Save** takes effect at the next sign-in. While you are signed in the form is hidden, and an **Open Account** button takes you to the Account screen to sign out first. The setup is described on the [Self-hosting](/docs/developers/self-hosting/#point-the-app-at-your-server) page.
-- **Allow plain http on private networks:** off by default. Lets the server and Supabase URLs use `http://` to an address on your LAN, Tailscale network or a `.local` name. Anyone on that network can read the traffic. Public hosts still need `https://`.
-- **Pinned server certificate:** for a server with a self-signed certificate. Paste its SHA-256 fingerprint, or press **Test connection** and then **Use as pin** next to the fingerprint it saw. The pin applies to the server URL only.
-- **Connection:** what the sync engine sees: whether the server answers and how fast, its version and API version, whether its database and Redis are up, the certificate pin, the WebSocket state with the number of connections this run, this device's id, the sync cursor, when it last synced, the pending queue, pushes in flight, and your storage use when signed in. **Refresh** makes one request to the server. The small button beside **Reachable** sends 5 requests in a row and shows their average in place of the single round trip.
-- **Reset to default:** goes back to the server the app shipped with after a confirmation. It removes the custom server, its Supabase settings, the certificate pin and the plain-http rule, and leaves the update feed alone. It is greyed out while you are signed in or already on the default server.
-- **Update feed:** read updates from your own feed instead of the default stable and beta feeds, with the minisign public key its bundles are signed with. Leave the key empty for a mirror of the default feed. **Save** with an empty feed URL goes back to the default feeds.
+### Developer options
 
-### How to undo a developer setting
+Under **Advanced**, at the bottom of the **Updates** page. **Developer options** is off. Turning it on asks you to confirm, and then shows the settings below. They are for people who run their own server or build the app themselves. None of them sync.
 
-Turning **Developer options** off only hides the label. A custom server or a custom update feed stays in effect until you undo it. To see whether one is set, turn the switch on: **Backend** reads **(custom)**, or **Update feed** has a URL. To get back to a stock install:
+- **Backend:** the server this install uses, marked **(default)** or **(custom)**.
+  - **Server URL:** enter it and click **Discover** to fill in **Supabase URL**, **Supabase publishable key** and **Password reset page** from the server. You can also type them yourself.
+  - **Allow plain http on private networks:** off. Lets the server and Supabase URLs use `http://` for a local network, Tailscale or `.local` address. Anyone on that network can read the traffic. Public servers still need `https://`.
+  - **Pinned server certificate (SHA-256):** empty. For a server with a self-signed certificate. Paste its fingerprint, or click **Test connection** and then **Use as pin**. The pin applies to the server URL only.
+  - **Test connection:** tries the settings without saving them, and lists what passed.
+  - **Save:** the next sign-in uses this server. While you are signed in, you see an **Open Account** button in place of these fields, because you have to sign out first.
+- **Connection:** what sync sees now: whether the server answers and how fast, its versions, its database and Redis, the certificate pin, the live connection, this device's id, the sync position, what is waiting, and your storage when you are signed in. **Refresh** asks the server again. The small button beside **Reachable** sends 5 requests and shows the average time.
+- **Reset to default:** goes back to the server the app came with, after you confirm. It removes the custom server, its Supabase settings, the certificate pin and the plain http setting. It does not change **Update feed**. You have to sign out first.
+- **Update feed:** **Feed URL** reads updates from your own feed in place of the stable and beta ones. **Minisign public key** is the key its files are signed with. Leave the key empty for a copy of the default feed. To go back to the default feeds, clear **Feed URL** and click **Save**.
 
-1. Sign out on the **Account** screen if you are signed in.
-2. Under **Backend**, press **Reset to default** and confirm. The label goes back to **(default)**.
-3. Under **Update feed**, clear the feed URL and the key and press **Save**.
-4. Turn **Developer options** off.
+How to set up a server is on the [Self-hosting](/docs/developers/self-hosting/#point-the-app-at-your-server) page.
 
-Nothing on the custom server is deleted by any of this. Your account there, and anything you synced to it, stay until you remove them from that server.
+## Which settings sync
+
+With [cloud sync](/docs/cloud-sync/) on, these are the same on all your devices:
+
+- your labels, with their colors and icons
+- **Share new items out** and its choices, for each of your [groups](/docs/groups/#sharing-into-a-group)
+- **Detect secrets and keys automatically** and its list, under [Secrets](#secrets)
+
+Everything else is set on each device, including the theme, the layout and the sort order.
+
+When you sign in, the device first takes your account's labels, group choices and kinds of key. After that it sends only what you change on it, so signing in on a new device does not replace what your other devices use. If you delete your last label, it is removed on that device only.
+
+## How to move your data folder
+
+Move your data when you want it on another drive. You need enough free space there for a full copy.
+
+1. Open **Settings**, then **Privacy and data**.
+2. Beside **Data folder**, click **Change** and choose a folder. If it holds other files, the app makes its own folder inside it, named `Orange Copy Paste`.
+3. Read the question and click **Move and restart**.
+
+The app copies your data, restarts, and then deletes the old copy. A large history can take a while. **Cancel** stops it while the progress bar shows, and your data stays where it was.
+
+If the folder already holds data from this app, the question is **Use the data in this folder?** instead. **Use and restart** opens that data, and leaves the data you use now in its own folder.
+
+You cannot use a network folder, or the folder the app is installed in. If the drive with your data is not connected when the app starts, the app tells you and lets you try again.
+
+## How to undo a developer setting
+
+Turning **Developer options** off only hides the settings. A custom server or update feed stays in use until you undo it. To go back to the default ones:
+
+1. If you are signed in, sign out on the **Account** screen.
+2. Open **Settings**, then **Updates**, and turn on **Developer options** if it is off.
+3. Beside **Reset to default**, click the button and confirm. **Backend** now says **(default)**.
+4. Under **Update feed**, clear both fields and click **Save**.
+5. Turn **Developer options** off.
+
+This deletes nothing on the custom server. Your account and synced items stay there until you remove them from that server.
+
+## After an update from an older version
+
+An update does not change the settings you already have. If you updated from a version before 1.0:
+
+- **Run on startup**, **Start minimized**, **Close to system tray** and **Install automatically** stay off unless you had turned them on. Turn them on if you want the app to work like a new install.
+- **Keep history across restarts** and **Auto-save copied entries** were off by default in much older versions. Check that **Keep history across restarts** is on, on each device where you want to keep your history.
+- **Number-key paste slots** is gone. The number keys now always paste the first 10 items.
 
 ## Not on this screen
 
-- **Theme:** the light/dark button at the bottom of the sidebar. The app follows your system's light or dark setting until you pick one yourself; after that, your choice wins on this device. The theme does not sync.
-- **Sign-in, sync mode, devices, storage and the recovery code:** the **Account** screen. See [Cloud sync](/docs/cloud-sync/).
+- **Dark or light mode:** the sun or moon button in the sidebar. Until you click it, the app follows your system. The choice is for this device only.
+- **Account, sync, devices and storage:** the **Account** screen. See [Cloud sync](/docs/cloud-sync/).
+- **Options of a group:** the **Groups** screen. See [Groups and sharing](/docs/groups/).
+- **Layout and sort order:** the top bar of the **Clipboard** and **Notes** screens. See [Clipboard history](/docs/clipboard-history/#sort-and-layout).

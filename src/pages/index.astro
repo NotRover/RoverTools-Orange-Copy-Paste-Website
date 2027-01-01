@@ -2,18 +2,20 @@
 import '../styles/landing.css';
 import SiteNav from '../components/landing/SiteNav.astro';
 import Hero from '../components/landing/Hero.astro';
-import HowItWorks from '../components/landing/HowItWorks.astro';
+import Facts from '../components/landing/Facts.astro';
 import Features from '../components/landing/Features.astro';
-import Demo from '../components/landing/Demo.astro';
-import Showcase from '../components/landing/Showcase.astro';
-import SyncSecuritySection from '../components/landing/SyncSecuritySection.astro';
-import SpacesSection from '../components/landing/SpacesSection.astro';
+import Sync from '../components/landing/Sync.astro';
+import Groups from '../components/landing/Groups.astro';
+import Security from '../components/landing/Security.astro';
+import Themes from '../components/landing/Themes.astro';
+import Plans from '../components/landing/Plans.astro';
 import DownloadSection from '../components/landing/DownloadSection.astro';
-import FaqFooter from '../components/landing/FaqFooter.astro';
+import Faq from '../components/landing/Faq.astro';
+import SiteFooter from '../components/landing/SiteFooter.astro';
 
 const title = 'Orange Copy Paste - The clipboard that remembers';
 const description =
-	'Cross-device smart clipboard with history, notes and end-to-end encrypted sync. Free, works offline, for Windows, macOS and Linux.';
+	'Orange Copy Paste saves the text, pictures and files you copy, so you can paste any of them again. Free, works offline, with end-to-end encrypted sync. For Windows, macOS and Linux.';
 
 // Absolute URLs for canonical + social cards, built from the resolved `site`.
 const canonical = new URL('/', Astro.site).href;
@@ -41,6 +43,8 @@ const jsonLd = {
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="preload" href="/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin />
+		<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
 		<title>{title}</title>
 		<meta name="description" content={description} />
 		<link rel="canonical" href={canonical} />
@@ -72,146 +76,25 @@ const jsonLd = {
 		<link rel="icon" type="image/png" href="/favicon-32.png" />
 		<link rel="apple-touch-icon" href="/app-icon.png" />
 		<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
-		<script is:inline>
-			document.documentElement.classList.add('js');
-		</script>
 	</head>
 	<body class="landing">
 		<SiteNav />
 		<main>
 			<Hero />
-			<HowItWorks />
+			<Facts />
 			<Features />
-			<Demo />
-			<Showcase />
-			<SpacesSection />
-			<SyncSecuritySection />
+			<Sync />
+			<Groups />
+			<Security />
+			<Themes />
+			<Plans />
 			<DownloadSection />
+			<Faq />
 		</main>
-		<FaqFooter />
+		<SiteFooter />
 
 		<script>
-			// scroll reveals; disabled entirely under reduced motion (CSS shows everything)
-			const io = new IntersectionObserver(
-				(entries) => {
-					for (const e of entries) {
-						if (e.isIntersecting) {
-							e.target.classList.add('in');
-							io.unobserve(e.target);
-						}
-					}
-				},
-				{ rootMargin: '0px 0px -8% 0px' }
-			);
-			document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
-		</script>
-
-		<script>
-			// Eased inertia scrolling for the landing page: the wheel nudges a target
-			// and the page glides toward it, so scrolling reads slow and smooth instead
-			// of stepping. Progressive enhancement - it only runs with a fine pointer and
-			// motion allowed. Touch keeps its own native momentum; reduced motion and
-			// no-JS both fall back to the plain scroll (and CSS handles anchor jumps).
-			(() => {
-				const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-				const coarse = matchMedia('(pointer: coarse)');
-				if (reduce.matches || coarse.matches) return;
-
-				const doc = document.documentElement;
-				// take anchor animation off the browser so it can't fight the loop below
-				doc.style.scrollBehavior = 'auto';
-
-				const EASE = 0.085; // lower glides longer and feels slower to settle
-				const WHEEL = 0.9; // slightly shorter travel per notch
-				const maxY = () => doc.scrollHeight - window.innerHeight;
-				const clamp = (v) => Math.max(0, Math.min(v, maxY()));
-
-				let target = window.scrollY;
-				let current = target;
-				let raf = null;
-
-				const tick = () => {
-					current += (target - current) * EASE;
-					if (Math.abs(target - current) < 0.5) {
-						current = target;
-						window.scrollTo(0, current);
-						raf = null;
-						return;
-					}
-					window.scrollTo(0, current);
-					raf = requestAnimationFrame(tick);
-				};
-				const start = () => {
-					if (raf == null) raf = requestAnimationFrame(tick);
-				};
-
-				// let a scrollable region under the pointer (code block, inner list) keep
-				// its own scroll instead of moving the page
-				const scrollableUnder = (node, dy) => {
-					while (node && node !== document.body && node !== doc) {
-						if (node.nodeType === 1) {
-							const s = getComputedStyle(node);
-							if (
-								/(auto|scroll)/.test(s.overflowY) &&
-								node.scrollHeight > node.clientHeight
-							) {
-								const atTop = node.scrollTop <= 0;
-								const atBottom =
-									node.scrollTop + node.clientHeight >= node.scrollHeight - 1;
-								if ((dy < 0 && !atTop) || (dy > 0 && !atBottom)) return true;
-							}
-						}
-						node = node.parentNode;
-					}
-					return false;
-				};
-
-				window.addEventListener(
-					'wheel',
-					(e) => {
-						if (e.ctrlKey) return; // pinch-zoom
-						if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return; // horizontal intent
-						let dy = e.deltaY;
-						if (e.deltaMode === 1) dy *= 16; // lines -> approx px
-						else if (e.deltaMode === 2) dy *= window.innerHeight; // pages
-						if (scrollableUnder(e.target, dy)) return;
-						e.preventDefault();
-						target = clamp(target + dy * WHEEL);
-						start();
-					},
-					{ passive: false }
-				);
-
-				// resync when something other than the loop moved the page (keyboard,
-				// scrollbar drag, focus, browser restore)
-				window.addEventListener(
-					'scroll',
-					() => {
-						if (raf == null) {
-							target = window.scrollY;
-							current = target;
-						}
-					},
-					{ passive: true }
-				);
-				window.addEventListener('resize', () => {
-					target = clamp(target);
-				});
-
-				// glide to in-page anchors with the same easing
-				document.addEventListener('click', (e) => {
-					const a = e.target.closest && e.target.closest('a[href*="#"]');
-					if (!a) return;
-					const url = new URL(a.href, location.href);
-					if (url.pathname !== location.pathname || !url.hash) return;
-					const el = document.getElementById(decodeURIComponent(url.hash.slice(1)));
-					if (!el) return;
-					e.preventDefault();
-					history.pushState(null, '', url.hash);
-					target = clamp(el.getBoundingClientRect().top + window.scrollY);
-					start();
-				});
-			})();
+			import '../lib/smooth-scroll';
 		</script>
 	</body>
 </html>

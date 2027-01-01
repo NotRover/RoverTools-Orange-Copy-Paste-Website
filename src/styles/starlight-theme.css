@@ -1,7 +1,7 @@
 /* Starlight theme tuned to the app's own tokens (App.css in the client repo).
    Accent #ff3e1c is identical in both themes, exactly like the app. */
 
-@import url('https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap');
+@import './fonts.css';
 
 :root {
 	--sl-font: 'Inter', 'Segoe UI', sans-serif;
@@ -41,6 +41,7 @@
 	font-weight: 700;
 }
 
+.content-panel h1,
 .sl-markdown-content h1,
 .sl-markdown-content h2,
 .sl-markdown-content h3 {
@@ -48,15 +49,15 @@
 	letter-spacing: -0.01em;
 }
 
-/* keycap style used across the docs for hotkeys */
+/* keys, as the app draws them in its settings */
 .sl-markdown-content kbd {
-	font-family: var(--sl-font-mono);
-	font-size: 0.82em;
-	padding: 0.12em 0.5em;
-	border: 1px solid var(--sl-color-gray-4);
-	border-bottom-width: 2px;
+	font-family: var(--sl-font);
+	font-size: 0.84em;
+	font-weight: 600;
+	padding: 0.18em 0.5em;
 	border-radius: 7px;
-	background: var(--sl-color-gray-6);
+	background: var(--oc-control);
+	color: var(--sl-color-white);
 	white-space: nowrap;
 }
 
@@ -85,32 +86,188 @@
       practice") on one line, and leaves the content panel where Starlight puts it.
 
    2. Put a gutter between the content panel and the TOC. Starlight leaves none, so
-      a `wide` DocMock plate - which bleeds out to the content-panel edge by design
-      to use the full pane - has its right border land flush against the TOC column.
-      The gap gives that border breathing room. (`.lg:sl-flex` is a real Starlight
+      a diagram, which bleeds out to the content-panel edge by design, would land
+      flush against the TOC column. (`.lg:sl-flex` is a real Starlight
       class; the colon is escaped.) */
 @media (min-width: 72rem) {
-	.right-sidebar-container {
+	.right-sidebar-container,
+	.right-sidebar {
 		width: 13rem;
 	}
 
+	.right-sidebar-panel .sl-container {
+		width: auto;
+		max-width: none;
+	}
+
 	.lg\:sl-flex {
-		gap: 6rem;
+		gap: clamp(2rem, calc((100vw - 72rem) / 3), 6rem);
+	}
+
+	/* Starlight's own width leaves no room for the gap, and the contents column
+	   ran off the window. */
+	.main-pane {
+		flex: 1;
+		width: auto;
+		min-width: 0;
 	}
 }
 
-/* Align the hairline under the page title with the reading column. Starlight
-   draws it as a border-top on the content panel that holds the body, so it spans
-   the full panel - wider than the 45rem text column and the heading above it.
-   Move the line onto the inner container (the text column) and shift the panel's
-   top padding with it, so the divider matches the text width with no change to
-   vertical spacing. Applies to every docs page, which all share this structure. */
+/* ---- Surfaces, not lines: the app's look --------------------------------
+   Blocks sit on --oc-surface with round corners and have no border. Rows that
+   belong together are joined tiles: a small gap, round only on the outside. */
+
+:root {
+	--oc-surface: #181818;
+	--oc-surface-hover: #202020;
+	--oc-control: #2b2b2b;
+	--oc-on-accent: #140300;
+	--sl-color-hairline: transparent;
+	--sl-color-hairline-shade: transparent;
+	--sl-color-hairline-light: transparent;
+	--sl-color-bg-nav: var(--sl-color-black);
+	--sl-color-bg-sidebar: var(--sl-color-black);
+	--sl-color-bg-inline-code: var(--oc-control);
+	--sl-shadow-sm: none;
+	--sl-shadow-md: none;
+}
+
+:root[data-theme='light'] {
+	--oc-surface: #ffffff;
+	--oc-surface-hover: #f8f8f8;
+	--oc-control: #e2e2e2;
+	--oc-on-accent: #ffffff;
+}
+
 .content-panel + .content-panel {
 	border-top: 0;
 	padding-top: 0;
 }
 
-.content-panel + .content-panel > .sl-container {
-	border-top: 1px solid var(--sl-color-hairline);
-	padding-top: 1.5rem;
+:is(.sl-markdown-content) code:not(pre code) {
+	border-radius: 6px;
+}
+
+/* search */
+site-search > button[data-open-modal] {
+	border: 0;
+	border-radius: 12px;
+	background: var(--oc-surface);
+	color: var(--sl-color-gray-2);
+}
+
+site-search > button[data-open-modal]:hover {
+	background: var(--oc-surface-hover);
+	color: var(--sl-color-white);
+}
+
+site-search > button[data-open-modal] > kbd {
+	border-radius: 7px;
+	background: var(--oc-control);
+}
+
+/* the contents button on a phone, and the links in the top bar */
+mobile-starlight-toc summary .toggle {
+	border: 0;
+	border-radius: 10px;
+	background: var(--oc-surface);
+}
+
+.docs-badge {
+	height: 2.25rem;
+	padding: 0 0.75rem;
+	border-radius: 10px;
+	background: var(--oc-surface);
+	color: var(--sl-color-white);
+	font-size: 0.9rem;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.docs-badge:hover {
+	background: var(--oc-surface-hover);
+}
+
+.social-icons::after {
+	border: 0;
+}
+
+/* the list of pages */
+.sidebar-content a {
+	padding: 0.42rem 0.75rem;
+	border-radius: 10px;
+}
+
+.sidebar-content a:hover {
+	background: var(--oc-surface);
+}
+
+.sidebar-content a[aria-current='page'],
+.sidebar-content a[aria-current='page']:hover {
+	background: #ff3e1c;
+	color: var(--oc-on-accent);
+}
+
+.sidebar-content ul ul li {
+	border-inline-start: 0;
+}
+
+/* notes and warnings */
+.sl-markdown-content .starlight-aside {
+	border: 0;
+	border-radius: 16px;
+	padding: 1rem 1.15rem;
+}
+
+/* tables, as joined tiles; code blocks are set in astro.config.mjs */
+.sl-markdown-content table:not(:where(.not-content *)) {
+	border-collapse: separate;
+	border-spacing: 3px;
+	margin-inline: -3px;
+}
+
+.sl-markdown-content :is(th, td):not(:where(.not-content *)) {
+	padding: 0.6rem 0.9rem;
+	border: 0;
+	border-radius: 5px;
+	background: var(--oc-surface);
+}
+
+.sl-markdown-content th:not(:where(.not-content *)) {
+	background: var(--oc-control);
+	color: var(--sl-color-white);
+}
+
+.sl-markdown-content tr > :is(th, td):first-child:not(:where(.not-content *)) {
+	padding-inline-start: 0.9rem;
+}
+
+.sl-markdown-content thead tr:first-child th:first-child {
+	border-start-start-radius: 14px;
+}
+
+.sl-markdown-content thead tr:first-child th:last-child {
+	border-start-end-radius: 14px;
+}
+
+.sl-markdown-content tbody tr:last-child td:first-child {
+	border-end-start-radius: 14px;
+}
+
+.sl-markdown-content tbody tr:last-child td:last-child {
+	border-end-end-radius: 14px;
+}
+
+/* cards, and the previous and next links */
+.card,
+.sl-link-card,
+.pagination-links > a {
+	border: 0;
+	border-radius: 16px;
+	background: var(--oc-surface);
+}
+
+.sl-link-card:hover,
+.pagination-links > a:hover {
+	background: var(--oc-surface-hover);
 }

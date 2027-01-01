@@ -12,8 +12,7 @@
    like the Mermaid config. */
 .mermaid-plate {
 	background: #0e0e0e;
-	border: 1px solid #1e1e1e;
-	border-radius: 12px;
+	border-radius: 20px;
 	padding: clamp(0.9rem, 2.5vw, 1.6rem);
 	overflow-x: auto;
 }

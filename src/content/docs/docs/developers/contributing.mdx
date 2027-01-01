@@ -3,8 +3,8 @@ title: Contributing
 description: How to set up each repo, run the checks, and open a change.
 ---
 
-Contributions are welcome. Each repo has its own `CONTRIBUTING.md` with the details; this is the
-short version.
+This page shows you how to set up each repo, run its checks and open a change. Each repo has its
+own `CONTRIBUTING.md` with the details.
 
 ## The three repos
 
@@ -32,17 +32,26 @@ git clone https://github.com/NotRover/RoverTools-Orange-Copy-Paste-Website.git o
 ```bash
 bun install
 bun run tauri dev        # full app
-bun run build            # typecheck + build the frontend
+bun run design:check     # colors and sizes come from the design system
+bun run build            # design check, typecheck and frontend build
 cd src-tauri && cargo check
 ```
 
 **Backend** (from the backend repo, via uv):
 
 ```bash
+uv sync
 uv run uvicorn src.main:app --reload   # or: docker-compose up
 uv run ruff check src
 uv run ty check src
 uv run pytest
+```
+
+The tests need a Postgres database named `clipboard_test` on your computer. With the stack from
+`docker-compose up` running, create it once:
+
+```bash
+docker-compose exec db createdb -U postgres clipboard_test
 ```
 
 **Website** (from the website repo):
@@ -66,6 +75,10 @@ accounts).
 - A change that crosses the client/backend wire is a change to both repos. The wire contract has
   one home, the [backend architecture doc](https://github.com/NotRover/RoverTools-Orange-Copy-Paste-Backend/blob/main/docs/architecture.md);
   update it in the same change.
+- To change how the app looks, read its
+  [design system](https://github.com/NotRover/RoverTools-Orange-Copy-Paste-App/blob/main/orange-copy-paste-clipboard-app-rust/docs/design.md)
+  first. Use its named colors and sizes and its shared controls, and update the doc in the same
+  change.
 - Never re-implement encryption, key handling, or merge logic on the TypeScript side. The Rust
   core owns all of it.
 - Commit messages are `type(scope): subject` in lowercase, with a few single-line bullets on what

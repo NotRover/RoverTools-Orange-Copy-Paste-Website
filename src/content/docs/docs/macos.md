@@ -3,11 +3,11 @@ title: Mac notes
 description: Which download to pick, the two prompts on first launch, and what differs from Windows.
 ---
 
-Which download to pick, the two things macOS asks on first launch, and what differs from the Windows app. The Mac app is in beta: it came later than the Windows app, so expect a rough edge or two and [report](https://github.com/NotRover/RoverTools-Orange-Copy-Paste-App/issues) what you hit. It runs on macOS 10.15 and later, on Apple silicon and Intel.
+Which download to pick, the two things macOS asks on first launch, and what differs from the Windows app. The Mac app is in beta, so please [report](https://github.com/NotRover/RoverTools-Orange-Copy-Paste-App/issues) any problem you hit. It runs on macOS 10.15 and later, on Apple silicon and Intel.
 
 ## Which download
 
-Each release has two Mac files. Pick the one for your chip:
+Each [release](https://github.com/NotRover/RoverTools-Orange-Copy-Paste-App/releases/latest) has two Mac files. Pick the one for your chip:
 
 | File | For |
 |---|---|
@@ -32,9 +32,10 @@ Updates from inside the app never trigger this. It only applies to a file you do
 
 ## What differs from Windows
 
-- **Cmd instead of Ctrl.** The global shortcuts are <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> for quick paste and <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> for capture by default, and every other shortcut swaps Ctrl for Cmd and Alt for Option. You can change the two popup shortcuts in Settings, under **Popups**; on a Mac a new one needs <kbd>Cmd</kbd>, <kbd>Ctrl</kbd> or <kbd>Option</kbd>. The [Shortcuts reference](/docs/shortcuts/) lists them all.
-- **No Dock icon.** The app lives in the menu bar, like it lives in the system tray on Windows. Click the orange icon to open the window. It is not in the Cmd+Tab switcher.
+- **Cmd instead of Ctrl.** The global shortcuts are <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> for quick paste and <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> for capture by default, and every other shortcut swaps Ctrl for Cmd and Alt for Option. You can change the two popup shortcuts in Settings, **Popups**; on a Mac a new one needs <kbd>Cmd</kbd>, <kbd>Ctrl</kbd> or <kbd>Option</kbd>. The [Shortcuts reference](/docs/shortcuts/) lists them all.
+- **No Dock icon.** The app lives in the menu bar, like it lives in the system tray on Windows. A new install starts there without a window, and closing the window keeps the app running. Click the orange icon to open the window. It is not in the Cmd+Tab switcher.
 - **The window hides when a popup closes with nothing else open.** That is how focus goes back to the app you were in, so the paste lands there.
-- **Run on startup** uses a Login Item under your account. Turn it on in Settings as on Windows.
+- **Run on startup** is on for a new install. Turn it off in Settings, **General**.
+- **Your keys** are kept in the macOS Keychain.
 
-Everything else, from history and notes to sync and groups, works the same way.
+Everything else, from history and notes to sync and groups, works the same way. To learn the basics, go to [Getting started](/docs/getting-started/). If something does not work, see [Troubleshooting](/docs/troubleshooting/).

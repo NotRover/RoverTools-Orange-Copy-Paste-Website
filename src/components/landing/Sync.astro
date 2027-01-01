@@ -1,0 +1,77 @@
+---
+import Clip from '../media/Clip.astro';
+
+const points = [
+	{ title: 'Automatic, or your choice', text: 'New items sync as you copy them. Or turn that off and upload only the ones you pick.' },
+	{ title: 'It catches up', text: 'Turn on a computer that was off for a week, and it gets everything it missed.' },
+	{ title: 'You see every device', text: 'Check which computers are online, and sign one out from any of the others.' },
+];
+---
+
+<section class="section" id="sync">
+	<div class="wrap">
+		<div class="head">
+			<h2>Copy on one computer, paste on the other</h2>
+			<p>
+				Sign in on your Windows, Mac and Linux computers and they share one history. Everything is
+				encrypted before it is sent.
+			</p>
+		</div>
+		<div class="tiles">
+			<div class="tile shot">
+				<div class="frame"><Clip name="sync" sizes="(max-width: 1250px) 100vw, 1180px" width={1600} height={1000} label="Text and a picture copied on a laptop appear a moment later on an iMac." /></div>
+			</div>
+			<ul class="points">
+				{
+					points.map((p) => (
+						<li class="tile">
+							<h3>{p.title}</h3>
+							<p>{p.text}</p>
+						</li>
+					))
+				}
+			</ul>
+		</div>
+	</div>
+</section>
+
+<style>
+	.shot .frame {
+		margin: var(--frame);
+	}
+
+	.shot :global(.clip) {
+		border-radius: 0;
+	}
+
+	.points {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: var(--joint);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.points .tile {
+		padding: 1.5rem 1.6rem;
+	}
+
+	h3 {
+		margin: 0;
+		font-size: 1.05rem;
+		font-weight: 600;
+	}
+
+	.points p {
+		margin: 0.3rem 0 0;
+		color: var(--text-secondary);
+		font-size: 0.95rem;
+	}
+
+	@media (max-width: 860px) {
+		.points {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+</style>

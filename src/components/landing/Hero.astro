@@ -1,712 +1,136 @@
 ---
-import AppShell from './AppShell.astro';
-import CardMenu from './CardMenu.astro';
-import HistoryScreen from './HistoryScreen.astro';
-import { CHIP_ICONS, GROUP_COLORS, KIND_COLORS, TYPE_LABELS } from './app-parts';
-
-/* The Yesterday group. Static, because the animation only ever touches the
-   Today group - and a second group is what gives the timeline rail two ends,
-   a divider between the days, and something below the fold to scroll to. */
-const earlier = [
-	{
-		kind: 'text',
-		text: 'Rotate the group key before the beta goes out, then re-wrap for everyone.',
-		group: ['release', 'amber'],
-	},
-	{ kind: 'document', text: 'meeting-notes-aug-20.md' },
-	{ kind: 'url', text: 'staging.rovertools.app/preview/920x560' },
-	{ kind: 'folder', text: '/home/rio/projects/orangecp/assets/press' },
-] as const;
-
+import Clip from '../media/Clip.astro';
 import { DOWNLOAD_PATHS } from '../../lib/releases';
-import { osLogo } from './app-parts';
+import { osLogo } from '../../lib/os-logos';
 
-/* Straight at the installer rather than at the download section: the section is
-   still there for anyone who wants the other file or the version. One button
-   per platform is rendered and only the visitor's is shown (Windows until the
-   script runs, and for anyone it cannot place). Each links to the site's own
-   /download address, which always redirects to the newest stable release. */
+/* One button per platform is rendered and only the visitor's is shown: Windows
+   until the script runs, and for anyone it cannot place. Each links to the site's
+   own /download address, which redirects to the newest stable release. */
 const primary = [
-	{ os: 'windows', logo: 'windows', label: 'Download for Windows', href: DOWNLOAD_PATHS.windows, beta: false },
-	{ os: 'mac', logo: 'apple', label: 'Download for Mac', href: DOWNLOAD_PATHS.macArm, beta: true },
-	{ os: 'linux', logo: 'linux', label: 'Download for Linux', href: DOWNLOAD_PATHS.deb, beta: true },
+	{ os: 'windows', logo: 'windows', label: 'Download for Windows', href: DOWNLOAD_PATHS.windows, also: 'macOS and Linux' },
+	{ os: 'mac', logo: 'apple', label: 'Download for Mac', href: DOWNLOAD_PATHS.macArm, also: 'Intel Macs, Windows and Linux' },
+	{ os: 'linux', logo: 'linux', label: 'Download for Linux', href: DOWNLOAD_PATHS.deb, also: 'Windows and macOS' },
 ] as const;
-
-/* What the line under the button offers: the other two platforms, plus the
-   build the button did not pick on a Mac (Intel). It links to the download
-   section, where every file is. */
-const others = {
-	windows: { lead: '', items: [['apple', 'macOS'], ['linux', 'Linux']] },
-	mac: { lead: 'Apple silicon build. ', items: [['apple', 'Intel Macs'], ['windows', 'Windows'], ['linux', 'Linux']] },
-	linux: { lead: 'Deb package. ', items: [['windows', 'Windows'], ['apple', 'macOS']] },
-} as const;
 ---
 
 <section class="hero">
-	<div class="wrap wrap--wide hero-grid">
-		<div class="hero-copy">
-			<p class="eyebrow">Smart clipboard for Windows, macOS and Linux</p>
-			<h1>The clipboard that remembers.</h1>
-			<p class="sub">
-				Orange Copy Paste keeps the text, images and files you copy in a searchable
-				history, next to your notes, on every device. End-to-end encrypted, and fully
-				usable offline.
-			</p>
-			<div class="ctas">
-				{
-					primary.map((p) => (
-						<a
-							class="btn btn-primary"
-							data-os={p.os}
-							href={p.href}
-							hidden={p.os !== 'windows'}
-						>
-							<span class="cta-logo" set:html={osLogo(p.logo, 18, 'currentColor')} />
-							{p.label}
-							{p.beta && <span class="cta-beta">Beta</span>}
-						</a>
-					))
-				}
-				<a class="btn btn-ghost" href="/docs/">Read the docs</a>
-			</div>
+	<div class="wrap hero-copy">
+		<h1>The clipboard that remembers</h1>
+		<p class="sub">
+			Orange Copy Paste saves the text, pictures and files you copy. Press{' '}
+			<kbd data-mod>Ctrl</kbd> <kbd>Shift</kbd> <kbd>V</kbd> in any app to paste any of them again.
+		</p>
+		<div class="ctas">
 			{
-				primary.map((p) => {
-					const o = others[p.os];
-					return (
-						<p class="meta" data-os={p.os} hidden={p.os !== 'windows'}>
-							<span class="meta-line">Free. No account needed. {o.lead}</span>
-							<a class="meta-link" href="#download">
-								Also for
-								{o.items.map(([logo, name], i) => (
-									<>
-										{i > 0 && (i === o.items.length - 1 ? ' and' : ',')}{' '}
-										<span class="meta-os">
-											<span class="meta-logo" set:html={osLogo(logo, 13)} />
-											{name}
-										</span>
-									</>
-								))}
-							</a>
-						</p>
-					);
-				})
+				primary.map((p) => (
+					<a class="btn btn-primary btn-large" data-os={p.os} href={p.href} hidden={p.os !== 'windows'}>
+						<span class="logo" set:html={osLogo(p.logo, 20, 'currentColor')} />
+						{p.label}
+					</a>
+				))
 			}
+			<a class="btn btn-tonal btn-large" href="/docs/">Read the docs</a>
 		</div>
-
-		<div class="hero-demo" aria-hidden="true">
-			<!-- the thing being copied -->
-			<div class="capture-strip">
-				<div class="capture-src">
-					<span class="sweep" id="sweep">Meet at the station, platform 4, 9:40</span>
-				</div>
-				<div class="capture-keys">
-					<span class="kbd" data-key>Ctrl</span>
-					<span class="kbd" data-key data-shift>Shift</span>
-					<span class="kbd" data-key>C</span>
-				</div>
-			</div>
-
-			<!-- the app window, drawn from the shared shell so it matches the product -->
-			<AppShell nav="clipboard" class="hero-window">
-				<HistoryScreen count={128} groups={3} gridId="stack" scrollbar thumbTop={2} thumbHeight={40}>
-					{
-						earlier.map((e) => (
-							<div class="oc-card" slot="earlier">
-								<div class="oc-card-body">
-									<p class="oc-card-text oc-card-text--clamp">{e.text}</p>
-									<div class="oc-card-footer">
-										<span class="oc-chips">
-											<span class="oc-chip" style={`--cc:${KIND_COLORS[e.kind]}`}>
-												<Fragment set:html={CHIP_ICONS[e.kind]} />
-												<span class="oc-chip-label">{TYPE_LABELS[e.kind]}</span>
-											</span>
-											{'group' in e && e.group && (
-												<span
-													class="oc-chip oc-chip--group"
-													style={`--cc:${GROUP_COLORS[e.group[1]]}`}
-												>
-													<span class="oc-chip-dot" />
-													<span class="oc-chip-label">{e.group[0]}</span>
-												</span>
-											)}
-										</span>
-										<span class="oc-time">Yesterday</span>
-									</div>
-								</div>
-							</div>
-						))
-					}
-				</HistoryScreen>
-				<CardMenu slot="overlay" spaces={2} />
-				<div class="oc-pill-row">
-					<div class="oc-stat-pill">
-						<span class="oc-stat"><b>86</b> text</span>
-						<span class="oc-stat-sep"></span>
-						<span class="oc-stat"><b>21</b> img</span>
-						<span class="oc-stat-sep"></span>
-						<span class="oc-stat"><b>128</b> total</span>
-					</div>
-					<div class="oc-sync-pill"><span class="dot"></span>Sync connected</div>
-				</div>
-				<div class="fake-cursor" id="fcur" slot="overlay">
-					<span class="click-ring"></span>
-					<svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 2l0 17 4.2-3.6 2.6 6 3-1.3-2.6-5.9 6-.6z" fill="#fff" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg>
-				</div>
-			</AppShell>
-		</div>
+		{
+			primary.map((p) => (
+				<p class="meta" data-os={p.os} hidden={p.os !== 'windows'}>
+					Free, and you do not need an account. <a href="#download">Also for {p.also}</a>
+				</p>
+			))
+		}
+	</div>
+	<div class="wrap">
+		<Clip
+			name="paste"
+			width={1600}
+			height={1000}
+			eager
+			sizes="(max-width: 720px) 130vw, (max-width: 1250px) 100vw, 1200px"
+			class="hero-clip"
+			label="Three things copied earlier are pasted into an email: an address by clicking it, a booking reference by pressing 1, and a poster."
+		/>
 	</div>
 </section>
 
 <script>
-	import { CHIP_ICONS } from './app-parts';
-	import { makeCard } from './mock-cards';
-
-	/* Show the button for the visitor's own desktop. Phones and anything else
-	   unplaced keep the Windows one, which is the download section's first card
-	   too. A Mac cannot tell its chip from here (Safari and Chrome both report
-	   MacIntel), so the Mac button takes the Apple silicon build and its meta line
-	   points at the Intel one. */
-	{
-		const ua = navigator.userAgent;
-		const plat = (navigator as Navigator & { userAgentData?: { platform?: string } }).userAgentData?.platform ?? navigator.platform ?? '';
-		let os = 'windows';
-		if (/mac/i.test(plat) || /Macintosh/.test(ua)) os = 'mac';
-		else if (/linux/i.test(plat) && !/Android/i.test(ua)) os = 'linux';
-		for (const el of document.querySelectorAll<HTMLElement>('.hero [data-os]')) {
-			el.hidden = el.dataset.os !== os;
-		}
+	/* show the button for the visitor's platform */
+	const ua = navigator.userAgent;
+	const plat =
+		(navigator as Navigator & { userAgentData?: { platform?: string } }).userAgentData?.platform ??
+		navigator.platform ??
+		'';
+	let os = 'windows';
+	if (/mac/i.test(plat) || /Macintosh/.test(ua)) os = 'mac';
+	else if (/linux/i.test(plat) && !/Android/i.test(ua)) os = 'linux';
+	for (const el of document.querySelectorAll<HTMLElement>('.hero [data-os]')) {
+		el.hidden = el.dataset.os !== os;
 	}
-
-	/* what the watcher picks up, in the order it happens */
-	const snippets = [
-		{ kind: 'text', content: 'Meet at the station, platform 4, 9:40. Bring the badge for the side door.', group: ['work', 'teal'] },
-		{ kind: 'url', content: 'github.com/NotRover/RoverTools-Orange-Copy-Paste-App' },
-		{ kind: 'image', content: '#a1b2c3d4 Image Aug 21, 2:45 PM', thumb: 'photo' },
-		{ kind: 'html', content: '<h4>Release checklist</h4><ul><li>Bump the version and tag it</li><li>Sign both bundles</li></ul>', group: ['release', 'amber'] },
-		{ kind: 'document', content: 'quarterly-report.pdf' },
-		{ kind: 'video', content: 'popup-placement-bug.mp4', thumb: 'ui' },
-		{ kind: 'text', content: 'Invoice INV-20418, due Sep 5. Net 30, reference PO-99812.' },
-		{ kind: 'folder', content: '/home/rio/projects/orangecp/assets' },
-		{ kind: 'file', content: 'brand-assets (3 files)', group: ['ideas', 'indigo'] },
-	] as const;
-
-	const stack = document.getElementById('stack');
-	const sweep = document.getElementById('sweep');
-	const keys = document.querySelectorAll<HTMLElement>('[data-key]');
-	const shiftKey = document.querySelector<HTMLElement>('[data-shift]');
-	const cursor = document.getElementById('fcur');
-	/* the window itself, not the cursor's parent: the coordinate group has to be
-	   the 920x560 the mock is drawn at, and the same box the menu is positioned
-	   against */
-	const win = document.querySelector<HTMLElement>('.hero-demo .oc-window');
-	const menu = win?.querySelector<HTMLElement>('.oc-menu') ?? null;
-	const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-	/* kept inside the window with room for the whole arrow, not just its tip */
-	function moveCursor(x: number, y: number) {
-		x = Math.max(4, Math.min(x, 920 - 22));
-		y = Math.max(4, Math.min(y, 560 - 26));
-		if (cursor) cursor.style.transform = `translate(${x}px, ${y}px)`;
-	}
-
-	/* where on a card the cursor comes to rest, in the window's own pixels */
-	function pointOn(card: HTMLElement) {
-		const w = win!.getBoundingClientRect();
-		const c = card.getBoundingClientRect();
-		// the mock is zoomed as a whole, so screen deltas need dividing by it
-		const z = w.width / 920 || 1;
-		return {
-			z,
-			x: (c.left - w.left) / z + (c.width / z) * 0.72,
-			y: (c.top - w.top) / z + (c.height / z) * 0.55,
-		};
-	}
-
-	async function flashCopied(card: HTMLElement, wait: (ms: number) => Promise<unknown>) {
-		const time = card.querySelector('.oc-time');
-		const prev = time?.innerHTML ?? '';
-		if (time) {
-			time.innerHTML = `${CHIP_ICONS.check}Copied`;
-			time.classList.add('oc-time--copied');
-		}
-		await wait(1100);
-		if (time) {
-			time.innerHTML = prev;
-			time.classList.remove('oc-time--copied');
-		}
-	}
-
-	async function cursorClick(card: HTMLElement, wait: (ms: number) => Promise<unknown>) {
-		if (!cursor || !win) return;
-		const p = pointOn(card);
-		cursor.classList.add('on');
-		moveCursor(p.x, p.y);
-		await wait(620);
-		cursor.classList.add('clicking');
-		const copied = flashCopied(card, wait);
-		await wait(420);
-		cursor.classList.remove('clicking');
-		await copied;
-		moveCursor(920 - 60, 560 - 70);
-	}
-
-	/* The other half of the demo: right-click, the menu opens under the pointer,
-	   the pointer picks Copy, the menu goes away again. The app opens it at the
-	   click point and nudges it back inside when it would run off the window, so
-	   the mock does the same. */
-	async function cursorRightClick(card: HTMLElement, wait: (ms: number) => Promise<unknown>) {
-		if (!cursor || !win || !menu) return;
-		const p = pointOn(card);
-		cursor.classList.add('on');
-		moveCursor(p.x, p.y);
-		await wait(620);
-		cursor.classList.add('clicking');
-		await wait(280);
-		cursor.classList.remove('clicking');
-
-		const m = menu.getBoundingClientRect();
-		const mx = Math.max(8, Math.min(p.x, 920 - 8 - m.width / p.z));
-		const my = Math.max(8, Math.min(p.y, 560 - 8 - m.height / p.z));
-		menu.style.left = `${mx}px`;
-		menu.style.top = `${my}px`;
-		menu.classList.add('open');
-
-		await wait(560);
-		moveCursor(mx + 46, my + 17); // the Copy row
-		await wait(820);
-		cursor.classList.add('clicking');
-		await wait(300);
-		cursor.classList.remove('clicking');
-		menu.classList.remove('open');
-		await flashCopied(card, wait);
-		moveCursor(920 - 60, 560 - 70);
-	}
-
-	function pushCard(s: (typeof snippets)[number]) {
-		if (!stack) return;
-		stack
-			.querySelectorAll('.oc-card--in-clipboard')
-			.forEach((c) => c.classList.remove('oc-card--in-clipboard'));
-		const card = makeCard(s, { active: true, age: 'Just now' });
-		card.classList.add('enter');
-		stack.prepend(card);
-		requestAnimationFrame(() => requestAnimationFrame(() => card.classList.remove('enter')));
-		if (stack.children.length > 7) stack.lastElementChild?.remove();
-	}
-
-	if (reduced || !stack || !sweep) {
-		if (stack) {
-			snippets.forEach((s, i) =>
-				stack.appendChild(makeCard(s, { active: i === 0, age: i === 0 ? 'Just now' : `${i * 3}m ago` })),
-			);
-		}
-	} else {
-		let i = 0;
-		// seed the window so it never reads as an empty app
-		const ages = ['2m ago', '9m ago', '24m ago', '1h ago'];
-		[5, 4, 3, 2].forEach((n, k) => stack.appendChild(makeCard(snippets[n]!, { age: ages[k]! })));
-
-		const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
-
-		async function loop() {
-			let cycles = 0;
-			let visits = 0;
-			for (;;) {
-				const s = snippets[i % snippets.length]!;
-				// alternate the shortcut: a plain Ctrl+C the watcher grabs silently,
-				// then a Ctrl+Shift+C capture - both land the copy in history. Start
-				// on the plain copy, since that is the everyday one.
-				const withShift = i % 2 === 1;
-				i++;
-				shiftKey?.classList.toggle('is-hidden', !withShift);
-				sweep!.textContent = s.content;
-				sweep!.style.backgroundSize = '0% 100%';
-				await wait(500);
-				sweep!.style.backgroundSize = '100% 100%';
-				await wait(650);
-				const pressing = Array.from(keys).filter((k) => withShift || k !== shiftKey);
-				pressing.forEach((k) => k.classList.add('pressed'));
-				await wait(260);
-				pressing.forEach((k) => k.classList.remove('pressed'));
-				await wait(140);
-				pushCard(s);
-				cycles++;
-				// every other capture, the cursor comes over to the new card - and
-				// every other visit is a right-click rather than a plain copy
-				if (cycles % 2 === 0 && stack!.firstElementChild) {
-					const card = stack!.firstElementChild as HTMLElement;
-					await wait(700);
-					visits++;
-					await (visits % 2 === 0 ? cursorRightClick : cursorClick)(card, wait);
-					await wait(1100);
-				} else {
-					await wait(2600);
-				}
-			}
-		}
-		loop();
+	/* the shortcuts start with Cmd on a Mac */
+	if (os === 'mac') {
+		for (const el of document.querySelectorAll('[data-mod]')) el.textContent = 'Cmd';
 	}
 </script>
 
 <style>
 	.hero {
-		padding: 5.5rem 0 6rem;
-		position: relative;
-		overflow: hidden;
+		padding: 5.5rem 0 1rem;
 	}
 
-	/* quiet mesh behind the hero */
-	.hero::before {
-		content: '';
-		position: absolute;
-		inset: 0;
-		background:
-			radial-gradient(42% 55% at 82% 18%, rgba(255, 62, 28, 0.09), transparent 70%),
-			radial-gradient(30% 40% at 65% 80%, rgba(99, 102, 241, 0.06), transparent 70%),
-			radial-gradient(25% 35% at 10% 90%, rgba(255, 62, 28, 0.04), transparent 70%);
-		/* The section clips its overflow, so the mesh is faded out before the
-		   bottom edge - a gradient cut off by a box boundary draws a hard line
-		   across the page. */
-		-webkit-mask-image: linear-gradient(180deg, #000 0%, #000 46%, transparent 88%);
-		mask-image: linear-gradient(180deg, #000 0%, #000 46%, transparent 88%);
-		pointer-events: none;
-	}
-
-	.hero-grid {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr) auto;
-		gap: 3.5rem;
-		align-items: center;
-		position: relative;
-	}
-
-	/* The mock is drawn at the app's real window size, 920x560, and the whole
-	   block is zoomed as one unit so every internal metric stays in proportion. */
-	.hero-demo {
-		width: 920px;
-		zoom: var(--mz, 1);
+	.hero-copy {
+		text-align: center;
 	}
 
 	h1 {
+		margin: 0;
 		font-family: var(--font-display);
-		font-weight: 800;
-		font-size: clamp(2.5rem, 5.4vw, 3.6rem);
-		line-height: 1.08;
-		letter-spacing: -0.025em;
-		margin: 0 0 1.2rem;
+		font-weight: 700;
+		font-size: clamp(2.5rem, 6.6vw, 4.9rem);
+		line-height: 1.04;
+		letter-spacing: -0.035em;
+		text-wrap: balance;
 	}
 
 	.sub {
+		max-width: 38rem;
+		margin: 1.5rem auto 0;
 		color: var(--text-secondary);
-		/* the same mono as the line under the buttons, a step larger */
-		font-family: var(--font-mono);
-		font-size: 0.92rem;
-		line-height: 1.6;
-		max-width: 34rem;
-		margin: 0 0 2rem;
+		font-size: clamp(1.05rem, 1.6vw, 1.22rem);
+		text-wrap: pretty;
 	}
 
 	.ctas {
 		display: flex;
-		gap: 0.9rem;
 		flex-wrap: wrap;
+		justify-content: center;
+		gap: 0.6rem;
+		margin-top: 2.2rem;
 	}
 
-	/* `.btn` and `.meta` set their own display, which would beat the `hidden`
-	   attribute on the buttons for the other platforms. */
-	.hero [hidden] {
-		display: none;
-	}
-
-	.cta-logo {
+	.logo {
 		display: inline-flex;
-		flex-shrink: 0;
-	}
-
-	.meta-link {
-		color: var(--text-secondary);
-		text-decoration: none;
-		border-bottom: 1px dashed var(--border);
-		transition: color 0.15s ease, border-color 0.15s ease;
-	}
-
-	.meta-link:hover {
-		color: var(--text);
-		border-bottom-color: var(--text-muted);
-	}
-
-	/* Inline, not flex: a flex box sits on its own bottom edge, which leaves the
-	   name above the surrounding text's baseline. The logo is nudged down to
-	   centre on the lowercase letters. */
-	.meta-os {
-		white-space: nowrap;
-	}
-
-	.meta-logo :global(svg) {
-		display: inline-block;
-		vertical-align: -0.16em;
-		margin-right: 0.3em;
-	}
-
-	.cta-logo :global(svg) {
-		display: block;
-	}
-
-	/* The Mac and Linux apps are in beta. Said once, quietly, on the button that
-	   downloads them, rather than in the line under it. Raised like a
-	   superscript, in the button's own white. */
-	.cta-beta {
-		align-self: flex-start;
-		margin-top: -0.15rem;
-		margin-left: -0.15rem;
-		font-size: 0.6rem;
-		font-weight: 700;
-		line-height: 1;
-		letter-spacing: 0.05em;
-		text-transform: uppercase;
-		padding: 0.18rem 0.35rem;
-		border-radius: 0.35rem;
-		corner-shape: squircle;
-		background: rgba(255, 255, 255, 0.2);
-		color: #fff;
 	}
 
 	.meta {
-		margin-top: 1.3rem;
-		font-family: var(--font-mono);
-		font-size: 0.78rem;
-		line-height: 1.7;
-		color: var(--text-muted);
-	}
-
-	/* One line: what this download is, then where the others are. The link
-	   never breaks inside itself, so on a narrow screen it drops to the next
-	   line whole instead of splitting its dashed underline. */
-	.meta-line {
-		margin-right: 0.6em;
-	}
-
-	.meta-link {
-		white-space: nowrap;
-	}
-
-	/* ---- capture strip ---- */
-	.capture-strip {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 1rem;
-		margin-bottom: 1rem;
-		padding: 0.7rem 1rem;
-		border: 1px dashed var(--border-light);
-		border-radius: var(--radius-sm);
-		background: rgba(255, 255, 255, 0.015);
-	}
-
-	.capture-src {
-		font-family: var(--font-mono);
-		font-size: 0.82rem;
+		margin: 1.1rem 0 0;
 		color: var(--text-secondary);
-		white-space: nowrap;
-		overflow: hidden;
-		text-overflow: ellipsis;
-		min-width: 0;
+		font-size: 0.92rem;
 	}
 
-	.capture-src .sweep {
-		background-image: linear-gradient(rgba(255, 62, 28, 0.35), rgba(255, 62, 28, 0.35));
-		background-repeat: no-repeat;
-		background-size: 0% 100%;
-		transition: background-size 0.45s ease;
-		border-radius: 2px;
-		padding: 0.1em 0;
+	.hero :global(.hero-clip) {
+		margin-top: 3.5rem;
+		border-radius: var(--round);
 	}
 
-	.capture-keys {
-		display: flex;
-		gap: 0.3rem;
-		flex-shrink: 0;
-	}
-
-	/* Dropped for a plain Ctrl+C cycle. It stays in the row at zero width, with
-	   its vertical padding and borders intact, so the row keeps its height and
-	   the window below does not shift; the negative margin eats its gap. */
-	.capture-keys .kbd.is-hidden {
-		visibility: hidden;
-		width: 0;
-		padding-left: 0;
-		padding-right: 0;
-		border-left-width: 0;
-		border-right-width: 0;
-		margin-right: -0.3rem;
-	}
-
-	/* ---- hero window: the app's real 920x560 ---- */
-	.hero-demo :global(.hero-window) {
-		width: 920px;
-		height: 560px;
-	}
-
-	/* A new capture fades in where it lands, as `cardFadeIn` does in
-	   EntryCard.css: opacity only, 0.18s ease-out. The app has no exit
-	   animation, so the card pushed off the end simply goes. */
-	/* pointer.css gives every mock card the app's 0.15s hover transitions on
-	   `.oc-window .oc-card`; this keeps those and adds the fade. */
-	.hero-demo :global(.oc-window .oc-card) {
-		transition:
-			opacity 0.18s ease-out,
-			transform 0.15s ease,
-			box-shadow 0.15s ease,
-			border-color 0.15s ease,
-			background 0.15s ease;
-	}
-
-	.hero-demo :global(.oc-window .oc-card.enter) {
-		opacity: 0;
-	}
-
-	/* The right-click menu is part of the loop, not furniture: it stays shut
-	   until the cursor opens it, and closes when the row is picked. It pops in
-	   with `card-menu-pop` (CardMenu.css) and closes at once, as the app's does.
-	   The resting state has no transform - the script measures it while hidden. */
-	.hero-demo :global(.oc-menu) {
-		opacity: 0;
-		visibility: hidden;
-		transform-origin: top right;
-	}
-
-	.hero-demo :global(.oc-menu.open) {
-		animation: heroMenuPop 0.11s cubic-bezier(0.16, 1, 0.3, 1);
-		opacity: 1;
-		visibility: visible;
-	}
-
-	/* fake cursor */
-	.hero-demo :global(.fake-cursor) {
-		position: absolute;
-		top: 0;
-		left: 0;
-		z-index: 5;
-		opacity: 0;
-		transform: translate(85%, 80%);
-		transition: transform 0.55s cubic-bezier(0.25, 0.7, 0.3, 1), opacity 0.3s ease;
-		pointer-events: none;
-	}
-
-	.hero-demo :global(.fake-cursor.on) {
-		opacity: 1;
-	}
-
-	.hero-demo :global(.fake-cursor.clicking svg) {
-		transform: scale(0.82);
-	}
-
-	.hero-demo :global(.fake-cursor svg) {
-		transition: transform 0.12s ease;
-		filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
-	}
-
-	.hero-demo :global(.click-ring) {
-		position: absolute;
-		top: -4px;
-		left: -4px;
-		width: 26px;
-		height: 26px;
-		border-radius: 50%;
-		border: 2px solid var(--accent);
-		opacity: 0;
-		transform: scale(0.4);
-	}
-
-	.hero-demo :global(.fake-cursor.clicking .click-ring) {
-		animation: clickRing 0.45s ease-out;
-	}
-
-	@keyframes heroMenuPop {
-		from {
-			opacity: 0;
-			transform: scale(0.92) translateY(-4px);
+	@media (max-width: 720px) {
+		.hero {
+			padding-top: 3.25rem;
 		}
-		to {
-			opacity: 1;
-			transform: scale(1) translateY(0);
-		}
-	}
 
-	@keyframes clickRing {
-		0% {
-			opacity: 0.9;
-			transform: scale(0.4);
-		}
-		100% {
-			opacity: 0;
-			transform: scale(1.5);
-		}
-	}
-
-	/* One knob, so the mock never distorts: it only gets smaller as a whole. */
-	@media (max-width: 1500px) {
-		.hero-demo {
-			--mz: 0.86;
-		}
-	}
-
-	@media (max-width: 1340px) {
-		.hero-demo {
-			--mz: 0.74;
-		}
-	}
-
-	@media (max-width: 1180px) {
-		.hero-demo {
-			--mz: 0.62;
-		}
-	}
-
-	@media (max-width: 1023px) {
-		.hero-grid {
-			grid-template-columns: minmax(0, 1fr);
-			gap: 3rem;
-			justify-items: center;
-		}
-		.hero-copy {
-			justify-self: start;
-		}
-		.hero-demo {
-			--mz: 0.78;
-		}
-	}
-
-	@media (max-width: 820px) {
-		.hero-demo {
-			--mz: 0.62;
-		}
-	}
-
-	@media (max-width: 640px) {
-		.hero-demo {
-			--mz: 0.5;
-		}
-	}
-
-	@media (max-width: 520px) {
-		.hero-demo {
-			--mz: 0.4;
-		}
-	}
-
-	@media (max-width: 420px) {
-		.hero-demo {
-			--mz: 0.35;
-		}
-	}
-
-	/* On a phone both buttons take the full width, so they read as a pair
-	   instead of two ragged lengths. */
-	@media (max-width: 520px) {
-		.ctas > * {
-			flex: 1 1 100%;
-			justify-content: center;
+		/* on a phone the recording is cropped to the email and the popup */
+		.hero :global(.hero-clip) {
+			margin-top: 2.25rem;
+			aspect-ratio: 5 / 4 !important;
+			object-position: 32% 50%;
 		}
 	}
 </style>

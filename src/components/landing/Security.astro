@@ -1,0 +1,83 @@
+---
+import { Icon } from 'astro-icon/components';
+
+const rows = [
+	{ icon: 'encrypted-rounded', title: 'Encrypted on your computer', text: 'Each item and note is locked with its own key before it is uploaded. Our server has no key that opens it.' },
+	{ icon: 'key-rounded', title: 'Your password is never sent', text: 'The app turns it into a separate sign-in code first. If you forget it, your recovery code brings your data back.' },
+	{ icon: 'visibility-rounded', title: 'What the server can see', text: 'The type, size and time of each item, and the names of your groups. Not what is in them.' },
+	{ icon: 'code-rounded', title: 'You can check all of this', text: 'The app, the server and this site are open source, under the AGPL.' },
+];
+---
+
+<section class="section" id="security">
+	<div class="wrap split">
+		<div class="head">
+			<h2>We cannot read your clipboard</h2>
+			<p>
+				A clipboard holds private things, so sync is end-to-end encrypted. Without an account, nothing
+				you copy leaves your computer.
+			</p>
+			<a class="btn btn-tonal" href="/docs/security/">Read the security model</a>
+		</div>
+		<ul class="tiles">
+			{
+				rows.map((r) => (
+					<li class="tile">
+						<Icon name={`material-symbols:${r.icon}`} size={26} />
+						<div>
+							<h3>{r.title}</h3>
+							<p>{r.text}</p>
+						</div>
+					</li>
+				))
+			}
+		</ul>
+	</div>
+</section>
+
+<style>
+	.split {
+		display: grid;
+		grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+		align-items: center;
+		gap: 3rem;
+	}
+
+	.head {
+		margin: 0;
+	}
+
+	.head .btn {
+		margin-top: 1.75rem;
+	}
+
+	.tile {
+		display: flex;
+		gap: 1.1rem;
+		padding: 1.45rem 1.6rem;
+	}
+
+	.tile :global(svg) {
+		flex: none;
+		color: var(--accent);
+	}
+
+	h3 {
+		margin: 0;
+		font-size: 1.05rem;
+		font-weight: 600;
+	}
+
+	.tile p {
+		margin: 0.25rem 0 0;
+		color: var(--text-secondary);
+		font-size: 0.97rem;
+	}
+
+	@media (max-width: 1020px) {
+		.split {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 2rem;
+		}
+	}
+</style>

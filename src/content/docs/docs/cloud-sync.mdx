@@ -3,51 +3,80 @@ title: Cloud sync
 description: Optional, end-to-end encrypted sync of your history and notes across devices.
 ---
 
-import DocMock from '../../../components/docs/DocMock.astro';
-import AppShell from '../../../components/landing/AppShell.astro';
-import AccountScreen from '../../../components/landing/AccountScreen.astro';
-import SyncModes from '../../../components/landing/mocks/SyncModes.astro';
+import Shot from '../../../components/docs/Shot.astro';
+import Clip from '../../../components/media/Clip.astro';
 import Diagram from '../../../components/docs/Diagram.astro';
 import DeleteMatrix from '../../../components/docs/DeleteMatrix.astro';
 
-Keep your clipboard history and notes in sync on every device. End-to-end encrypted, so only you can read them.
+This page covers how to sync your clipboard history and notes between your computers, and what the **Account** screen shows. Sync is optional. Everything is end-to-end encrypted: it is locked on your computer before it is sent, and only you can read it.
 
-<DocMock scale={0.6}>
-	<AppShell nav="account">
-		<AccountScreen />
-	</AppShell>
-</DocMock>
+<Clip
+	name="sync"
+	label="Two computers side by side. Something copied on one appears in the history of the other."
+	width={1600}
+	height={1000}
+/>
 
 ## How to set up sync
 
-1. Click the person icon at the bottom of the sidebar to open the **Account & Sync** screen.
+<Shot
+	name="account-signed-out"
+	alt="The Account screen before signing in, with a Sign in tab, a Sign up tab, fields for email and password, and a Continue with Google button."
+	caption="The sign-in form on the Account screen."
+/>
+
+1. Click the person icon at the bottom of the sidebar, then click **Turn on cloud sync**.
 2. Create an account:
-   - With email: on the **Sign up** tab, enter your email and a password of at least 8 characters, then click **Create account**.
-   - With Google: click **Continue with Google** and finish in your browser. Back in the app, you still set a password under **Set your password**. That password is your encryption secret, and it never leaves your device.
-3. Save your **recovery code** when the app shows it: **Copy** it or **Save as file**, keep it somewhere safe, and click **I saved my recovery code**. It is shown once and stored nowhere.
+   - With email: on the **Sign up** tab, enter your email and a password of at least 8 characters, then click **Create account**. If the app asks you to confirm your email, open the link you were sent, then sign in.
+   - With Google: click **Continue with Google** and finish in your browser. Back in the app, choose a password under **Set your password** and click **Set password & continue**. Google signs you in, and this password decrypts your data.
+3. Save your [recovery code](/docs/concepts/#your-account-and-devices). It is shown once, and nobody can show it to you again.
+   1. Under **Save your recovery code**, type your password and click **Create code**.
+   2. Click **Copy**, or **Save as file** to put it in your Downloads folder. Keep it somewhere safe that is not only on this computer.
+   3. Tick **I saved my recovery code** and click **Continue**.
+4. On each of your other computers, sign in with the same email and password, or with Google and then that password.
 
-When it worked, the screen shows your account, with this computer listed under **Devices** as "this device". Sign in with the same email and password on your other computers to sync them too.
+When it worked, the screen shows your account, with this computer under **Devices**. If you click **Not now** instead of saving a code, the app asks again the next time it starts.
 
-Your password does double duty: it logs you in *and* it decrypts your data, but the two jobs use two different keys derived from it on your device. Sign-in sends only the login key. The key that decrypts your data never leaves your machine, so nothing on the server can stand in for it. The full picture is in the [security model](/docs/security/).
+Items you copied before you signed in stay on this computer. To send them too, click **Upload** on the **Upload to cloud** line. If some images do not fit in your storage, the app says so first and offers **Upload what fits**.
 
 ## Sync modes
 
-The mode is per device, so a laptop can sync live while a desktop stays manual. New devices start in **Realtime**.
+**Sync automatically** on the Account screen decides whether this computer sends new items by itself. It is on for a new device, and each device has its own setting. Older versions called the two choices **Realtime** and **Manual**.
 
-<DocMock>
-	<SyncModes />
-</DocMock>
+| Sync automatically | New items you copy here | Items from your other devices |
+|---|---|---|
+| On | Upload right away. | Arrive as they are copied. |
+| Off | Stay here until you choose **Upload to cloud** on an item or a selection. | Arrive when you click **Refresh**. |
 
-| Mode | Behavior |
+Some things do not depend on this setting:
+
+- Changes to an item that is already in the cloud are sent, and so are deletions.
+- What you share into a group goes out right away, and what others share arrives right away.
+
+To stop syncing on this computer completely, click **Sign out**. Your items stay here.
+
+## The Account screen
+
+<Shot
+	name="account"
+	alt="The Account screen of Maya Ortiz, with storage and item counts on the left, and sync, devices and security on the right."
+	caption="The Account screen when you are signed in."
+/>
+
+Your profile shows when this computer last synced, and how much of your **Storage** and **Items** you have used. A bar turns amber at 85%. Below it, **This device** and **Cloud** open to a count of each kind of item. Click a kind to see the items.
+
+| Section | What it holds |
 |---|---|
-| **Realtime** | Items from your other devices arrive the moment they are copied, and what you copy here uploads right away. |
-| **Manual** | Nothing new uploads on its own. Pick what to send with *Upload to cloud*, on an item or on a selection. Items already in the cloud stay up to date, removing one still removes it, and Refresh brings down what your other devices sent. |
-
-Groups are not affected by the mode: what you share to a group goes out right away, and what others share with you always arrives live.
+| **Not synced** | Items that did not upload, grouped by reason. Only there when something failed. |
+| **Sync** | The **Sync automatically** switch. |
+| **Devices** | Every computer signed in to your account. |
+| **Security** | Your password and your recovery code. |
+| **This device and the cloud** | **Upload to cloud**, **Restore from cloud** and **Remove from cloud**, each for everything at once. |
+| **This account** | **Sign out of this device**. |
 
 ## Connection status
 
-Once you are signed in, your picture (or initials) at the bottom of the sidebar shows the connection as a colored ring:
+Your picture or initials at the bottom of the sidebar have a colored ring:
 
 | Ring | Meaning |
 |---|---|
@@ -55,88 +84,103 @@ Once you are signed in, your picture (or initials) at the bottom of the sidebar 
 | Blue, pulsing | Syncing right now. |
 | Amber | The app can't reach the sync server. |
 
-Hover over it to see:
+Point at it to see:
 
-- Your devices, this PC first. Each online device shows how long its requests take to reach the sync server, in milliseconds: green bars under 250 ms, amber under 400 ms, red anything slower. The figure is each device's link to the server, not a direct link between your devices. A device that has just connected shows **Online** until its first figure comes in, which can take a few minutes.
-- When this PC last synced, and how many changes are waiting to upload.
-- When each offline device was last seen.
-- How much of your account's cloud space you use, as a percentage: items, and images and files. A bar turns amber at 85%. Hover over a bar for the exact figures.
+- When this computer last synced, or how many changes are waiting to upload.
+- Your devices, this one first. An online device shows how long the sync server takes to answer it, in milliseconds: under 250 is good, under 400 is fair, and anything above is slow. A device that has just connected shows **Online** until its first figure arrives. An offline one shows when it was last seen.
+- How much of your account you use, in items and in storage. Point at a bar for the exact figures.
 
-Click it to open the **Account & Sync** screen.
-
-If the server stays out of reach for more than a few seconds, an amber bar appears under the title bar. Your changes are kept on this PC and upload once the connection is back. Click **Retry** to try again right away, or the X to hide the bar until the connection changes.
+If the server stays out of reach for more than a few seconds, a bar under the title bar says "Can't reach the sync server." Your changes stay on this computer and upload when the connection is back. Click **Retry** to try now, or the X to hide the bar until the connection changes.
 
 ## What syncs
 
-Clipboard entries, notes, your labels and their colors, and each group's send rule. Every other setting stays on each computer; see [Which settings sync](/docs/settings/#which-settings-sync).
+- Clipboard items and notes, with their names, pins and labels.
+- Your list of labels, with their colors and icons.
+- Each group's rule for sharing new items.
+- The formats you added for spotting [secrets](/docs/clipboard-history/#secrets).
+
+Every other setting stays on each computer. See [Which settings sync](/docs/settings/#which-settings-sync).
 
 ## How to restore your history from the cloud
 
-This guide shows you how to download to this PC anything your account holds that is missing here, such as your history on a new PC, or after a restart that cleared it. Only items that reached the cloud can come back. An entry this PC never synced is not in your account.
+A restore downloads what your account holds and this computer is missing. Only items that reached the cloud can come back.
 
-1. Click your picture at the bottom of the sidebar to open the **Account & Sync** screen. You need to be signed in.
-2. Under **Cloud sync**, find the **Restore from cloud** card and click **Restore**. The button reads **Restoring...** while it runs.
-3. Read the result, which replaces the card's description:
+1. Open the Account screen. You need to be signed in.
+2. Under **This device and the cloud**, click **Restore** on the **Restore from cloud** line.
+3. Read the result on the same line:
    - "Restored 1,445 items." Everything missing is back.
-   - "Restored 3 items. 2 more are downloading." Images and files take longer. They appear as each download finishes.
-   - "2 items are downloading." Only images or files were missing, and they appear as each download finishes.
-   - "Nothing to restore." This PC already has everything your account holds.
+   - "Restored 3 items. 2 more are downloading." Images and files take longer, and appear as each one finishes.
+   - "2 items are downloading." Only images or files were missing.
+   - "Nothing to restore." This computer already has everything your account holds.
 
-Deleted items stay deleted. A restore never brings back something you deleted, on this PC or on another device. A PC that was off for months removes what you deleted meanwhile when it next connects. If you edited one of those notes on it, your text is kept as a new note. If the line shows an error instead, see [Missing history](/docs/troubleshooting/#missing-history).
+If the line shows an error, see [Missing history](/docs/troubleshooting/#missing-history).
+
+Deleted items stay deleted: a restore never brings back something you deleted, on this computer or another. A computer that was off for months removes what you deleted meanwhile when it next connects. If you had edited one of those notes on it, your text is kept as a new note.
 
 ### When restore runs on its own
 
-The same restore runs without the button:
+- After every sign-in.
+- At startup and on **Refresh**, if items this computer synced before are missing, or your account holds more of your items than this computer.
+- When a group's key first arrives on this computer, for that group's items.
 
-- after every sign-in, including signing out and back in with the same account;
-- at startup and when you press **Refresh**, if this PC's own record lists items it no longer has;
-- at startup and when you press **Refresh**, if your account holds more of your own items than this PC;
-- the first time a group's key arrives on this PC, for that group's items.
+With **Sync automatically** off, it waits until you click **Refresh** or **Restore**.
 
-In **Manual** mode, the automatic restore waits until you press **Refresh** or **Restore**.
-
-The first start after updating from an older version can bring back older entries: ones the old 100-entry limit or the clear after a reboot had dropped, and items you deleted whose removal never reached the server. For someone who has used the app for a long time, that can be thousands of entries. What to do about them is in [Missing history](/docs/troubleshooting/#missing-history).
+The first start after updating from an older version can bring back items that version had dropped, and items you deleted whose removal never reached the server. What to do about them is in [Missing history](/docs/troubleshooting/#missing-history).
 
 ## Files, images and folders
 
-Images and files ride along, up to **5 MB per entry**. For an entry holding several files, or a folder, the 5 MB covers all of them together. A folder syncs as a single entry and unpacks on the other device. Anything over the cap is skipped and the app tells you; nothing is dropped silently.
+Images, files and folders sync too. A folder is one item, and it unpacks on the other device. These are the limits of an account:
 
-Accounts start with **50 MB** of encrypted file storage. The storage bar turns amber at 85%, and the app notifies you at 90%. Only images and files you upload count against it; text and notes take no file storage.
+| Limit | Amount | Notes |
+|---|---|---|
+| One image, file or folder item | 5 MB | An item with several files counts as one: the 5 MB covers all of them. |
+| Storage | 50 MB | Only images and files you upload count. Text and notes take none. |
+| Synced items | 3,000 | Items other people share with you do not count. |
+| Text of one item or note | About 384 KB | |
 
-Two more ceilings keep an account bounded, and the app leaves anything past them on the device rather than failing:
+There is no set limit on devices, on groups, or on people in a group. Whoever runs the sync server can set other limits for an account; the Account screen shows your storage and item limits.
 
-- A single entry's text is capped at about **384 KB**. A larger clip stays local.
-- Up to **3,000 items** sync per account. Beyond that, new items stay local until you make room.
+An item over a limit stays on this computer. The app notifies you when storage reaches 90%.
 
-The Account screen shows your storage, a separate synced-item count, per-type breakdowns, and a cloud view of everything stored. When something does not sync, it lands in a *not synced* list grouped by reason, and its card is marked. The list stays after a restart. Fix the reason, then click **Try again**. What each reason means is in [Sync and storage](/docs/troubleshooting/#sync-and-storage).
+An item that did not upload is listed under **Not synced**, and its card is marked. The app does not try it again by itself. Open the reason to see the items, fix what it says, then click **Try again**. What each reason means is in [Sync and storage](/docs/troubleshooting/#sync-and-storage).
 
 ## Devices
 
-Each installation registers as a device, named automatically from its platform. The Account screen lists them with live online/offline presence, and you can revoke a device you no longer use. You cannot revoke the device you are signed in on; sign out on that one instead. A revoked device has to sign in again before it syncs.
+Each computer where you sign in is listed under **Devices** with its name, its system, and whether it is online or when it was last seen. Open a row to see its **App version**.
 
-To stop this device sending anything new, switch it to **Manual**. Items already in the cloud still stay up to date, and groups keep syncing; to stop completely, sign out.
+To sign a computer out from here, open its row and click **Remove**. You have 5 seconds to click **Undo**. It has to sign in again before it syncs. This does not erase the items already on it. You cannot remove the computer you are using; click **Sign out** on that one.
 
-To change your password, click **Change password** on a signed-in device, enter your **Current password** and the new one, and click **Save password**. Your synced items stay readable: the key that decrypts them stays the same, and only what wraps it changes.
+## How to change your password
+
+1. On the Account screen, under **Security**, click **Change** on the **Password** line.
+2. Enter your **Current password**, then the **New password** twice.
+3. Click **Save password**.
+
+Your synced items stay readable. Use the new password the next time you sign in on another computer.
+
+To make a new recovery code, click **New code** or **Replace** on the **Recovery code** line. The old code stops working.
 
 ## Deleting and removing
 
-Deleting a synced entry asks you to confirm first, because the removal travels to your other devices as well. The prompt spells out what the delete affects, and a *Don't ask again* option turns it off:
+Deleting a synced item removes it from your other devices too, so the app asks first. The question says what the delete affects, and **Don't ask again** turns it off.
 
-- **Your own items** leave all your synced devices.
-- **An item someone shared with you** leaves all your devices, but stays in the group for everyone else.
+- **Your own item** leaves all your devices.
+- **An item someone shared with you** leaves all your devices, and stays in the group for everyone else.
 - **An item you shared into a group** also leaves that group for everyone.
+
+**Remove from cloud** takes an item or a selection off the server and your other devices, and keeps the copy on this one. If you had shared the item into a group, it leaves the group as well. Use it to free space.
 
 <Diagram note="Delete reaches every computer you sync. Remove from cloud keeps the copy on this computer." min={34}>
 	<DeleteMatrix />
 </Diagram>
 
-*Remove from cloud* is different: it takes an item, or a whole selection, off the server and your other devices, but keeps the copy on the device you are on. Use it to free up cloud space without losing your local history.
+**Remove** on the **Remove from cloud** line of the Account screen does this for all your items at once. Afterwards, this computer holds the only copy.
 
-An item you delete while you are signed out leaves this PC only. It stays in the cloud and on your other devices, and it stays deleted here: a restore does not bring it back. To remove it everywhere, delete it on a device that still has it.
+An item you delete while you are signed out leaves this computer only. It stays in the cloud and on your other devices, and a restore does not bring it back here. To remove it everywhere, delete it on a device that still has it.
 
 ## Offline and conflicts
 
-Changes you make offline, deletes included, wait on this computer and upload when you reconnect. Each item is sent as it is at that moment, so one you shared and then took out again is never sent to the group.
+Changes you make offline, deletions included, wait on this computer and upload when you reconnect. Each item is sent as it is at that moment, so one you shared and then took out again is never sent to the group.
 
 When two of your devices change the same item before they sync, both changes are kept where they can be:
 
@@ -151,10 +195,19 @@ After a conflict, open both notes, copy over what you want to keep, and delete t
 
 ## How to reset a forgotten password
 
-1. On the **Sign in** tab, click **Forgot?**, enter your email, and click **Send reset link**. Ask from the computer you will reset on: the link only works in the app that asked for it.
-2. Open the link in the email. The app opens **Set a new password**.
+Start on a computer that has been signed in to this account before, if you have one. The reset link only works in the app that asked for it.
+
+1. On the **Sign in** tab, click **Forgot?**, enter your email, and click **Send reset link**.
+2. Open the link in the email on the same computer. The app opens **Set a new password**.
 3. Enter the new password twice and click **Save password**.
+4. If this computer was never signed in to the account, the app asks for more. Enter your **Recovery code** and click **Use the recovery code**.
 
-On a computer that has been signed in to this account before, that is all: your synced data stays readable. On one that has not, the app also asks for your **Recovery code** and you click **Use the recovery code**. Signing in on a computer you have used before works too.
+Your synced items stay readable either way.
 
-If you have no recovery code and no computer that was signed in, **Start over with a new key** gets you back into the account, but everything synced under the old key can no longer be read, on any device, by anyone, including us.
+**If you have no recovery code and no computer that was signed in**, the only way back is **Start over with a new key**. This cannot be undone. You get the account back, but nobody can read what you synced before, on any device, including us. Your old recovery code stops working too.
+
+## Next
+
+- [Groups and sharing](/docs/groups/): share items with other people.
+- [Security model](/docs/security/): what is encrypted, and what the server can see.
+- [Troubleshooting](/docs/troubleshooting/#sync-and-storage): every sync message and what to do about it.

@@ -1,56 +1,128 @@
 ---
 title: Notes
-description: A full editor next to your clipboard - task lists, tables, code blocks, attachments, Markdown export.
+description: Write, format and organize notes next to your clipboard, add clips and files to them, and export them as Markdown.
 ---
 
-import DocMock from '../../../components/docs/DocMock.astro';
-import AppShell from '../../../components/landing/AppShell.astro';
-import NotesScreen from '../../../components/landing/NotesScreen.astro';
-import NoteEditor from '../../../components/landing/mocks/NoteEditor.astro';
+import Shot from '../../../components/docs/Shot.astro';
+import Clip from '../../../components/media/Clip.astro';
 
-Notes live one click from your clipboard history and share its organizing model: the same pinning, labels, search, filters and bulk actions. Search highlights its matches in the list and in the note you have open. Pinned notes rise to the top under their own header, and the list can show as tiles, a list, or a single column. Drag the divider to resize the list against the editor, or expand the editor to fill the window.
+Notes are documents you write in the app, next to your clipboard history. This page covers writing and formatting a note, adding clips and files, organizing your notes, exporting and syncing.
 
-<DocMock scale={0.6}>
-	<AppShell nav="notes">
-		<NotesScreen />
-	</AppShell>
-</DocMock>
+<Shot name="notes" alt="The Notes screen, with notes shown as cards: a title, the first lines, labels and the time of the last change." />
 
-## The editor
+## Write a note
 
-A block-style editor with:
+1. Click **Notes** in the sidebar, then the plus button (**New note**) in the top bar.
+2. Type a title and start writing. The note is saved while you type.
+3. Click **Close** to go back to the list.
 
-- Headings 1 to 3, bold, italic, underline, strikethrough, inline code.
-- Bullet lists, ordered lists, and nested task lists with checkboxes.
-- Blockquotes and callouts in five tones.
-- Code blocks with syntax highlighting.
-- Tables.
-- Links with autolinking, images, horizontal rules.
-- Text color, multicolor highlight, text alignment, and <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> indenting.
+To open a note again, click its card. It opens beside the list.
 
-<DocMock scale={1.15}>
-	<NoteEditor />
-</DocMock>
+<Clip name="notes" label="A note is opened from the list, an item in its checklist is ticked, and a new line is typed." width={1600} height={1030} />
 
-Notes auto-save while you type; there is no save button to forget, though <kbd>Ctrl</kbd>+<kbd>S</kbd> flushes the save immediately. A note you open and leave without a title or any content is discarded, so you never collect blank notes. The toolbar keeps a live word and character count and the time since the last edit, and <kbd>Ctrl</kbd>+<kbd>+</kbd> / <kbd>Ctrl</kbd>+<kbd>-</kbd> / <kbd>Ctrl</kbd>+<kbd>0</kbd> adjust the reading zoom.
+- **More room:** click **Maximize** to fill the window with the note, and **Minimize** to see the list again. To resize the list, drag the line between it and the note.
+- **No title:** the card shows the first line of the note instead.
+- **Empty notes:** if you close a note that has no title and no content, it is deleted.
 
-## Clips inside notes
+## The note editor
 
-A note can hold the clips it is about. To add one:
+<Shot name="note-editor" alt="A note open beside the list. Above the text are the title, the note's buttons, and the toolbar with its groups of tools." />
 
-1. In the note toolbar, click **Insert a clipboard entry or a label**.
-2. Search in **Search clipboard and labels**, and pick an entry or a label.
-3. Under **Insert as**, choose **Card** (a box with the content in it) or **Chip** (inline, opens on hover).
-4. Click **Insert card** or **Insert chip**, or double-click the row.
+The top of the note shows its title, labels, number of words and characters, and when you last changed it. The buttons there are:
 
-## Attachments
+| Button | What it does |
+|---|---|
+| **Labels** | Adds or removes labels. |
+| **Pin** | Keeps the note at the top of the list. |
+| **Export** | Saves the note as a file, or copies it as Markdown. |
+| Zoom | Makes the text larger or smaller, from 80% to 200%. Click the percentage to go back to 100%. |
+| **Maximize** | Fills the window with the note. |
+| **Delete** | Deletes the note. |
 
-Drag or paste an image into a note, or add any file with **Attach image or file** in the toolbar. Attachments are stored in the app's data folder and referenced from the note, which keeps the note itself small.
+The toolbar under it has six groups:
 
-## Export
+| Group | Tools |
+|---|---|
+| **Text** | Bold, italic, underline, strikethrough, inline code |
+| **Color** | Text color, highlight |
+| **Blocks** | Heading 1 to 3, quote, callout, code block, checklist, table, horizontal rule |
+| **Layout** | Bullet and numbered lists, and alignment to the left, center or right |
+| **Insert** | Link, image or file |
+| **Clipboard** | An item from your clipboard, or a label |
 
-Any note exports as a `.md` file, or copies to the clipboard as Markdown. Export is a projection, not the storage format, so exporting changes nothing about the note.
+- **Callout:** a colored box for something that should stand out. Choose **Info**, **Success**, **Warning**, **Danger** or **Neutral**.
+- **Table:** starts with two rows and two columns. While you are in a table, the buttons under it are **Add row**, **Delete row**, **Add column** and **Delete column**.
+- **Code block:** colors the code by its language.
 
-## Syncing
+### Keys
 
-With [cloud sync](/docs/cloud-sync/) on, notes sync end-to-end encrypted exactly like clipboard entries, and can be shared into [Groups](/docs/groups/). A note you share into a group stays yours: other members see it read-only, with a bar saying only you can edit it.
+On a Mac, use <kbd>Cmd</kbd> in place of <kbd>Ctrl</kbd>.
+
+| Keys | What they do |
+|---|---|
+| <kbd>Ctrl</kbd>+<kbd>B</kbd>, <kbd>I</kbd>, <kbd>U</kbd> | Bold, italic, underline |
+| <kbd>Ctrl</kbd>+<kbd>E</kbd> | Inline code |
+| <kbd>Tab</kbd>, <kbd>Shift</kbd>+<kbd>Tab</kbd> | In a list or checklist, move the line in or out. In a table, go to the next or previous cell. |
+| <kbd>Ctrl</kbd>+<kbd>+</kbd>, <kbd>-</kbd>, <kbd>0</kbd> | Zoom in, zoom out, back to 100% |
+| <kbd>Ctrl</kbd>+<kbd>S</kbd> | Save now, without waiting for the automatic save |
+
+You can also type these at the start of a line, followed by a space:
+
+| Type | To get |
+|---|---|
+| `#`, `##`, `###` | Heading 1, 2 or 3 |
+| `-` | Bullet list |
+| `1.` | Numbered list |
+| `[ ]` | Checklist |
+| `>` | Quote |
+| ` ``` ` | Code block |
+
+## Add a clipboard item to a note
+
+1. Click **Insert a clipboard entry or a label**, the last button in the toolbar.
+2. Type in **Search clipboard and labels**, and click an item or a label. A preview shows on the right.
+3. Choose **Card**, a box with the content in it, or **Chip**, a small tag in the text that shows the content when you point at it.
+4. Click **Insert card** or **Insert chip**.
+
+A label shows the items that have it. If you later delete the item from your history, the note says **Removed from clipboard** in its place.
+
+## Add images and files
+
+- **An image:** paste it, or drag it into the note. Click it to change its width, open it or remove it.
+- **Any file:** click **Attach image or file** in the toolbar. Point at the file's card to open it, show it in its folder or remove it.
+
+The app keeps a copy in its [data folder](/docs/settings/#files-on-this-pc), so you can move or delete the original.
+
+Images and files you add this way stay on this device. They do not sync and are not shared with a group; only the text of the note is.
+
+## Organize your notes
+
+Notes use the same labels, search and filters as your clipboard. How they work is on the [Clipboard history](/docs/clipboard-history/#search-and-filters) page. What is different for notes:
+
+- **Pinned** notes are at the top of the list, under their own heading. You can pin as many as you like. They do not show in the paste popup.
+- **Filters** have no types. You can filter by pinned, date and label, and by cloud and group when you are signed in.
+- **Right-click** a note for all its options, such as **Pin**, **Labels**, **Share to group**, **Upload to cloud**, **Select** and **Delete**.
+- **After you delete a note,** a message with **Undo** shows for a few seconds.
+
+## Export a note
+
+Open the note, click **Export**, and choose one:
+
+- **Save as .md** saves a Markdown file in your Downloads folder, named after the note's title.
+- **Copy as Markdown** puts the same text on your clipboard.
+
+Some things do not fit in Markdown. Colors, highlights and alignment are left out. Images, files and clipboard items become a short reference, so add those to the exported text yourself if you need them.
+
+## Sync and share notes
+
+With [cloud sync](/docs/cloud-sync/) on, your notes are on all your devices, encrypted in the same way as clipboard items. An item you added from your clipboard shows on another device only if that device has the item too.
+
+You can also share a note with a [group](/docs/groups/). The other members can read it but not change it. When someone shares a note with you, a bar above it says who, and that only they can edit it.
+
+If you change the same note on two devices before they sync, you get both versions. See [Offline and conflicts](/docs/cloud-sync/#offline-and-conflicts).
+
+## Next steps
+
+- [Clipboard history](/docs/clipboard-history/): labels, search and filters.
+- [Cloud sync](/docs/cloud-sync/): your notes on your other computers.
+- [Groups and sharing](/docs/groups/): share a note with other people.

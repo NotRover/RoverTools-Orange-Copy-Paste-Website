@@ -34,38 +34,36 @@ export default defineConfig({
 				'Cross-device smart clipboard with history, notes and end-to-end encrypted sync.',
 			logo: { src: './src/assets/app-icon.png', alt: 'Orange Copy Paste' },
 			favicon: '/favicon-32.png',
-			social: [
-				{
-					icon: 'github',
-					label: 'Releases',
-					href: 'https://github.com/NotRover/RoverTools-Orange-Copy-Paste-App',
-				},
-			],
 			customCss: ['./src/styles/starlight-theme.css', './src/styles/mermaid.css'],
+			// Code blocks as the app draws them: a surface with round corners, no lines.
+			expressiveCode: {
+				styleOverrides: {
+					borderRadius: '14px',
+					borderWidth: '0px',
+					frames: { shadowColor: 'transparent', terminalTitlebarDotsOpacity: '0' },
+				},
+				defaultProps: { frame: 'none' },
+			},
 			// Override the desktop "On this page" rail: it follows the section you are
 			// reading and expands subsections only for that section (see the component).
 			components: {
 				TableOfContents: './src/components/starlight/TableOfContents.astro',
+				Head: './src/components/starlight/Head.astro',
+				SocialIcons: './src/components/starlight/SocialIcons.astro',
 			},
-			// Fira Code (the app's mono) for the Mermaid plates, plus the global
-			// renderer that draws every .mermaid-figure (inline design diagrams and
+			// The fonts the top of a page uses, plus the global renderer that draws every .mermaid-figure (inline design diagrams and
 			// generated reference mirrors alike).
 			head: [
-				{
-					tag: 'link',
-					attrs: { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
-				},
-				{
-					tag: 'link',
-					attrs: { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: true },
-				},
-				{
+				...['sora', 'inter'].map((font) => ({
 					tag: 'link',
 					attrs: {
-						rel: 'stylesheet',
-						href: 'https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&display=swap',
+						rel: 'preload',
+						href: `/fonts/${font}-latin.woff2`,
+						as: 'font',
+						type: 'font/woff2',
+						crossorigin: true,
 					},
-				},
+				})),
 				{
 					tag: 'script',
 					attrs: { type: 'module', src: '/mermaid-plates.js' },

@@ -3,26 +3,78 @@ title: Groups and sharing
 description: Live shared clipboards between people, end-to-end encrypted.
 ---
 
-import DocMock from '../../../components/docs/DocMock.astro';
-import SpacesShot from '../../../components/landing/mocks/SpacesShot.astro';
-import SpaceMembers from '../../../components/landing/mocks/SpaceMembers.astro';
+import Shot from '../../../components/docs/Shot.astro';
+import Clip from '../../../components/media/Clip.astro';
 import Diagram from '../../../components/docs/Diagram.astro';
 import Flow from '../../../components/docs/Flow.astro';
 
-A **group** is a live feed shared between any number of people. Share a clipboard entry or a note into it and every member sees it in seconds. You can be in several groups at once, and one item can be in several groups at once. Everything stays end-to-end encrypted; the server relays ciphertext it cannot read.
+This page covers groups: how to make or join one, what gets shared, and what each control does. A **group** is a feed shared between people. Share a clipboard item or a note into it, and every member sees it in seconds. You need to be signed in to [cloud sync](/docs/cloud-sync/) to use groups.
 
-{/* Drawn at 1440x830 like the landing's groups shot: three panels and a
-    two-column feed need more than the 920 window gives them. */}
-<DocMock wide scale={0.44} windowWidth={1440} windowHeight={830}>
-	<SpacesShot />
-</DocMock>
+<Clip
+	name="groups"
+	label="The Groups screen. An item from a member arrives in the feed, and a comment on it is answered."
+	width={1600}
+	height={1030}
+/>
+
+You can be in several groups, and one item can be in several groups. Everything is end-to-end encrypted: the server passes on items it cannot read.
+
+## The Groups screen
+
+<Shot
+	name="groups"
+	alt="The Groups screen with the group Slow Morning open: the list of groups on the left, the shared items in the middle, and the group's people and settings on the right."
+	caption="Your groups, the open group's feed, and its people and settings."
+/>
+
+The list on the left shows your groups. A crown marks the ones you own, and a green dot marks people who are online. The icons above the list narrow it:
+
+| Filter | Shows |
+|---|---|
+| **All** | Every group. |
+| **Active** | Groups where someone else is online. |
+| **Yours** | Groups you own. |
+| **Auto** | Groups that copy items in, or share them out, by themselves. |
+
+The open group's settings are on the right. In a narrow window, click the **Group settings** button at the top to see them.
 
 ## Creating and joining
 
-- **Create:** click **Create** on the Groups screen, type a **Group name**, and click **Create**. You become the group's owner. The checkbox *New members can read earlier items* is on by default and decides whether people who join later see what was shared before them.
-- **Join:** click **Join**, paste into **Paste an invite code or link**, and click **Join**. A code or link raises a **request to join**, not an instant membership, so a forwarded code only lets someone knock. Someone already inside has to let them in. Links open in a browser, so you can send one to a person who does not have the app yet.
-- **Invite by email** (owner only): type an address into **Invite by email** and click **Send**. The person accepts and joins right away, because naming their address is itself the approval. They need an existing account so a key can be prepared for them.
-- **Who can approve** a code or link request is the owner by default. Turn on *Members can approve requests* in the group settings to let any member let people in.
+### How to create a group
+
+<Shot
+	name="group-create"
+	alt="Create a group opened in the list, with a field for the group name, colors, icons and a Create button."
+	caption="Create a group, at the end of the list."
+/>
+
+1. At the end of the list, click **Create a group**.
+2. Type a **Group name**, and pick a color and an icon if you want to.
+3. Click **Create**. You are now the group's owner.
+4. Invite people with the code, the link or an email address, then click **Done**.
+
+People who join later see only what is shared after they join. To let them read what came before, turn on [**Share earlier items**](#settings-of-a-group).
+
+### How to invite people
+
+Find these under **Invite** in the group's settings:
+
+- **Copy code** or **Copy invite link**: send it to anyone. It lets a person ask to join, and someone in the group has to let them in. The link opens a web page, so you can send it to a person who does not have the app yet.
+- **Invite by email** (owner only): type the address and click **Send**. The person joins as soon as they accept, with no request to approve. They need an account with that address. If they have none yet, no email is sent: ask them to sign up, and the invite is waiting in the app.
+
+The code is 8 characters and works for **72 hours** after the group is created. A group gets one code, and it cannot be renewed. After that, invite people by email. An email invite also lasts 72 hours, and **Withdraw invite** takes it back.
+
+### How to join a group
+
+1. At the end of the list, click **Join a group**.
+2. Paste the code or the link, and click **Join**.
+3. Wait to be let in. Until then, the group is under **Asked to join**.
+
+If you were invited by email, open **Invites** at the end of the list and click **Accept** instead.
+
+### How to let someone in
+
+When someone asks to join, open **Requests** at the end of the list and click **Approve** or **Decline**. The line reads **Invites** while you also have an invite of your own. Someone you decline cannot ask again with the code; only an email invite lets them in after that. Only the owner can answer requests, unless **Members can approve** is on.
 
 <Diagram note="A code or link only lets someone ask. A person already in the group lets them in, and an email invite counts as that approval.">
 	<Flow
@@ -43,37 +95,68 @@ A **group** is a live feed shared between any number of people. Share a clipboar
 	/>
 </Diagram>
 
-Invite codes are 8 characters, expire after **72 hours**, and are created once, along with the group. Use **Copy code** or **Copy link** to pass one on, and withdraw email invites you sent.
-
-Each group has an icon and a color, picked for it when it is created. To choose your own from 52 icons and 24 colors, open the group and click its icon at the top of its settings (owner only); every member sees your choice. **Back to automatic** undoes it.
-
-In the list of groups, the faces on each row are the other members, with a green dot on whoever is online. Hover over them to see everyone's name. A crown marks the groups you own.
-
-When someone joins, how far back they can read is fixed at that moment. The owner can widen it later: turning on **Share earlier items** opens everything shared before to every current member. Turning it off only affects people who join after that.
-
 ## Sharing into a group
 
-- **By hand:** share any entry or selection from the clipboard or notes screen. This is the default and the only path until you opt into more.
-- **Share new items out (off by default):** per group, auto-share future items matching your choice of content (clipboard, notes, or both), clipboard types, and labels. Changing a filter affects future items only; your history is never shared retroactively. The rule looks at each item once, when it is created, so pinning, editing or adding a label later does not share it, and an item you take out of the group stays out. The rule applies on all your signed-in devices: a matching new item from any of them is shared. A small cloud next to **Share new items out** marks this.
-- Only the author of a shared item can edit it. Either the author or the group owner can remove it, which takes it out of the feed for everyone; whoever removes it gets a brief undo window.
+- **By hand:** right-click an item or a note, choose **Share to group**, and pick the group. You can also share a selection.
+- **By itself:** turn on **Share new items out** in the group's settings. It is off until you do. Choose clipboard items, notes or both, and narrow it by **Types** and **Labels**.
+
+What to know about **Share new items out**:
+
+- It works from all your devices. A matching new item on any of them is shared.
+- It looks at each item once, when the item is created. Older items are never shared, and adding a label later does not share one. A label you pick in the [copy popup](/docs/quick-paste/#the-copy-popup) counts.
+- An item you take out of the group stays out.
+- [Secrets](/docs/clipboard-history/#secrets) are never shared this way. You can share one by hand, and the app asks you first.
+
+Only the person who shared an item can edit it. That person or the group's owner can take it out with **Remove from group**, and it leaves the feed for everyone.
 
 If the group's key has not reached this computer yet, what you share waits here and is sent when the key arrives, even after a restart.
 
 ## Receiving
 
-- The group feed uses the same cards, search and sorting as your clipboard screen.
-- **Copy new items in**, per group and per device: anything shared into the group lands directly on your clipboard as it arrives. Unlike the send rule, you set it on each device. Only live arrivals can trigger it, never backfill, so it cannot flood you.
-- **Comments:** discuss any shared item in a popover thread, with mentions.
-- **Remove from your devices:** delete an item someone shared with you and it goes from all your own devices at once, while it stays in the group for everyone else.
-- **Show removed items**, per device and on by default: when someone takes an item out of the group, a placeholder marks where it was and who removed it. An item shared into several groups gets its own placeholder in each one it was taken out of, and stays in the others. Turn it off and removed items simply vanish. While it is on, the trash button (**Clear placeholders**) clears the markers.
+The feed shows the newest shared items first, by the time they were shared. You can search it, sort it, and filter it by clipboard or notes, by **Mine** or **From others**, and by type or date.
+
+- **Copy new items in** puts each item on your clipboard as it arrives. You set it for each group and each device. Only new arrivals are copied, never the items that were already there.
+- **Delete for me** takes an item someone shared off all your devices. It stays in the group for everyone else.
+- **Show removed items** leaves a placeholder where an item was, with who removed it and when. It is on by default, for each device. Click **Clear placeholders** to clear them.
+
+A note someone else shared is read-only for you.
+
+### Comments
+
+<Shot
+	name="group-comments"
+	alt="The comments of a shared item, with messages from two members and a field to write a new one."
+	caption="Comments on a shared item."
+/>
+
+Click the comment button on an item to read its comments and write one. Press <kbd>Enter</kbd> to post, or <kbd>Shift</kbd>+<kbd>Enter</kbd> for a new line. Type `@` to tag someone. A comment can be up to 500 characters.
+
+You are notified when someone comments on an item you shared, or tags you. You can delete your own comments, and the owner can delete any. Comments are encrypted like the items.
+
+## Settings of a group
+
+<Shot
+	name="group-panel"
+	alt="The right panel of a group, with its people, the invite code, and switches for copying items in and sharing items out."
+	caption="A group's people and settings."
+/>
+
+| Setting | What it does | Who |
+|---|---|---|
+| **Change icon and color** | Choose the group's icon and one of 24 colors. Every member sees it. **Use the automatic look** goes back. | Owner |
+| **Copy new items in** | Copies new arrivals to your clipboard, on this device. | Everyone, for themselves |
+| **Share new items out** | Shares your new items by itself, from all your devices. | Everyone, for themselves |
+| **Show removed items** | Shows who removed an item, and when, on this device. | Everyone, for themselves |
+| **Share earlier items** | People can read what was shared before they joined. Off for a new group. | Owner |
+| **Members can approve** | Any member can answer a request to join, not only the owner. | Owner |
+
+Turning on **Share earlier items** also opens everything shared before to the members you have now. That cannot be taken back: turning it off only affects people who join after that.
 
 ## Members and keys
 
-<DocMock scale={1.1}>
-	<SpaceMembers />
-</DocMock>
+**People** in the group's settings lists everyone, with who is online and who owns the group. To remove someone, the owner opens the menu next to their name and clicks **Remove from group**. They keep what they already have.
 
-The members list shows who is in the group, who is online, and who owns it (a crown). Each group has its own key, individually wrapped for every member, so the server never holds a usable key. Any member who has the key can hand it to a newcomer, so you are not stuck waiting for the owner to come online; in the usual case the key arrives with the invite.
+Each group has its own key. The server holds a copy of it for each member, locked so that only that member can open it.
 
 <Diagram note="The server keeps one locked copy of the group key for each member, and can open none of them.">
 	<Flow
@@ -83,28 +166,30 @@ The members list shows who is in the group, who is online, and who owns it (a cr
 			{ t: 'v', row: 2, col: 1, label: 'locked for' },
 			{ t: 'v', row: 2, col: 3, label: 'locked for' },
 			{ t: 'v', row: 2, col: 5, label: 'locked for' },
-			{ t: 'k', row: 3, col: 1, name: 'Ana', st: 'only Ana can open', tone: 'srv' },
-			{ t: 'k', row: 3, col: 3, name: 'Ben', st: 'only Ben can open', tone: 'srv' },
+			{ t: 'k', row: 3, col: 1, name: 'Jonas', st: 'only Jonas can open', tone: 'srv' },
+			{ t: 'k', row: 3, col: 3, name: 'Priya', st: 'only Priya can open', tone: 'srv' },
 			{ t: 'k', row: 3, col: 5, name: 'You', st: 'only you can open', tone: 'srv' },
 		]}
 	/>
 </Diagram>
 
+A new member usually gets the key at once. If not, they show **Waiting for the key** until the app of any member who has it is online. It does not have to be the owner's.
+
 ### Check who you are sharing with
 
-If your server uses signed sharing, each member has a **Security code** button. It opens a code of 60 digits that is the same on their screen and yours.
+A **security code** lets two members make sure that nobody is posing as one of them. It is there only if your sync server uses signed sharing. If the menu in step 2 has no **Security code**, your server does not use it.
 
-1. Open the group's settings and find the person under **People**.
-2. Click **Security code**, and ask them to do the same next to your name.
-3. Compare the digits. If they are the same, click **The codes match**. The button then reads **Verified**.
+1. In the group's settings, find the person under **People**.
+2. Open the menu next to their name and click **Security code**. Ask them to do the same next to yours.
+3. Compare the 60 digits, in person or on a call. If they are the same, click **The codes match**. The person then shows **Verified**.
 
-If the button reads **Code changed**, the person reset their account, or someone is posing as them. They get no new keys until you compare the new code and confirm it.
+If a person shows **Security code changed**, they reset their account, or someone is posing as them. They get no new keys from you until you compare the new code and confirm it.
 
-If the owner of a group starts over with a new key, that group cannot take new members any more. The owner has to create a new group and invite everyone again.
+With signed sharing, a group can no longer take new members after its owner [starts over with a new key](/docs/cloud-sync/#how-to-reset-a-forgotten-password). The owner has to create a new group and invite everyone again.
 
 ### When a member is removed
 
-When a member is removed or leaves, the owner's app makes a fresh key for everyone else the next time it is online. Until then the group keeps working with the current key. Old keys are kept so old items stay readable.
+When a member is removed or leaves, the owner's app makes a new key for everyone else the next time it is online. Until then, the group keeps using the current key. Old keys are kept so older items stay readable.
 
 <Diagram note="Each removal adds a new key for the members who are left. Older keys are kept, so earlier items still open.">
 	<Flow
@@ -121,5 +206,13 @@ When a member is removed or leaves, the owner's app makes a fresh key for everyo
 
 ## Leaving and deleting
 
-- **Leave group** (members): stops new items reaching you. What you already have stays. It happens on the first click, and an **Undo** toast gives you 5 seconds to take it back. An owner cannot leave their own group; they can only delete it.
-- **Delete group** (owner): stops sharing for everyone. Items already on people's devices stay theirs. The first click changes the button to **Confirm delete?**, a second click within 3 seconds confirms, and an **Undo** toast still gives you 5 seconds before the group is gone.
+Both are under **This group** at the end of the group's settings. The app asks you to confirm, then gives you 5 seconds to click **Undo**. After that it cannot be taken back.
+
+- **Leave this group** (members): you get no new items. What you already have stays.
+- **Delete this group** (owner): sharing stops for everyone. Items already on people's devices stay there. An owner cannot leave their own group, only delete it.
+
+## Next
+
+- [Security model](/docs/security/): what is encrypted, and what the server can see.
+- [Cloud sync](/docs/cloud-sync/#sync-modes): what syncs between your own devices.
+- [Troubleshooting](/docs/troubleshooting/#groups): messages about groups and what to do.

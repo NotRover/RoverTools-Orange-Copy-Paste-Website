@@ -1,0 +1,68 @@
+---
+import { Icon } from 'astro-icon/components';
+
+const facts = [
+	{ icon: 'payments-rounded', title: 'Free', text: 'No paid plan, no ads.' },
+	{ icon: 'person-off-rounded', title: 'No account needed', text: 'Sign up only if you want sync.' },
+	{ icon: 'wifi-off-rounded', title: 'Works offline', text: 'Your history is on your computer.' },
+	{ icon: 'code-rounded', title: 'Open source', text: 'The app, the server and this site.' },
+];
+---
+
+<section class="wrap" aria-label="At a glance">
+	<ul class="tiles facts">
+		{
+			facts.map((f) => (
+				<li class="tile">
+					<Icon name={`material-symbols:${f.icon}`} size={26} />
+					<div>
+						<h2>{f.title}</h2>
+						<p>{f.text}</p>
+					</div>
+				</li>
+			))
+		}
+	</ul>
+</section>
+
+<style>
+	.facts {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+
+	.tile {
+		display: flex;
+		gap: 0.9rem;
+		padding: 1.35rem 1.4rem;
+	}
+
+	.tile :global(svg) {
+		flex: none;
+		color: var(--accent);
+	}
+
+	h2 {
+		margin: 0;
+		font-size: 1rem;
+		font-weight: 600;
+	}
+
+	p {
+		margin: 0.15rem 0 0;
+		color: var(--text-secondary);
+		font-size: 0.9rem;
+		line-height: 1.45;
+	}
+
+	@media (max-width: 1020px) {
+		.facts {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	@media (max-width: 560px) {
+		.facts {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+</style>

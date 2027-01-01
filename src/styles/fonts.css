@@ -1,0 +1,23 @@
+/* The site's fonts, served from public/fonts so that no other site is asked for
+   them. Each file is the variable font, Latin letters only, and holds every weight.
+   public/_headers caches them for a year: to change one, give it a new file name. */
+@font-face {
+	font-family: 'Sora';
+	font-weight: 100 800;
+	font-display: swap;
+	src: url('/fonts/sora-latin.woff2') format('woff2');
+}
+
+@font-face {
+	font-family: 'Inter';
+	font-weight: 100 900;
+	font-display: swap;
+	src: url('/fonts/inter-latin.woff2') format('woff2');
+}
+
+@font-face {
+	font-family: 'Fira Code';
+	font-weight: 300 700;
+	font-display: swap;
+	src: url('/fonts/fira-code-latin.woff2') format('woff2');
+}

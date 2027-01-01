@@ -3,34 +3,38 @@ title: What is Orange Copy Paste?
 description: A smart clipboard for Windows, macOS and Linux with history, notes, quick paste, and end-to-end encrypted sync.
 ---
 
-import DocMock from '../../../components/docs/DocMock.astro';
-import HistoryShot from '../../../components/landing/mocks/HistoryShot.astro';
+import Shot from '../../../components/docs/Shot.astro';
+import Clip from '../../../components/media/Clip.astro';
 
-Orange Copy Paste captures the text, images and files you copy, keeps a searchable history alongside your notes, and syncs them across your devices. Sync is end-to-end encrypted: items are encrypted on your computer, and the server cannot read what you copied. Cloud sync is optional. The app is fully usable offline.
+Orange Copy Paste saves the text, links, images and files you copy, so you can find and paste them again later. It also has notes, and it can sync everything to your other computers. Sync is optional and end-to-end encrypted: your items are encrypted on your computer, and the server cannot read them.
 
-<DocMock scale={0.6}>
-	<HistoryShot />
-</DocMock>
+<Shot name="clipboard" alt="The Clipboard screen of Orange Copy Paste, with copied text, links, images and files shown as cards, newest first." />
+
+To paste an older item, press a shortcut in any app. Your recent items open in a small window next to your cursor.
+
+<Clip name="paste" label="The paste popup opens over an email that is being written, and an item from the history is pasted into it." width={1600} height={1000} />
 
 ## The pieces
 
 | Piece | What it does |
 |---|---|
-| [Clipboard history](/docs/clipboard-history/) | Every copy lands in a history with no entry limit that you can search, filter, pin, save, and tag with labels. |
-| [Quick paste](/docs/quick-paste/) | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> (<kbd>Cmd</kbd> on a Mac), or a shortcut you pick, opens a popup at your cursor. Press a number and that entry is pasted. |
-| [Notes](/docs/notes/) | A full editor with task lists, tables, code blocks and attachments, living next to your clips. |
-| [Cloud sync](/docs/cloud-sync/) | Optional, end-to-end encrypted sync of history and notes across devices, in realtime or manual mode. |
-| [Groups](/docs/groups/) | Live shared feeds between people. Share a clip or note into a group and every member sees it in seconds. |
+| [Clipboard history](/docs/clipboard-history/) | Everything you copy is saved in a list with no item limit. You can search it, filter it, and pin, save or label items. |
+| [Quick paste](/docs/quick-paste/) | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> (<kbd>Cmd</kbd> on a Mac), or a shortcut you pick, opens your recent items next to your cursor. Press a number to paste one. |
+| [Notes](/docs/notes/) | Your own text, with checklists, tables, images and files. You can add items from your clipboard to a note. |
+| [Cloud sync](/docs/cloud-sync/) | The same items and notes on all your computers. You can sync everything automatically, or choose the items yourself. |
+| [Groups](/docs/groups/) | Share items and notes with your team, family or friends. Every member sees them within seconds. |
 
 ## Where to start
 
 - New here? [Install and first run](/docs/getting-started/) takes about five minutes, from download to your first paste by number.
 - Not sure what a word means? [Concepts](/docs/concepts/) explains pinned, saved, groups, devices and the rest.
+- Want to learn by looking? Click the question mark in the app's sidebar. The **Guide** there explains each feature in a few steps with pictures.
 - Want your history on another computer? [Set up sync](/docs/cloud-sync/#how-to-set-up-sync).
+- Want to change how the app works? Every option is listed in [Settings](/docs/settings/).
 - Something not working? See [Troubleshooting](/docs/troubleshooting/).
 
 ## Principles the app is built on
 
-- **Local first.** No account is required, and everything works with the network gone. Your data lives on your machine.
+- **Local first.** You do not need an account, and everything except sync and groups works without the internet. Your data is on your computer.
 - **The server cannot read what you copy.** Encryption happens on your computer, and your password never leaves it. The [security model](/docs/security/) lists what the server can and cannot see.
-- **Sharing is opt-in.** Nothing is shared unless you shared it, or you switched on automatic sharing for a group. It is off by default.
+- **Sharing is opt-in.** Nothing is shared unless you share it, or turn on automatic sharing for a group. Automatic sharing is off by default.

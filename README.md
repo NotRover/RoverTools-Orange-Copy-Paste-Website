@@ -37,7 +37,7 @@ The Developers > Reference pages are generated, not written here. `scripts/pull-
 
 ## Deploy
 
-The site is static apart from two Cloudflare Pages Functions in `functions/`. Cloudflare Pages builds `main` with these settings:
+The site is static apart from three Cloudflare Pages Functions in `functions/`. Cloudflare Pages builds `main` with these settings:
 
 | Pages setting | Value |
 |---|---|
@@ -55,7 +55,9 @@ The site's main address is `SITE_URL` in `wrangler.toml`, used for canonical lin
 
 The download buttons link to the site's own `/download/windows`, `/download/linux`, `/download/mac-arm`, `/download/mac-intel` and `/download/release-notes`. `functions/download/[file].ts` redirects each one to that file in the newest stable release, and `functions/api/latest.ts` gives the version the download section shows. Both read the app's stable update feed, `latest.json` on the newest stable release, at most once every five minutes per Cloudflare location. A new release reaches the site within five minutes, with no site build, and a beta never reaches it. The feed is a release download rather than a GitHub API call, so no token is needed. If GitHub cannot be reached, the buttons go to the releases page.
 
-`bun run dev` does not run the functions, so in development the buttons 404 and the version stays hidden. To try them, build, then run `bunx wrangler pages dev dist`.
+The star count in the top bar is read when the site is built, and then from `functions/api/stars.ts`, which looks it up at most once an hour per Cloudflare location.
+
+`bun run dev` does not run the functions, so in development the buttons 404, the version stays hidden and the star count is the one from when the server started. To try them, build, then run `bunx wrangler pages dev dist`.
 
 ## Related repositories
 

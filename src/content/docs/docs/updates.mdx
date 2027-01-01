@@ -1,44 +1,58 @@
 ---
 title: Updates and releases
-description: How the app checks for, downloads and installs updates, the beta channel, and where releases are published.
+description: How the app checks for, downloads and installs updates, how beta versions work, and where releases are published.
 ---
 
-import DocMock from '../../../components/docs/DocMock.astro';
-import UpdateCard from '../../../components/landing/mocks/UpdateCard.astro';
+import Shot from '../../../components/docs/Shot.astro';
 
-How the app checks for updates, what it installs and when, and where every release is published.
+How the app finds new versions, what it installs and when, and where every release is published.
+
+<Shot name="settings-updates" alt="The Updates page of Settings, with the version, the Check now button and the update switches." />
 
 ## Checking
 
-<DocMock scale={1}>
-	<UpdateCard />
-</DocMock>
+The app checks for a new version shortly after it starts, and then every 6 hours while it runs. A check does not download anything.
 
-The app checks shortly after it starts and then every 6 hours, since it usually runs in the tray for weeks. A check is one small request and downloads nothing. Turn it off with **Check for updates automatically** in [Settings](/docs/settings/), and use **Check now** whenever you like.
+To check yourself, open [Settings](/docs/settings/#app-updates), then **Updates**, and click **Check now**. To stop the automatic checks, turn off **Check automatically** there.
 
-## Installing
+## Installing an update yourself
 
-When a newer version is found, a banner offers it. Nothing is installed until you say so:
+When there is a new version, a banner at the top of the app says so. Nothing is installed until you choose it:
 
-1. **Download** starts only when you press it, and shows progress.
-2. **Restart & install** is a separate step, because it restarts the app. A download never takes the window from you mid-paste.
-3. **Skip this version**, offered until you download, stops the banner for that version. The close button (**Remind me later**) hides the banner for now. Settings still offers a skipped version if you change your mind.
+1. Click **Download**. The banner shows the progress.
+2. Click **Restart & install** when you are ready. The app closes, installs the new version and opens again. On Linux, your system asks for your password first.
 
-Every download is checked against a signing key built into the app before it installs. A file without a matching signature is refused, wherever it came from.
+If you do not want the update now:
+
+- **Remind me later,** the X on the banner, hides it until you restart the app or a newer version comes out.
+- **Skip this version** hides it until there is a newer version. You can still install the skipped one from **Updates** in Settings.
+
+The app checks the signature of every download before it installs it. A file that was not signed with our key is refused.
 
 ## Installing automatically
 
-Turn on **Install updates automatically** in Settings and the app installs new versions itself, then reopens. It is off by default, and it only happens at startup, never while you are working:
+**Install automatically** is on in a new install, on Windows and Mac. If you updated from a version before 1.0, it stays off until you turn it on in [Settings](/docs/settings/#app-updates), under **Updates**.
 
-- It runs from the startup notice, so **Show splash screen on startup** must stay on. With the splash off, updates are never installed automatically. Linux has no startup notice, so this setting is not offered there.
-- **Check for updates automatically** must be on too; turning it off turns this off.
-- A version you skipped is never installed automatically. It is only shown.
+The app then installs a new version when it starts, and opens again by itself. It never does this while you are working.
 
-## Channels
+- **Splash screen**, under **General** in Settings, has to be on. The update runs while that notice shows.
+- **Check automatically** has to be on. Turning it off also turns off **Install automatically**.
+- If the check takes longer than 3 seconds, the app starts as usual, and the banner offers the update instead.
+- A version you skipped is not installed.
+- Linux has no splash screen, so you install updates from the banner.
 
-- **Stable** (default): releases when they are ready.
-- **Beta:** turn on **Get beta versions** in Settings to get new features early, alongside every normal release. Betas are tested less. Turning the switch off stops future betas, but it cannot move you back to an older version.
+## Beta versions
+
+Beta versions have new features early, but are tested less. To get them, turn on **Beta versions** under **Updates** in [Settings](/docs/settings/#app-updates). You still get every normal release too.
+
+Turning it off does not bring back an older version. You keep the beta you have until a newer normal release comes out.
 
 ## Release notes
 
-Every release ships notes written by a person, sorted into **New**, **Improved** and **Fixed**. They show in the update banner, in Settings, and on the [releases page](https://github.com/NotRover/RoverTools-Orange-Copy-Paste-App/releases), which is also where all installers are published.
+Every release has notes that say what is new, improved and fixed. You can read them:
+
+- in the update banner, under **What's new**
+- in Settings, under **Updates**, when a new version is available
+- on the [releases page](https://github.com/NotRover/RoverTools-Orange-Copy-Paste-App/releases), which also has the installers
+
+If an update fails, see [Troubleshooting](/docs/troubleshooting/#updates).

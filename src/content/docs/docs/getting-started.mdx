@@ -1,48 +1,59 @@
 ---
 title: Install and first run
-description: Install Orange Copy Paste, copy three things, paste one by number, and pin it.
+description: Install Orange Copy Paste, copy three things, paste one by number, and pin one.
 ---
 
-import DocMock from '../../../components/docs/DocMock.astro';
-import TrayMenu from '../../../components/landing/mocks/TrayMenu.astro';
+import Shot from '../../../components/docs/Shot.astro';
+import Clip from '../../../components/media/Clip.astro';
 
-In about five minutes you will install the app, copy three things, paste the second one by its number, and pin it so it stays. You need a Windows 10 or 11 PC, a Mac on macOS 10.15 or later, or a Linux desktop, and a text editor such as Notepad or TextEdit to paste into. No account is needed.
+In about five minutes we will install the app, copy three things, paste the second one by its number, and pin one so it stays. You need a Windows 10 or 11 PC, a Mac on macOS 10.15 or later, or a Linux desktop, and a text editor such as Notepad or TextEdit to paste into. No account is needed.
+
+<Clip
+	name="paste"
+	label="The paste popup opens over an email, and an entry is pasted into it."
+	width={1600}
+	height={1000}
+	eager
+/>
 
 ## 1. Install the app
 
 **On Windows:**
 
 1. Open the [latest release](https://github.com/NotRover/RoverTools-Orange-Copy-Paste-App/releases/latest) and download the file ending in `-setup.exe`.
-2. Run it. It installs for your user only, so it does not ask for admin rights.
-3. Open **Orange Copy Paste** from the Start menu.
+2. Run it. If Windows shows a blue "unrecognized app" warning, click **More info**, then **Run anyway**. The setup window opens. It installs for your user only, so it does not ask for admin rights.
+3. Click **Install** and wait a few seconds until it says **Ready to use**.
+4. Click **Open the app**.
 
-**On a Mac:** download the `.dmg` for your chip from the same release (`aarch64` for Apple silicon, `x64` for Intel), open it and drag the app into Applications. The first launch needs two things, a one-line fix for the unsigned-app warning and the Accessibility permission; both are in the [Mac notes](/docs/macos/#first-launch). Read <kbd>Cmd</kbd> wherever this page says <kbd>Ctrl</kbd>.
+**On a Mac:** download the `.dmg` for your chip from the same release (`aarch64` for Apple silicon, `x64` for Intel), open it and drag the app into Applications. The first launch needs two things, a one-line fix for the unsigned-app warning and the Accessibility permission. Both are in the [Mac notes](/docs/macos/#first-launch). Read <kbd>Cmd</kbd> wherever this page says <kbd>Ctrl</kbd>.
 
 **On Linux:** download the `.deb` from the same release and install it with apt, as the [Linux notes](/docs/linux/) show. If you use Wayland rather than X11, set up the two hotkeys first by following [How to set up hotkeys on Wayland](/docs/linux/#how-to-set-up-hotkeys-on-wayland). Without that, step 3 below does nothing.
 
-The app window opens on the clipboard screen, which is empty for now. An orange icon also appears in the system tray (the menu bar on a Mac).
-
-<DocMock>
-	<TrayMenu />
-</DocMock>
+The app opens on the **Clipboard** screen, which is empty for now. An orange icon also appears in the system tray (the menu bar on a Mac).
 
 ## 2. Copy three things
 
 Open your text editor, type these three lines, and copy each one with <kbd>Ctrl</kbd>+<kbd>C</kbd>, one at a time:
 
 ```
-Order 4471 shipped
-meet@9:30, room B
-https://example.com/invoice/4471
+Table for four at Slow Morning
+14 Rua Augusta, Lisbon
+https://example.com/bookings/4471
 ```
 
-Look at the app window. The three entries are there, newest first.
+Look at the app window. There are three cards, newest first, and the newest one is marked **In clipboard**.
 
 ## 3. Open the paste popup
 
 Click on an empty line in your editor, then press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd>.
 
-A small popup opens at your cursor on its **Recent** tab. Your three entries are listed newest first, each with a number: `1` is the link, `2` is `meet@9:30, room B`, `3` is `Order 4471 shipped`.
+A small popup opens at your cursor. Your three entries are in it, each with a number: `1` is the link, `2` is the address, `3` is the table booking.
+
+<Shot
+	name="paste-cards"
+	alt="The paste popup with recent entries as numbered cards, and a search box at the top."
+	caption="The paste popup after a day of copying. Yours has three cards."
+/>
 
 If nothing opens, check that the tray icon is there, which means the app is running. On Wayland, check that your hotkeys are set up.
 
@@ -50,25 +61,28 @@ If nothing opens, check that the tray icon is there, which means the app is runn
 
 With the popup open, press <kbd>2</kbd>.
 
-The popup closes and `meet@9:30, room B` is typed into your editor where the cursor was. You did not have to leave the editor or find the entry with the mouse.
+The popup closes and `14 Rua Augusta, Lisbon` appears in your editor where the cursor was. Notice that you never left the editor.
 
 ## 5. Pin an entry
 
-Press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> again, hover over `Order 4471 shipped`, and click **Pin**. Then click the **Pinned** tab.
+1. Press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> again.
+2. Point at the card that says `Table for four at Slow Morning` and click its **Pin** button.
+3. Press <kbd>Tab</kbd> to go to the **Pinned** tab.
 
-The entry is now on the **Pinned** tab, with its own number there. Pinned entries stay when you restart the app and when you use **Clear history**. Press <kbd>Esc</kbd> to close the popup.
+The entry is there, with the number `1`. It stays there until you unpin or delete it. Press <kbd>Esc</kbd> to close the popup.
 
 ## What you did
 
-You used the app's main loop: copy as usual, press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd>, and paste with one number key. Pinning is how you keep what you reach for every day.
+You copied as usual, pressed <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd>, and pasted with one number key. That is how you will use the app most of the time. You also pinned an entry, which keeps it one key away.
 
-Two defaults to know before you rely on it:
+Two things to know from here on:
 
-- **Every new entry is added to the Saved label.** That is **Auto-save copied entries**, and it means **Clear history** keeps them. Turn it off in [Settings](/docs/settings/#history) if you want **Clear history** to remove new entries. Your history also stays when the app or the PC restarts, whether or not an entry is Saved.
-- **Closing the window quits the app.** Turn on **Close to system tray** in Settings to keep it running in the tray instead.
+- **The app keeps running when you close its window.** It stays in the tray, and it starts with your computer. Click the tray icon to open the window again. To quit, right-click the icon and choose **Quit**. If you installed the app before version 1.0.0, it keeps the settings you had. Both are switches in [Settings, under General](/docs/settings/#general).
+- **Everything you copy is saved.** Your history stays when the app or the PC restarts, and **Clear unsaved** does not remove saved entries. To choose what to save yourself, turn off **Auto-save copied entries** in [Settings, under Clipboard](/docs/settings/#clipboard).
 
 ## Next steps
 
-- [Quick paste and capture](/docs/quick-paste/): the Copy popup on <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd>, more slots, and how to change either shortcut.
-- [Clipboard history](/docs/clipboard-history/): search, filters and labels.
+- [Quick paste and capture](/docs/quick-paste/): the copy popup on <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd>, other layouts, and how to change either shortcut.
+- [Clipboard history](/docs/clipboard-history/): search, filters, labels and secrets.
 - [Cloud sync](/docs/cloud-sync/): the same history on your other computers.
+- The **Guide** in the app, on the question mark button in the sidebar, shows each feature with a picture.

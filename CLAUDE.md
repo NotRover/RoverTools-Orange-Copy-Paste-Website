@@ -37,9 +37,17 @@ to hold it.
 
 - `src/pages/index.astro` - the landing page, composed from `src/components/landing/*.astro`.
   It is a plain Astro page, not a Starlight page, and commits to the app's dark theme.
-- `src/components/landing/` - one component per section (nav, hero, how-it-works, features,
-  showcase, groups, sync and security, download, faq/footer). Scoped styles live in each.
-- `src/styles/landing.css` - global tokens and the `oc-*` app-mock parts (see below).
+- `src/components/landing/` - one component per section, in page order: nav, hero, facts,
+  features, sync, groups, security, themes, plans, download, faq, footer. Scoped styles live
+  in each.
+- `src/styles/landing.css` - the tokens, and the few parts the pages share: `.wrap`,
+  `.section`, `.head`, `.tiles` and `.tile`, `.btn`, `kbd`.
+- `src/components/media/Clip.astro` - a recording of the app: `src/assets/video/<name>.mp4`
+  with its first frame as `<name>.webp`. It loads a screen ahead and plays while on screen. Used on the landing page and in the docs.
+- `src/components/docs/Shot.astro` - a picture of the app in a docs page. Each has a dark and
+  a light version in `src/assets/app/`, and the page's theme picks one.
+- `src/components/GitHubBadge.astro` - the GitHub link with its star count, in the top bar of
+  the landing page and of the docs. The count comes from `functions/api/stars.ts`.
 - `src/styles/starlight-theme.css` - Starlight color/typography overrides for the docs.
 - `src/content/docs/docs/*.md` - the documentation pages, served under `/docs/...`.
   Sidebar order lives in `astro.config.mjs`.
@@ -48,21 +56,26 @@ to hold it.
 
 ## Design rules
 
-- **The site wears the app's skin.** Every design token in `landing.css` (`--bg #0e0e0e`,
-  `--accent #ff3e1c`, radii 12/10/7, entry-kind hues, chip metrics) is copied from the
-  app's own stylesheets (`App.css`, `Sidebar.css`, `EntryCard.css`). If the app's theme
-  changes, change these tokens to match - never invent new brand colors here.
-- **UI mockups are `oc-*` parts** in `landing.css`: window shell, titlebar (30px), sidebar
-  (58px, 38px nav buttons), entry cards (body 10/12/8px, 12px mono text, 18px chips at
-  7px radius), status pills. Reuse these for any new mockup so all mockups stay
-  pixel-consistent with the app. Wide window shots render at the app's native 920px.
-- **No real app screenshots with real data.** A capture of a running instance embeds the
-  user's actual clipboard content. Mockups carry invented but plausible content instead,
-  never lorem ipsum or `foo` (see "Page craft" in the writing guide).
-- Fonts: Sora (display), Inter (body), Fira Code (mono - used for anything the product
-  literally shows). Loaded from Google Fonts in both stylesheets.
-- Animations respect `prefers-reduced-motion`, and `.reveal` hiding is gated behind the
-  `html.js` class so the page works without JavaScript.
+- **The site wears the app's skin.** The tokens in `landing.css` and the surfaces in
+  `starlight-theme.css` are the app's own, from its `src/design/tokens.css`. If the app's
+  theme changes, change these to match. Never invent a new brand color here.
+- **Surfaces, not borders.** A block is a lighter surface with round corners. Blocks that
+  belong together are joined tiles: a 4px gap, round on the outside, nearly square where they
+  meet. Chosen things are solid orange. A picture or recording in a tile goes in a `.frame`,
+  which leaves the same edge of the tile on every side.
+- **Show the real app, never a drawing of it.** Every picture and recording is the app's own
+  release build, filled with made-up content: Maya Ortiz and her cafe, Slow Morning. Retake
+  them when the screens they show change, in both themes, at 2x.
+- **Never a capture with real data.** A running copy of the app shows the user's own
+  clipboard. Made-up content is plausible, never lorem ipsum or `foo` (see "Page craft" in
+  the writing guide).
+- Icons are Material Symbols, rounded (`material-symbols:<name>-rounded`).
+- Fonts: Sora (display), Inter (body), Fira Code (code). Served from `public/fonts/`
+  through `src/styles/fonts.css`, never from another site. Pages preload Sora and Inter.
+- The recordings are the motion on the page. Nothing else moves by itself: no fade-in on
+  scroll. Under `prefers-reduced-motion` a recording waits for the visitor to play it.
+- The mouse wheel glides to a stop on every page (`src/lib/smooth-scroll.ts`, with Lenis).
+  Trackpads, touch screens and reduced motion keep the browser's own scrolling.
 - All user-facing copy follows the workspace No-AI-Slop rules (ASCII punctuation only,
   no em dashes, no stock AI words).
 

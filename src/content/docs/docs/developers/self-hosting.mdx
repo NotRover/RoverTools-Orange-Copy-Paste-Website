@@ -6,10 +6,10 @@ description: Run your own Orange Copy Paste sync backend.
 import Diagram from '../../../../components/docs/Diagram.astro';
 import Flow from '../../../../components/docs/Flow.astro';
 
-You can run your own backend and point the app at it. The server stores encrypted items and
+This guide shows you how to run your own backend and point the app at it. The server stores encrypted items and
 holds no key that opens them, so self-hosting does not change the security model; you see the
-same metadata any operator does (listed in the [security model](/docs/security/#what-the-server-can-see)). This page is a provider-agnostic overview;
-the full operational runbook, including one worked VPS setup, hardening, and the deploy
+same metadata any operator does (listed in the [security model](/docs/security/#what-the-server-can-see)). The steps work
+with any provider; the full operational runbook, including one worked VPS setup, hardening, and the deploy
 pipeline, is in the backend repo's
 [`docs/DEPLOY.md`](https://github.com/NotRover/RoverTools-Orange-Copy-Paste-Backend/blob/main/docs/DEPLOY.md).
 
@@ -32,7 +32,7 @@ storage; only large image and file attachments need it.
 		cols="minmax(0,1fr) 7rem minmax(0,1fr) 6rem minmax(0,1fr)"
 		rows="auto 2.2rem auto 2.2rem auto"
 		pieces={[
-			{ t: 'k', row: 1, col: 1, name: 'Desktop app', st: 'Settings > Developer' },
+			{ t: 'k', row: 1, col: 1, name: 'Desktop app', st: 'your server URL' },
 			{ t: 'e', row: 1, col: 2, label: 'HTTPS, via proxy' },
 			{ t: 'k', row: 1, col: 3, rs: 5, name: 'FastAPI service', st: 'stateless' },
 			{ t: 'e', row: 1, col: 4, label: 'SQL' },
@@ -61,14 +61,15 @@ the service only presigns URLs, it never creates buckets.
 
 ## Configure
 
-Copy `.env.example` to `.env` and fill it in. The main labels:
+Copy `.env.example` to `.env` and fill it in. The main values:
 
 ```bash
 # Database (Supabase connection string, asyncpg driver)
 DATABASE_URL=postgresql+asyncpg://...
 
 # Redis
-REDIS_URL=redis://redis:6379/0
+REDIS_URL=redis://localhost:6379/0  # production: redis://:<REDIS_PASSWORD>@redis:6379/0
+REDIS_PASSWORD=                     # required by docker-compose.prod.yml
 
 # Supabase Auth (verify only)
 SUPABASE_URL=https://your-project-ref.supabase.co
@@ -84,17 +85,22 @@ AWS_SECRET_ACCESS_KEY=...
 AWS_REGION=auto
 
 # App
+PUBLIC_BASE_URL=https://sync.example.com   # your server; the start of every invite link
 APP_CORS_ORIGINS=tauri://localhost,http://localhost:1420
-ADMIN_API_KEY=                      # for machines; blank turns the key off
+ADMIN_API_KEY=                      # for scripts; blank turns the key off
+ADMIN_EMAILS=                       # who may use the admin dashboard; empty means nobody
 ```
 
-`APP_CORS_ORIGINS` must include the app's origin, which is `tauri://localhost` by default. Leave
-`ADMIN_API_KEY` blank unless a machine has to read the metrics. Named admins work without it.
+`APP_CORS_ORIGINS` must include the app's origin, which is `tauri://localhost` by default. Set
+`PUBLIC_BASE_URL`, or your invite links will not point at your server. Group invites by email
+also need an email provider; those values, and every other one, are explained in
+[`.env.example`](https://github.com/NotRover/RoverTools-Orange-Copy-Paste-Backend/blob/main/.env.example).
+Password resets open the project's own reset page unless you set `RESET_PAGE_URL` to yours.
 
 ### Limits and other settings
 
 Limits, rates, retention and feature switches are operating settings. They live in the database
-and change while the server runs, through the admin API. A setting you also put in `.env` is
+and change while the server runs, through the admin dashboard or API. A setting you also put in `.env` is
 locked to that value, and the API refuses to change it. The ones you are most likely to want:
 
 | Setting | Default | What it limits |
@@ -107,8 +113,11 @@ locked to that value, and the API refuses to change it. The ones you are most li
 If you change the last two, tell your users: the [security model](/docs/security/#what-the-server-can-see)
 states the defaults.
 
-Named admins sign in through Supabase with two factors, and what each one changes is recorded.
-How to create the first one is in `docs/DEPLOY.md`, under "Ongoing operations".
+There are two ways in. What each admin changes is recorded.
+
+- **The dashboard** is for people. It opens only through Cloudflare Access, and only for the
+  addresses in `ADMIN_EMAILS`. The setup is in `docs/DEPLOY.md`, under "Ongoing operations".
+- **`ADMIN_API_KEY`** is for scripts. Once Cloudflare Access is set up, the key can only read.
 
 ## Run
 
@@ -119,10 +128,18 @@ MinIO), and a `docker-compose.prod.yml`. For a local stack:
 docker-compose up
 ```
 
-Then apply migrations:
+Then create the tables. **Warning:** this changes the schema of whatever database
+`DATABASE_URL` names. Alembic reads that from the environment and ignores `.env`; when it is not
+set, it uses the local Postgres from the stack above:
 
 ```bash
 uv run alembic upgrade head
+```
+
+For another database, such as your Supabase project, put its URL in front of the command:
+
+```bash
+DATABASE_URL="postgresql+asyncpg://..." uv run alembic upgrade head
 ```
 
 Check that it is running. A healthy server answers with status 200:
@@ -130,6 +147,10 @@ Check that it is running. A healthy server answers with status 200:
 ```bash
 curl http://localhost:8000/internal/healthz
 ```
+
+To try file uploads from the app against this local stack, run the API on your computer with
+`S3_ENDPOINT_URL=http://localhost:9000` instead of in Docker. Inside Docker, upload links point
+at a host name the app cannot reach.
 
 Migrations are never applied automatically by the deploy: a merged migration has not reached the
 database until someone runs it. Apply it before you deploy the code that needs it, or requests
@@ -158,10 +179,10 @@ fail until you do.
 
 Put a reverse proxy in front of the service for TLS (the sample setup uses Caddy for automatic
 certificates). The app accepts `https://` anywhere. It also accepts plain `http://` to the
-machine it runs on, and, once you turn on **Allow plain http on private networks** in the
-Developer page, to a LAN, Tailscale or `.local` address; everyone on that network can read
+machine it runs on, and, once you turn on **Allow plain http on private networks** under
+**Developer options**, to a LAN, Tailscale or `.local` address; everyone on that network can read
 that traffic, so use it for a home lab, not across the internet. A self-signed certificate
-works too: pin its SHA-256 fingerprint in the same section. The pin covers the server URL
+works too: pin its SHA-256 fingerprint in the same place. The pin covers the server URL
 only; Supabase keeps its public certificate.
 
 ## Point the app at your server
@@ -182,17 +203,18 @@ page and its versions, so users only have to type the server URL.
 
 In the installed app:
 
-1. Open Settings, pick **Developer** in the list beside the settings to jump to it, and turn on **Developer options**. Confirm, and the settings below the switch appear.
-2. Sign out if you are signed in: the Backend section hides its form while a session, a device record and the account keys belong to the current server, and shows an **Open Account** button instead.
+1. Sign out if you are signed in. While you are signed in, the form in step 3 is hidden and an **Open Account** button shows instead, because your session and keys belong to the current server.
+2. Open Settings, **Updates**, and turn on **Developer options**. Click **Turn on** in the question that follows, and more settings appear below the switch.
 3. Under **Backend**, enter the server URL and press **Discover**. The other fields fill in from the server; type them yourself if your server does not provide them.
 4. Press **Test connection**. It checks the health route, that the server speaks the API version this app expects, that the WebSocket route is reachable through your proxy, and that Supabase answers for the key. If the certificate is not trusted, the report shows its fingerprint and offers to pin it.
 5. Press **Save**, then sign up or sign in on the **Account** screen. Your account and this device should appear.
 
-**Reset to default**, the row above Update feed in the Developer section, returns to the server the app shipped with after a confirmation. Sign out first; the session and keys belong to the server you are on. Turning **Developer options** off does not undo the server; the steps are under [How to undo a developer setting](/docs/settings/#how-to-undo-a-developer-setting). What the section shows is listed on the [Settings](/docs/settings/#developer) page.
+To go back to the server the app came with, sign out and press **Reset to default**. Turning **Developer options** off does not undo the server; the steps are under [How to undo a developer setting](/docs/settings/#how-to-undo-a-developer-setting). Every row there is described on the [Settings](/docs/settings/#developer-options) page.
 
-For a build of your own, you can also compile the values in, so users never type them: set the
-three constants at the top of `src-tauri/src/sync/config.rs` in the app. They are safe to
-commit. If they are empty, the **Account** screen says the build has no sync endpoints.
+For a build of your own, you can also compile the values in, so users never type them: set these
+three constants in `src-tauri/src/sync/config.rs` in the app. They are safe to
+commit. If they are empty, the **Account** screen says the build has no sync endpoints. If you host
+your own reset page, also change `DEFAULT_RESET_PAGE_URL` in the same file.
 
 ```rust
 const DEFAULT_SERVER_URL: &str = "https://sync.example.com";
@@ -203,7 +225,7 @@ const DEFAULT_SUPABASE_ANON_KEY: &str = "sb_publishable_...";
 ### Updates for a fork
 
 A fork signs its own bundles and publishes its own feed. Users can read updates from it
-under **Update feed** on the Developer page: the feed URL and the minisign public key the
+under **Update feed**, below **Developer options**: the feed URL and the minisign public key the
 fork's bundles are signed with. Leave the key empty only for a mirror of the default feed,
 which carries bundles signed with the built-in key. The release pipeline that produces a feed
 is described in the app repo's
@@ -239,7 +261,7 @@ three on the user's computer. If they are not allowed, Google's consent succeeds
 will not send the user back, and the app waits until it times out after 5 minutes. The ports are
 fixed in `src-tauri/src/sync/oauth.rs`.
 
-## Deeper operations
+## Where to go next
 
 Migrations in detail, the build-on-box deploy pipeline, rollback, log retention, metrics, and
 troubleshooting are all in the backend

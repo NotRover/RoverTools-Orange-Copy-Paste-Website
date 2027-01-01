@@ -1,101 +1,192 @@
 ---
 title: Clipboard history
-description: Capture, pin, save, hide, label, search and filter everything you copy.
+description: Keep, search, filter, label and hide everything you copy.
 ---
 
-import DocMock from '../../../components/docs/DocMock.astro';
-import HistoryShot from '../../../components/landing/mocks/HistoryShot.astro';
-import GroupManager from '../../../components/landing/GroupManager.astro';
-import FilterCard from '../../../components/landing/FilterCard.astro';
-import BulkBar from '../../../components/landing/BulkBar.astro';
+import Shot from '../../../components/docs/Shot.astro';
+import Clip from '../../../components/media/Clip.astro';
 
-Everything you copy lands in a searchable history with no entry limit, and by default it stays when the app or your PC restarts. This page covers what gets captured, the limits, pinning and saving, secrets, labels, search and filters, and acting on many entries at once.
+Everything you copy is kept on the **Clipboard** screen, and by default it stays when the app or your PC restarts. This page covers what is kept, the cards, pinning and saving, secrets, labels, search and filters, and working with many entries at once.
 
-<DocMock scale={0.6}>
-	<HistoryShot />
-</DocMock>
+<Shot
+	name="clipboard"
+	alt="The Clipboard screen, with cards of text, links, pictures and files under day headings."
+	caption="Each copy is a card, grouped by day."
+/>
+
+On a Mac, read <kbd>Cmd</kbd> wherever this page says <kbd>Ctrl</kbd>.
 
 ## What gets captured
 
-A background watcher checks the clipboard a few times a second and records every new copy: plain text, links, rich HTML (with a plain-text fallback kept alongside), images, files and folders. Copies made by the app itself are never re-captured. Copying something that is already in your history moves that entry to the top instead of adding it again, and it keeps its pin, labels and label. To keep every copy as its own entry, turn off **Move repeat copies to the top** in [Settings](/docs/settings/#history). A copy identical to the newest entry is always skipped. An image copied again after the app restarts is added as a new entry.
+The app keeps text, links, images, files, folders and rich text, from any app.
 
-Images are saved to disk at full quality the moment they arrive and previewed from there, which keeps the app light even with large screenshots. Copied videos play directly on the card with play, seek and mute controls. Multi-file copies show a thumbnail strip with a +N chip that expands to the full list.
+- **Rich text** is a copy with a table, or with pictures between the words, for example from Word. Other styled text is kept as plain text.
+- **Images** are stored on disk at full quality.
+- **A repeat copy** moves the entry you already have to the top, with its pin, labels and name. To keep every copy as its own entry, turn off **Move repeat copies to the top** in [Settings](/docs/settings/#clipboard). A copy identical to the newest entry is always skipped. An image copied again after the app restarts is added as a new entry.
+- **Copies from a password manager** are kept as [secrets](#secrets).
 
-The entry on the system clipboard glows orange from its left edge and has an *In clipboard* chip. After you copy several entries at once, every one of them is marked.
+## Cards
+
+<Shot
+	name="card"
+	alt="One card, with its type and labels at the top and its age and status icons at the bottom."
+/>
+
+Click a card to copy it again. Double-click it to [open it](#open-an-entry). Right-click it for everything else. To swap the two clicks, turn on **Click a card to view it** in [Settings](/docs/settings/#clipboard).
+
+| On the card | What it means |
+|---|---|
+| Orange edge and **In clipboard** | This is what you would paste right now. After you copy several entries at once, each of them is marked. |
+| Type chip, such as **Text** or **Image** | The kind of entry. Click it to open the entry. |
+| **Saved** and label chips | The labels on it. **+2** means two more did not fit. |
+| A person's name | Somebody in one of your groups shared it. |
+| Cloud icon | Whether it is **Synced** or **Waiting to upload**. Point at it for the reason if it is neither. Shown when you are signed in, unless **Sync badges on cards** is off. |
+| Shield icon | It is encrypted on this PC. |
+| Age, such as `2h 5min` or `3m 4d` | Time since you copied it. `min` is minutes and `m` is months. Point at it for the date. |
+| **missing** next to a file name | The file is no longer where it was when you copied it. |
+
+A video plays on its card. A copy of several pictures shows the first three.
 
 ## Limits
 
-- History has **no entry limit**. Nothing is dropped as it grows.
-- With **Keep history across restarts** off, only pinned and Saved entries, and anything in the cloud or a group, stay when the app restarts. It is on by default. See [Settings](/docs/settings/#history).
-- Up to **10 entries can be pinned**. The 11th pin shows a toast instead.
-- The footer of a card shows a cloud icon once the entry has reached the server, and a shield once its text is encrypted on this PC (see [Settings](/docs/settings/#data)).
-- A single copy larger than about **4 MB** of text, rich text, or file paths is refused with a toast (a desktop notification on Linux) rather than truncated, and your ordinary paste still works. Images are exempt, since they are stored as files on disk. This is separate from the [cloud sync](/docs/cloud-sync/) size caps.
+- **Entries:** no limit. Nothing is dropped as the history grows.
+- **Pins:** 10 entries.
+- **Size of one copy:** about 4 MB of text, rich text or file paths. A larger copy is not added to the history and the app tells you. It is still on your clipboard, so pasting works. Images have no such limit.
+- **Cloud sync** has its own size limits. See [Files, images and folders](/docs/cloud-sync/#files-images-and-folders).
 
-## Pin vs Save
+## Pin or save
 
-These are two different promises:
+Both keep an entry when you use **Clear unsaved**, and when the app restarts with **Keep history across restarts** off.
 
-- **Pin** puts an entry in the quick-paste popup's Pinned tab. Maximum 10.
-- **Save** keeps an entry through **Clear history**, and through restarts even with **Keep history across restarts** off. It is independent of pinning.
+| | Pin | Save |
+|---|---|---|
+| For | The few things you paste all the time | Everything else worth keeping |
+| In the paste popup | On its own **Pinned** tab | With the other recent entries |
+| Limit | 10 | None |
 
-**Clear history** keeps everything pinned or saved. **Auto-save copied entries** is on by default and adds every new capture to Saved, so while it is on, **Clear history** removes only entries captured while it was off. To have **Clear history** remove new entries, turn off **Auto-save copied entries** in [Settings](/docs/settings/#history). Entries it already saved stay Saved.
+New copies are saved for you, because **Auto-save copied entries** is on by default. While it is on, **Clear unsaved** has little to remove. To decide yourself, turn it off in [Settings](/docs/settings/#clipboard). Entries it already saved stay saved.
+
+## Delete entries
+
+- **One entry:** point at the card and click **Delete**, or right-click it and choose **Delete**.
+- **Everything you did not keep:** click **Clear unsaved** in the top bar. The button shows how many entries it removes, and it is there only when there is something to remove.
+
+Each shows a message with **Undo** for 5 seconds. Deleting an entry that is synced also deletes it on your other devices, so the app asks first.
 
 ## Secrets
 
-A secret is a text entry hidden behind grey bars, such as a password or an API key. It works like any other entry: you copy, paste, pin and sync it without showing it.
+A secret is a text entry hidden behind grey bars, such as a password or an API key. You can copy, paste, pin and sync it without showing it.
 
-- **Mark one:** right-click a text entry and choose **Mark as secret**, or press <kbd>K</kbd> in the [Copy popup](/docs/quick-paste/#the-copy-popup). **Not a secret** in the same menu turns it back.
-- **Name it:** a secret shows its kind, such as Stripe test key, or Secret, until you give it a name. Double-click the name on the card, or right-click and choose **Rename**, type a name and press <kbd>Enter</kbd>. Clear the name to go back to the kind. Names sync with the secret.
-- **See it:** click the grey bars or **Show** on the card, and **Hide** to cover it again. Hold either one to look only while the mouse button is down. In the paste popup, hold <kbd>Alt</kbd> to see the selected row.
-- **Password managers:** a copy your password manager marks as private is kept as a secret. To leave these copies out of your history instead, turn off **Keep password manager copies** in [Settings](/docs/settings/#history).
-- **Known keys:** a long token of a known kind, such as a GitHub or Stripe key, shows its kind, its prefix and its last four characters, so you can tell two apart without showing them. To add your own kinds, or switch built-in ones off, use **Token formats** in [Settings](/docs/settings/#history).
-- **Search** finds a secret by its label, its kind or the text it hides. The text stays hidden: a secret found that way says **Matches the hidden text** under its bars. The **Secrets** quick filter lists only secrets.
-- **Sharing:** **Share new items out** never sends a secret on its own. You can still share one by hand, after you confirm; everyone in that group can then show it.
-- **Copying out:** when the app puts a secret on your clipboard, it asks the system to keep it out of clipboard history and cloud clipboard.
-- **On disk:** the text of a secret is always encrypted on this PC, even with **Encrypt history and notes on this PC** off.
+<Clip
+	name="secret"
+	label="A secret card is shown with the Show button and hidden again with the Hide button."
+	width={1280}
+	height={720}
+/>
 
-Only text and rich text can be secrets, not images or files.
+### How an entry becomes a secret
+
+- **You mark it.** Right-click a text entry and choose **Mark as secret**, or press <kbd>K</kbd> in the [copy popup](/docs/quick-paste/#the-copy-popup). **Not a secret** turns it back.
+- **It looks like a key.** The app knows the format of many keys, such as those from GitHub, Stripe and AWS. Such a secret shows its kind, its first characters and its last four, so you can tell two apart. You can add formats, or turn this off, with **Detect secrets and keys automatically** in [Settings](/docs/settings/#privacy-and-data).
+- **It comes from a password manager** that marks the copy as private. To leave these out of your history, turn off **Keep password manager copies** in [Settings](/docs/settings/#privacy-and-data).
+
+Only text and rich text can be secrets. Pictures and files cannot.
+
+### Using a secret
+
+- **See it:** click **Show** on the card, and **Hide** to cover it again. Hold the button or the bars to look only while you hold. In the paste popup, hold <kbd>Alt</kbd>.
+- **Name it:** double-click its title, or right-click and choose **Rename**. Type a name and press <kbd>Enter</kbd>. An empty name goes back to the kind.
+- **Find it:** search by its name, its kind or the hidden text. The text stays hidden. An entry found that way says **Matches the hidden text**. The **Secrets** filter lists only secrets.
+- **Share it:** a group's **Share new items out** never sends a secret. You can share one yourself after you confirm, and then everyone in that group can show it.
+
+### How a secret is protected
+
+- Its text is always encrypted on this PC, even with **Encrypt history and notes** off.
+- When you copy or paste it, the app asks the system to keep it out of clipboard history and cloud clipboard. It is pasted as plain text.
 
 ## Labels
 
-<DocMock scale={1.25}>
-	<GroupManager />
-</DocMock>
+Labels are names you put on entries and notes so you can find them later. Each has an icon and a color.
 
-Labels are colored tags you define. Create, rename, recolor and delete them from **Manage Labels**, or assign them from an entry's right-click menu. A label keeps the same color everywhere (you can override it with the color swatches), and deleting a label gives you a 5 second undo toast.
+<Shot
+	name="labels"
+	alt="The labels panel, with a tile and an item count for each label, and the built-in labels below."
+	caption="The Labels button in the top bar opens this panel."
+/>
 
-`Pinned`, `Saved` and `Secret` are system labels; those names are reserved.
+- **Add or remove one on an entry:** right-click the entry and choose **Labels**. Typing a new name there makes the label too.
+- **Make one:** click **Labels** in the top bar, then **New label**.
+- **Change or delete one:** click it in the same panel. A new icon or color applies at once, and a new name after **Save name**. Deleting a label keeps the entries, and you can undo it for 5 seconds.
+
+A name is one word of 4 to 14 characters. **Pinned**, **Saved** and **Secret** are built in, so you cannot use those names.
 
 ## Search and filters
 
-<DocMock scale={0.8}>
-	<FilterCard />
-</DocMock>
+Search looks through the content of your entries and their labels, and marks each match. If the match is further into a long entry, its card shows that part.
 
-Search matches entry content and label names, and highlights each match on the cards and in an entry you open. When the match is further into a long entry than its card shows, the card shows the part around the match instead. While the box holds a query it stays highlighted, so a filtered list is never mistaken for your whole history. Filters stack on top:
+<Clip
+	name="find"
+	label="Searching the history, then showing only pictures with the Image filter."
+	width={1600}
+	height={1030}
+/>
 
-- **Quick:** Pinned, Saved, Secrets, and, once you are signed in, Mine or From others.
-- **Type:** text, url, html, image, video, document, file, folder.
-- **Cloud:** once you are signed in, Any, In cloud, or Local. Once you are in a group, the same section also filters by sharing: Any, In a group, Not shared, or one chip per group.
-- **Labels:** any of your labels.
-- **Date:** Any time, Today, 7 days, or Range, which lets you pick the start and end dates.
+The **Filters** button in the top bar opens the filters. Each choice shows how many entries it has.
 
-Every filter option shows the number of items it would leave you *before* you apply it.
+<Shot
+	name="clipboard-filters"
+	alt="The Filters panel next to the history, with sections for quick filters, type, date and labels."
+/>
 
-While you are signed out, or while the app is reconnecting to your account, the Cloud section and Mine or From others are hidden and do not narrow the list. What you picked in them is kept, and applies again when you sign in.
+| Section | Choices |
+|---|---|
+| **Quick** | **Pinned**, **Saved**, **Secrets**. Signed in, also **Mine** and **From others**. |
+| **Type** | **Text**, **URL**, **Rich Text**, **Image**, **Video**, **Doc**, **File**, **Folder** |
+| **Date** | **Any time**, **Today**, **7 days**, or **Range** with a start and an end |
+| **Cloud and sharing** | **In cloud**, **Not in cloud**. Once you are in a group, also **In a group**, **Not in a group**. Only when you are signed in. |
+| **Groups** | One for each of your groups |
+| **Labels** | One for each of your labels |
 
-## Bulk actions
+Two choices in **Type**, **Groups** or **Labels** show entries that match either. Choices in different sections narrow the list together. With the panel closed, a line above the cards says what is filtered and has a **Clear** button. Your filters stay when you go to another screen. The search text does not.
 
-<DocMock scale={0.9}>
-	<BulkBar flyout={false} />
-</DocMock>
+Signed out, the filters that need an account are hidden and do not apply. They come back when you sign in.
 
-Select multiple entries (with range select) to copy them as one item, pin, save, assign labels, share with a group, upload to or remove from your account, remove from a group, or delete, all in one action. Copy joins the selected entries into a single clipboard payload; it is unavailable when the selection mixes text and files, which the clipboard cannot carry as one item. To start, choose **Select** from an entry's right-click menu, which turns on selection mode with that entry picked. Selected entries glow orange from the left edge. Each action ends selection mode once it runs. The **Labels** and **Share** menus end it when you close them, so you can tick several labels or groups first. <kbd>Esc</kbd> or a click outside the entries also exits selection mode.
+## Select several entries
 
-## Opening an entry
+Click **Select entries** in the top bar, or right-click a card and choose **Select**. Then click the cards you want. <kbd>Shift</kbd>+click takes all cards between two clicks.
 
-A single click copies the entry straight back to the clipboard; a double click opens it in a full viewer. You can swap those with *Click a card to view it* in [Settings](/docs/settings/), so a single click opens and a double click copies. The viewer shows the entry at full size, and images can zoom to their original resolution.
+<Shot
+	name="clipboard-select"
+	alt="Several cards selected, with a bar of actions for all of them."
+/>
 
-## Sorting and layout
+The bar can copy, pin, save, label, share, upload, remove from the cloud or delete everything you selected.
 
-Sort by Newest, Oldest, A to Z, Z to A, or Type. Switch between **Tiles view**, **Grid view** and **Single column** from the top bar. Entries are grouped under collapsible day headers (Today, Yesterday, then dates), and long histories render progressively so scrolling stays smooth.
+- **Copy** makes one item to paste: the texts one under another, or all the files together. It is off when you mix text with images or files.
+- Most actions end the selection. **Labels** and **Share** stay open so you can tick more than one.
+- <kbd>Esc</kbd>, or a click outside the cards, ends the selection without doing anything.
+
+## Open an entry
+
+Double-click a card, or click its type chip, to see all of it.
+
+<Shot
+	name="clipboard-viewer"
+	alt="One entry opened in full, with Back, Copy, Labels, Pin and other actions above it."
+/>
+
+From here you can copy, label, pin, save, share or delete it. Text can be made larger and its lines wrapped or not. A picture can be zoomed up to 400 percent. The keys are in the [shortcuts reference](/docs/shortcuts/#in-an-open-entry).
+
+## Sort and layout
+
+The sort button in the top bar has **Newest**, **Oldest**, **A to Z**, **Z to A** and **Type**. It sorts the entries within each day.
+
+**Tiles view**, **Grid view** and **Single column** show three, two or one card next to each other. In a narrow window, **Tiles view** shows two.
+
+Click a day, such as **Yesterday**, to hide or show its entries. **Back to top** appears at the bottom right when you have scrolled down.
+
+## Next steps
+
+- [Quick paste and capture](/docs/quick-paste/): use your history without opening the app.
+- [Shortcuts reference](/docs/shortcuts/): every key and click.
+- [Groups and sharing](/docs/groups/): share entries with other people.

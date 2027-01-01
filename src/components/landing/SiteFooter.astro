@@ -1,0 +1,125 @@
+---
+import { REPO_URL } from '../../lib/github';
+import { DOWNLOAD_PATHS } from '../../lib/releases';
+// The maker's mark, as minimart.notrover.dev shows it: the letters take the
+// text color (currentColor), the R keeps its own red.
+import notroverMark from '../../assets/notrover-mark.svg?raw';
+
+const columns = [
+	{ title: 'Product', links: [['Features', '/#features'], ['Sync', '/#sync'], ['Groups', '/#groups'], ['Download', '/#download'], ['Release notes', DOWNLOAD_PATHS.page]] },
+	{ title: 'Help', links: [['Get started', '/docs/getting-started/'], ['Settings', '/docs/settings/'], ['Troubleshooting', '/docs/troubleshooting/'], ['FAQ', '/docs/faq/']] },
+	{ title: 'Developers', links: [['Overview', '/docs/developers/'], ['Security model', '/docs/security/'], ['Self-hosting', '/docs/developers/self-hosting/'], ['GitHub', REPO_URL]] },
+] as const;
+---
+
+<footer>
+	<div class="wrap row">
+		<div class="brand">
+			<a class="name" href="/">
+				<img src="/app-icon.png" alt="" width="36" height="36" />
+				Orange Copy Paste
+			</a>
+			<a class="maker" href="https://notrover.dev" rel="author" aria-label="Developed by NotRover">
+				Developed by <span set:html={notroverMark} />
+			</a>
+		</div>
+		{
+			columns.map((c) => (
+				<nav aria-label={c.title}>
+					<h2>{c.title}</h2>
+					<ul>
+						{c.links.map(([label, href]) => (
+							<li><a href={href}>{label}</a></li>
+						))}
+					</ul>
+				</nav>
+			))
+		}
+	</div>
+</footer>
+
+<style>
+	footer {
+		padding: 3.5rem 0;
+		background: var(--surface);
+	}
+
+	.row {
+		display: grid;
+		grid-template-columns: 2fr repeat(3, 1fr);
+		gap: 2.5rem 2rem;
+	}
+
+	a {
+		text-decoration: none;
+	}
+
+	.name {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.75rem;
+		font-family: var(--font-display);
+		font-weight: 600;
+		font-size: 1.1rem;
+	}
+
+	.maker {
+		display: flex;
+		align-items: center;
+		gap: 0.55rem;
+		margin-top: 1.25rem;
+		color: var(--text-secondary);
+		font-size: 0.9rem;
+	}
+
+	.maker span {
+		display: inline-flex;
+		color: var(--text);
+	}
+
+	.maker :global(svg) {
+		display: block;
+		width: auto;
+		height: 26px;
+	}
+
+	h2 {
+		margin: 0 0 0.75rem;
+		font-size: 0.95rem;
+		font-weight: 600;
+	}
+
+	ul {
+		display: grid;
+		gap: 0.45rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	li a {
+		color: var(--text-secondary);
+		font-size: 0.95rem;
+	}
+
+	li a:hover,
+	.maker:hover {
+		color: var(--text);
+	}
+
+	@media (max-width: 860px) {
+		.row {
+			grid-template-columns: repeat(3, 1fr);
+		}
+
+		.brand {
+			grid-column: 1 / -1;
+		}
+	}
+
+	@media (max-width: 480px) {
+		.row {
+			grid-template-columns: repeat(2, 1fr);
+		}
+	}
+</style>

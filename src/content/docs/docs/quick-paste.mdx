@@ -1,68 +1,121 @@
 ---
 title: Quick paste and capture
-description: The two popups that make the clipboard fast - paste by number, capture with a receipt.
+description: The two popups that work from any app. One pastes an entry by number, the other copies and shows what it copied.
 ---
 
-import DocMock from '../../../components/docs/DocMock.astro';
-import QuickPastePopup from '../../../components/landing/mocks/QuickPastePopup.astro';
-import CapturePopup from '../../../components/landing/mocks/CapturePopup.astro';
+import Shot from '../../../components/docs/Shot.astro';
+import Clip from '../../../components/media/Clip.astro';
 
-Two popups work from any app: one pastes a recent or pinned entry by number, and the other captures what you have selected and shows what it grabbed.
+Two popups work from any app. The paste popup pastes a recent or pinned entry with one key. The copy popup copies what you selected and lets you pin, label, share or hide it on the spot.
+
+<Clip
+	name="paste"
+	label="The paste popup opens over an email, and an entry is pasted into it."
+	width={1600}
+	height={1000}
+	eager
+/>
+
+On a Mac, read <kbd>Cmd</kbd> for <kbd>Ctrl</kbd> and <kbd>Option</kbd> for <kbd>Alt</kbd> on this page.
 
 ## The paste popup
 
-Press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> anywhere (<kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> on a Mac; read Cmd for Ctrl throughout this page). That is the default quick paste shortcut; you can [change it](#how-to-change-the-popup-shortcuts). A small popup opens at your cursor with two tabs:
+Press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> in any app. That is the default **Quick paste shortcut**, and you can [change it](#how-to-change-the-popup-shortcuts). The popup opens at your cursor.
 
-- **Recent:** your recent clipboard entries, newest first, as a scrollable searchable list.
-- **Pinned:** up to 10 pinned entries.
+<Shot
+	name="paste-cards"
+	alt="The paste popup with recent entries as numbered cards, and a search box at the top."
+	caption="The Cards layout, which is the default."
+/>
 
-<DocMock>
-	<QuickPastePopup />
-</DocMock>
+Press a number, <kbd>1</kbd> to <kbd>9</kbd> and then <kbd>0</kbd> for the tenth, and that entry is pasted into the app you came from. You can also click an entry, or go to it with the arrow keys and press <kbd>Enter</kbd>.
 
-Each row has a slot number. Press <kbd>1</kbd> through <kbd>9</kbd> (then <kbd>0</kbd>) and that entry is pasted into the app you came from. You can also click a row, or pick one with the arrow keys and press <kbd>Enter</kbd>. Hovering a row shows **Pin**, **Copy without pasting** and **Delete**. Every key the popup takes, including paste-and-remove, is in the [shortcuts reference](/docs/shortcuts/#inside-the-paste-popup).
+- **Recent** lists your latest 200 entries. The popup always opens here.
+- **Pinned** lists the entries you pinned, up to 10. Press <kbd>Tab</kbd> to switch.
+- **Search:** start typing. To search for a number, click the search box first.
+- **Pin**, **Copy without pasting** and **Delete** are on the entry you point at. Deleting here cannot be undone. A synced entry asks first.
+- **Secrets** stay hidden. Hold <kbd>Alt</kbd> to see the selected one.
 
-The number of slots shown is configurable from 3 to 10 (default 3) in [Settings](/docs/settings/). If an entry points at files that no longer exist on disk, the app tells you instead of pasting a broken path.
+Every key is in the [shortcuts reference](/docs/shortcuts/#inside-the-paste-popup).
 
-## The Copy popup
+## The copy popup
 
-Press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd>, the default copy shortcut, with something selected in any app. The selection is captured to history and a small receipt appears at your cursor showing what was grabbed: the type, a preview, and buttons to **Pin**, add to **Labels**, **Share**, or **Delete** it right there. To save it, press <kbd>S</kbd> or pick **Saved** in the labels list.
+Select something in any app and press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd>, the default **Copy shortcut**. The selection is copied and kept in your history, and the popup shows what was copied.
 
-<DocMock>
-	<CapturePopup />
-</DocMock>
+<Clip
+	name="copy"
+	label="A picture is copied, then given a label and shared with a group in the copy popup."
+	width={1200}
+	height={1000}
+/>
 
-It closes on <kbd>Esc</kbd>, when you click elsewhere, or with the close button. Its keys are in the [shortcuts reference](/docs/shortcuts/#inside-the-copy-popup).
+| Button | What it does |
+|---|---|
+| **Pin** | Puts it on the **Pinned** tab of the paste popup |
+| **Labels** | Opens your labels, with **Saved** first and a box to make a new one |
+| **Secret** | Hides it as a [secret](/docs/clipboard-history/#secrets). Only for text. |
+| **Share** | Opens your groups. You need to be signed in and in a group. |
+| **Delete** | Removes it from your history |
 
-Plain <kbd>Ctrl</kbd>+<kbd>C</kbd> still captures to history too, just without the receipt.
+Each has a key too. They are in the [shortcuts reference](/docs/shortcuts/#inside-the-copy-popup).
+
+The popup does not open when the selection is the same as your newest entry. Plain <kbd>Ctrl</kbd>+<kbd>C</kbd> also keeps the copy in your history, without the popup.
+
+## Popup layouts
+
+Each popup has its own layout. Choose it in **Settings**, under **Popups**, where each choice is shown with an example.
+
+| Layout | Paste popup | Copy popup |
+|---|---|---|
+| **Tiles** | One entry per row, with a preview beside the list that you can hide | A preview with a named button for each action below it (default) |
+| **Compact** | Not available | One bar with the actions, without a preview |
+| **Preview on top** | The selected entry large, the list below it | A large preview, with one bar of actions below it |
+| **Cards** | Three cards in a row (default) | The entry as a card, with the actions beside it |
+
+<Shot
+	name="paste-tiles"
+	alt="The paste popup in the Tiles layout, with a list of entries and a preview of the selected one."
+	caption="The paste popup in the Tiles layout."
+/>
+
+<Shot
+	name="copy-compact"
+	alt="The copy popup in the Compact layout."
+	caption="The copy popup in the Compact layout."
+/>
 
 ## How to change the popup shortcuts
 
 This guide shows you how to pick your own keys for the copy shortcut or the quick paste shortcut.
 
-1. Open **Settings** and go to the **Popups** section, under **General**.
-2. Click the keys next to **Copy shortcut** or **Quick paste shortcut**. They change to `Press keys`.
+1. Open **Settings** and go to **Popups**.
+2. Click the keys next to **Copy shortcut** or **Quick paste shortcut**. They change to **Press your keys**.
 3. Press the new combination, for example <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>V</kbd>. The row shows the new keys, and the shortcut works at once.
 
-To stop without changing anything, press <kbd>Esc</kbd> or click somewhere else. To go back to the default, click **Reset** next to the keys.
+To stop without changing anything, press <kbd>Esc</kbd> or click somewhere else. To go back to the default, click **Reset**.
 
-If the app refuses the combination, a message under the section says why, and the old shortcut stays. The fix for each message is in [Troubleshooting](/docs/troubleshooting/#changing-shortcuts), and the rules are in the [Shortcuts reference](/docs/shortcuts/#popup-shortcut-rules).
+If the app refuses the combination, a message under the row says why, and the old shortcut stays. The fix for each message is in [Troubleshooting](/docs/troubleshooting/#changing-shortcuts), and the rules are in the [shortcuts reference](/docs/shortcuts/#popup-shortcut-rules).
 
-Shortcuts are set per device and do not sync, so set them on each computer. On Linux with Wayland, the keys come from your compositor instead; change them there, as in [How to set up hotkeys on Wayland](/docs/linux/#how-to-set-up-hotkeys-on-wayland).
+Shortcuts do not sync, so set them on each computer. On Linux with Wayland, the keys come from your compositor instead. Change them there, as in [How to set up hotkeys on Wayland](/docs/linux/#how-to-set-up-hotkeys-on-wayland).
 
 ## How to turn a popup off
 
 Both switches are in **Settings**, under **Popups**.
 
-- **To capture without the receipt,** turn off **Copy popup**. The copy shortcut still saves the selection to history; it just shows nothing.
-- **To give the quick paste keys back to other apps,** turn off **Quick paste popup**. The app stops listening for the quick paste shortcut, so the app you are in gets those keys, for example paste in a terminal or paste without formatting in a browser. The **Quick paste shortcut** row is greyed out until you turn the popup back on.
+- **To copy without the popup,** turn off **Copy popup**. The copy shortcut still keeps the selection in your history.
+- **To give the quick paste keys back to other apps,** turn off **Quick paste popup**. The app you are in then gets those keys, for example to paste in a terminal or to paste without formatting in a browser.
 
-## Behavior details
+To keep the popups but use them only with the mouse, turn off **Keyboard controls**. Keys then only search and close.
 
-- Both popups are toggles: the same shortcut closes them.
-- **Copy without pasting** leaves the paste popup open. Turn off *Keep paste popup open after copying* in [Settings](/docs/settings/) to close it instead.
-- Drag either popup by its header to move it where you want.
-- Popups stay on top, skip the taskbar, and are clamped to your monitor's work area, so they never open half off-screen.
-- A brief *Copied* / *Pasted* toast appears at the bottom right if you have the in-app popup notifications enabled. Linux has no such toast.
+## When the popups close
 
-Full key list: [Shortcuts reference](/docs/shortcuts/).
+- <kbd>Esc</kbd>, a click outside or the same shortcut closes a popup.
+- Pasting closes the paste popup.
+- **Copy without pasting** leaves the paste popup open. To close it then too, turn off **Stay open after copying** in [Settings](/docs/settings/#popups).
+
+A popup always opens fully inside the screen you are on. A short **Copied** or **Pasted** message can also appear at the bottom right of the screen. You choose when in [Settings](/docs/settings/#alerts). Linux does not have it.
+
+## Next steps
+
+- [Shortcuts reference](/docs/shortcuts/): every key in both popups.
+- [Clipboard history](/docs/clipboard-history/): labels, filters and secrets in the main window.

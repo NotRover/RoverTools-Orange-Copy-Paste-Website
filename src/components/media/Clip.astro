@@ -1,0 +1,112 @@
+---
+/**
+ * A recording of the real app: src/assets/video/<name>.mp4, with its first frame
+ * as <name>.webp. It plays silently on a loop while it is on screen, and loads
+ * shortly before. The first frame is an ordinary picture under the video, so it
+ * loads at the size it is shown. With reduced motion, or without JavaScript, the
+ * picture stays and the browser's own controls are offered.
+ */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+	name: string;
+	/** What happens in the recording, in words. */
+	label: string;
+	width: number;
+	height: number;
+	/** Load at once: for a recording at the top of the page. */
+	eager?: boolean;
+	/** How wide it is shown, as in an image's `sizes`. */
+	sizes?: string;
+	class?: string;
+}
+const {
+	name,
+	label,
+	width,
+	height,
+	eager = false,
+	sizes = '(max-width: 1020px) 100vw, 740px',
+	class: className,
+} = Astro.props;
+
+const videos = import.meta.glob<string>('../../assets/video/*.mp4', { eager: true, query: '?url', import: 'default' });
+const frames = import.meta.glob<{ default: ImageMetadata }>('../../assets/video/*.webp', { eager: true });
+const src = videos[`../../assets/video/${name}.mp4`];
+const frame = frames[`../../assets/video/${name}.webp`]?.default;
+if (!src || !frame) throw new Error(`No recording src/assets/video/${name}.mp4 with its .webp`);
+---
+
+<div class:list={['clip', 'not-content', className]} style={`aspect-ratio:${width}/${height}`}>
+	<Image
+		src={frame}
+		alt=""
+		widths={[640, 960, 1280, frame.width].filter((w, i, all) => w <= frame.width && all.indexOf(w) === i)}
+		sizes={sizes}
+		quality={88}
+		loading={eager ? 'eager' : 'lazy'}
+		fetchpriority={eager ? 'high' : 'auto'}
+	/>
+	<video data-clip aria-label={label} preload="none" muted loop playsinline controls>
+		<source src={src} type="video/mp4" />
+	</video>
+</div>
+
+<style>
+	.clip {
+		position: relative;
+		width: 100%;
+		overflow: hidden;
+		border-radius: 12px;
+	}
+
+	.clip > :global(img),
+	video {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: inherit;
+	}
+</style>
+
+<script>
+	const clips = document.querySelectorAll<HTMLVideoElement>('video[data-clip]');
+	if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+		// loaded a screen ahead, so that it plays at once when it is reached
+		const near = new IntersectionObserver(
+			(rows) => {
+				for (const { target, isIntersecting } of rows) {
+					if (!isIntersecting) continue;
+					(target as HTMLVideoElement).preload = 'auto';
+					near.unobserve(target);
+				}
+			},
+			{ rootMargin: '100% 0px' },
+		);
+		// played once it has been on screen for a moment: starting one costs a frame,
+		// and somebody scrolling past would feel it
+		const waiting = new Map<Element, number>();
+		const seen = new IntersectionObserver(
+			(rows) => {
+				for (const { target, isIntersecting } of rows) {
+					const clip = target as HTMLVideoElement;
+					clearTimeout(waiting.get(clip));
+					if (isIntersecting) {
+						waiting.set(clip, window.setTimeout(() => clip.play().catch(() => (clip.controls = true)), 180));
+					} else {
+						clip.pause();
+					}
+				}
+			},
+			{ threshold: 0.35 },
+		);
+		for (const clip of clips) {
+			clip.controls = false;
+			near.observe(clip);
+			seen.observe(clip);
+		}
+	}
+</script>

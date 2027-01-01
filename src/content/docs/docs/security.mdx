@@ -3,13 +3,12 @@ title: Security model
 description: How end-to-end encryption works in Orange Copy Paste, in plain terms.
 ---
 
-import DocMock from '../../../components/docs/DocMock.astro';
-import RecoveryCode from '../../../components/landing/mocks/RecoveryCode.astro';
+import Shot from '../../../components/docs/Shot.astro';
 import Diagram from '../../../components/docs/Diagram.astro';
 import Flow from '../../../components/docs/Flow.astro';
 import ServerRecord from '../../../components/docs/ServerRecord.astro';
 
-Everything you sync is encrypted on your computer before it leaves, and the server stores only the encrypted result. The server has no key that can open it. This page explains how that works and where its limits are. The exact scheme, for developers, is in the [technical security model](/docs/developers/security/).
+This page explains how your synced items are protected, what the server can see, and where the protection ends. The content of everything you sync is encrypted on your computer before it leaves, and the server has no key that can open it. The exact scheme, for developers, is in the [technical security model](/docs/developers/security/).
 
 ## How your data is locked
 
@@ -34,10 +33,10 @@ Everything you sync is encrypted on your computer before it leaves, and the serv
 	/>
 </Diagram>
 
-1. When you sign in, the app turns your password into two separate keys on your computer. One is a **login key**, and it is the only thing sent to the server. The other, the **local key**, stays on your computer and decrypts your data. The password itself is never sent, and one key cannot be worked out from the other.
+1. When you sign in, the app turns your password into two separate keys on your computer. One is a **login key**, and it is the only one of the two sent to the server. The other, the **local key**, stays on your computer and decrypts your data. The password itself is never sent, and one key cannot be worked out from the other.
 2. The local key decrypts your **master key**. The master key is held only in memory while the app runs, never written to disk or logs, and never sent anywhere unencrypted.
 3. Every clipboard entry and note gets its own random key, and the item is encrypted with **AES-256-GCM** under it. That item key is then locked with your master key, and with the group key of each group the item is shared into.
-4. The server stores the encrypted items and the locked keys. Your settings are encrypted the same way before upload.
+4. The server stores the encrypted items and the locked keys. The settings that [sync](/docs/cloud-sync/#what-syncs) are encrypted before upload too.
 5. Each device has its own key pair, kept in your system's credential store: Windows Credential Manager, the macOS Keychain, GNOME Keyring or KWallet. That is how a computer you have signed in on before can decrypt your data again after a restart without asking for your password.
 
 Each encrypted item is also tied to its own ID, so the server cannot swap the encrypted content of one item onto another.
@@ -47,16 +46,12 @@ Each encrypted item is also tied to its own ID, so the server cannot swap the en
 - **Your login does not decrypt your data.** The server checks the login key when you sign in, but that key opens nothing. Resetting your password on the server side cannot expose your items.
 - **Sharing does not re-encrypt anything.** Sharing an item into a group locks that item's key once more, for the group. The encrypted content stays as it is.
 - **Removing someone from a group changes its key** for everyone who is left. Older keys are kept so earlier items stay readable to the members.
-- **Members can be checked.** If your server uses signed sharing, each item and each list of members carries a signature that your app checks. You can also [compare a security code](/docs/groups/#check-who-you-are-sharing-with) with a person, to be sure nobody is between you.
+- **Members can be checked, if your server uses signed sharing.** Each item and each list of members then carries a signature that your app checks. The app remembers each person's keys, and tells you if they change. You can also [compare a security code](/docs/groups/#check-who-you-are-sharing-with) with a person, to be sure nobody is between you.
 - **Group keys can be checked.** If the group owner has published a fingerprint of the group key, the app checks every key it receives against it and refuses one that does not match.
 
 ## Recovery
 
-<DocMock>
-	<RecoveryCode />
-</DocMock>
-
-Your **recovery code** is made from random data on your computer, shown once, and stored nowhere. The server keeps a copy of your master key locked with that code, which is useless without it. That is why a password reset can keep your data: the code, or a computer you have signed in on before, decrypts the same master key under the new password. Making a new code replaces the old one, and the old code stops working.
+Your **recovery code** is 30 characters, made from random data on your computer. The app shows it once and does not keep it. The server keeps a copy of your master key locked with that code, which cannot be opened without it. That is why a password reset can keep your data: the code, or a computer you have signed in on before, decrypts the same master key under the new password. Making a new code replaces the old one, and the old code stops working.
 
 <Diagram note="Any one of these opens the same master key. With none of them, nobody can read your synced data." min={30}>
 	<Flow
@@ -79,12 +74,14 @@ If you lose your password and your recovery code, and have no computer that was 
 
 The server needs some information to route and store your items, and it is not encrypted:
 
-- Your account email and display name, device names, and which devices are online.
+- Your account: your email, your display name, and the address of your picture if you signed in with Google.
+- Your devices: their names, system and app version, which are online, and when each was last seen.
 - For each item: whether it is a clipboard entry or a note, its type (text, image, HTML or file), whether it is pinned, its size, when it was created and changed, and which groups it is in.
-- Group names, icons and colors, who is in each group, and who owns it.
-- A short history of sync: which device sent an item, which devices received it, how long that took, and the reason if it failed. This is what lets us find out why something did not sync. It is kept for 14 days, and the part about receiving devices for 3 days.
+- Groups: names, icons and colors, who is in each group, who owns it, and the email addresses you invite.
+- Comments: who commented on which item, and when.
+- A short history of sync: which device sent an item, which devices received it, how long that took, and the reason if it failed. This is what lets us find out why something did not sync. It is kept for 14 days, and the part about receiving devices for 3 days. Whoever runs the server can change both.
 
-It cannot see what an item says, its preview, your label names, your settings, or comments in a group. Those are all encrypted.
+It cannot see what an item says, its name or title, its preview, your label names, your synced settings, or the text of a comment. Those are all encrypted.
 
 <Diagram note="One clipboard entry as the server stores it. It can route and count the item, but not read it." min={34}>
 	<ServerRecord />
@@ -92,7 +89,26 @@ It cannot see what an item says, its preview, your label names, your settings, o
 
 ## Limits
 
-- **Your local data is plain unless you turn encryption on.** By default, history and notes are stored readable on your computer, and encryption protects what leaves it. **Encrypt history and notes on this PC** in [Settings](/docs/settings/#data) encrypts the text of every entry and note with a key kept in your credential store; images and files saved to disk stay plain, and so do details like times, types, pins and labels. The text and name of a [secret](/docs/clipboard-history/#secrets) are always encrypted, whether this setting is on or off. Anyone who can sign in to your system account can still read it. If other people can get into your computer, use your system's disk encryption as well.
-- **Your device key is only as safe as your system account.** Anyone who can sign in to your system account can reach your credential store, and with it your synced data.
+- **Without signed sharing, you trust the server to pass on the right keys.** People and devices find each other's keys through the server. A server that only stores and reads learns nothing more than the list above. One that lies could hand out a key of its own, and read what is then locked with it. Signed sharing makes your app notice a changed key. It trusts the first key it sees from a person, and comparing security codes covers that case. The server decides whether signed sharing is on.
+- **People you share with can keep what they got.** Removing someone from a group stops new items reaching them. It cannot take back what is already on their computer.
+- **Your local data is readable unless you turn encryption on.** By default, history and notes are stored unencrypted on your computer, and encryption protects what leaves it. **Encrypt history and notes**, under [Privacy and data](/docs/settings/#privacy-and-data) in Settings, encrypts the text of every item and note with a key kept in your credential store. Images and files saved to disk stay readable, and so do details like times, types, pins and labels.
+- **Anyone who can sign in to your system account can read your items**, with that setting on or off. They can also reach your credential store, and with it your synced data. If other people can get into your computer, use your system's disk encryption as well.
+
+The text and name of a [secret](/docs/clipboard-history/#secrets) are always encrypted on your computer, whether that setting is on or off. If your system has no working credential store, they cannot be.
+
+<Shot
+	name="secret"
+	alt="A secret in the clipboard history. Its name is shown and its text is hidden."
+	caption="A secret hides its text on the card, and is encrypted on disk."
+/>
+
+## Sign-in and updates
+
+- **Google sign-in happens in your own browser**, which then hands back to the app through an address that only exists on your computer. The app never sees your Google password.
 - **Updates are signed.** The app only installs an update whose signature matches the key built into it.
-- **Google sign-in happens in your own browser**, which then hands back to the app through an address that only exists on your computer. The app has no built-in browser window that could see your Google password.
+
+## Next
+
+- [Technical security model](/docs/developers/security/): the exact scheme, for developers.
+- [Check who you are sharing with](/docs/groups/#check-who-you-are-sharing-with): compare a security code.
+- [Secrets](/docs/clipboard-history/#secrets): how the app spots and hides passwords and tokens.

@@ -1,0 +1,118 @@
+---
+import { Icon } from 'astro-icon/components';
+
+const plans = [
+	{
+		name: 'On this computer',
+		price: 'Free',
+		lead: 'The whole app, with no account.',
+		items: ['History with no item limit', 'Notes, labels and search', 'Copy and paste popups', 'Optional encryption on disk'],
+		link: { href: '#download', label: 'Download', main: true },
+	},
+	{
+		name: 'With our cloud',
+		price: 'Free',
+		lead: 'Sign up in the app to add sync and groups.',
+		items: ['All your computers', 'Up to 3,000 items and notes', '50 MB for larger pictures and files', 'Groups and comments'],
+		link: { href: '/docs/cloud-sync/', label: 'How sync works' },
+	},
+	{
+		name: 'With your own server',
+		price: 'Free',
+		lead: 'Run the same server yourself.',
+		items: ['Your hardware, your limits', 'Docker setup', 'The same encryption', 'Choose the server in the app'],
+		link: { href: '/docs/developers/self-hosting/', label: 'Self-hosting guide' },
+	},
+];
+---
+
+<section class="section" id="pricing">
+	<div class="wrap">
+		<div class="head">
+			<h2>Three ways to use it, all free</h2>
+			<p>Start without an account. You can add sync later and keep everything you have.</p>
+		</div>
+		<div class="tiles plans">
+			{
+				plans.map((p) => (
+					<article class="tile">
+						<h3>{p.name}</h3>
+						<p class="price">{p.price}</p>
+						<p class="lead">{p.lead}</p>
+						<ul>
+							{p.items.map((i) => (
+								<li>
+									<Icon name="material-symbols:check-rounded" size={20} />
+									{i}
+								</li>
+							))}
+						</ul>
+						<a class:list={['btn', p.link.main ? 'btn-primary' : 'btn-tonal']} href={p.link.href}>{p.link.label}</a>
+					</article>
+				))
+			}
+		</div>
+	</div>
+</section>
+
+<style>
+	.plans {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	.tile {
+		display: flex;
+		flex-direction: column;
+		padding: 2rem;
+	}
+
+	h3 {
+		margin: 0;
+		font-size: 1.05rem;
+		font-weight: 600;
+	}
+
+	.price {
+		margin: 0.35rem 0 0;
+		font-family: var(--font-display);
+		font-weight: 700;
+		font-size: 2.6rem;
+		line-height: 1.1;
+		letter-spacing: -0.03em;
+	}
+
+	.lead {
+		margin: 0.7rem 0 0;
+		color: var(--text-secondary);
+	}
+
+	ul {
+		display: grid;
+		gap: 0.6rem;
+		margin: 1.5rem 0 2rem;
+		padding: 0;
+		list-style: none;
+	}
+
+	li {
+		display: flex;
+		gap: 0.6rem;
+	}
+
+	li :global(svg) {
+		flex: none;
+		margin-top: 0.15rem;
+		color: var(--accent);
+	}
+
+	.btn {
+		align-self: flex-start;
+		margin-top: auto;
+	}
+
+	@media (max-width: 900px) {
+		.plans {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+</style>

@@ -1,35 +1,41 @@
 ---
 title: Shortcuts reference
-description: Every global hotkey and popup key in Orange Copy Paste.
+description: Every global shortcut, popup key and card click in Orange Copy Paste.
 ---
 
-import DocMock from '../../../components/docs/DocMock.astro';
-import CardMenu from '../../../components/landing/CardMenu.astro';
+import Shot from '../../../components/docs/Shot.astro';
 
-Every key and click the app responds to: the global hotkeys, the keys inside each popup, and what clicking a clipboard card does. On a Mac, read <kbd>Cmd</kbd> for <kbd>Ctrl</kbd> and <kbd>Option</kbd> for <kbd>Alt</kbd> throughout; the app's own Shortcuts screen shows the Mac keys.
+The global shortcuts, the keys inside each popup and an open entry, and what clicking a clipboard card does. On a Mac, read <kbd>Cmd</kbd> for <kbd>Ctrl</kbd> and <kbd>Option</kbd> for <kbd>Alt</kbd>.
+
+<Shot
+	name="paste-cards"
+	alt="The paste popup, with a number on each of the first ten entries."
+	caption="In the paste popup, the number on an entry is the key that pastes it."
+/>
+
+In the app, the **Guide** lists the popup keys under **Paste popup** and **Copy popup**, with the shortcuts as they are set on that device.
 
 ## Global shortcuts
 
 | Keys | Action |
 |---|---|
-| <kbd>Ctrl</kbd>+<kbd>C</kbd> | Copy as usual. The watcher captures it to history without any popup. Fixed. |
-| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> | **Copy shortcut** (default). Capture the current selection to history and show the Copy popup. |
-| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> | **Quick paste shortcut** (default). Open the quick-paste popup at your cursor. |
+| <kbd>Ctrl</kbd>+<kbd>C</kbd> | Copies as usual. The app keeps the copy in your history, without a popup. Cannot be changed. |
+| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> | **Copy shortcut** (default). Copies the selection and opens the copy popup. |
+| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> | **Quick paste shortcut** (default). Opens the paste popup at your cursor. |
 
-Both popup shortcuts are toggles: pressing the combination again while the popup is open closes it. On a Mac the defaults are <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> and <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd>, and the first paste needs the Accessibility permission; see the [Mac notes](/docs/macos/). On native Wayland, where the app cannot grab global keys, bind the same two actions in your compositor instead. See the [Linux notes](/docs/linux/).
-
-The app's own Shortcuts screen shows the two popup shortcuts as they are set on that device.
+Pressing the same shortcut again closes its popup. On a Mac, the first paste needs the Accessibility permission. See the [Mac notes](/docs/macos/). On Wayland, the two popup shortcuts are set in your compositor. See the [Linux notes](/docs/linux/).
 
 ### Popup shortcut rules
 
-You can change the copy shortcut and the quick paste shortcut, and turn either popup off, in [Settings, under Popups](/docs/settings/#popups). The steps are in [How to change the popup shortcuts](/docs/quick-paste/#how-to-change-the-popup-shortcuts).
+Both popup shortcuts can be changed in [Settings, under Popups](/docs/settings/#popups). The steps are in [How to change the popup shortcuts](/docs/quick-paste/#how-to-change-the-popup-shortcuts).
 
 - **Per device.** Each device keeps its own shortcuts and switches. They do not sync.
 - **A modifier is required.** A combination needs <kbd>Ctrl</kbd>, <kbd>Alt</kbd> or <kbd>Win</kbd> (on a Mac: <kbd>Cmd</kbd>, <kbd>Ctrl</kbd> or <kbd>Option</kbd>). <kbd>Shift</kbd> on its own is not enough.
 - **The system clipboard keys are refused.** <kbd>Ctrl</kbd>+<kbd>C</kbd>, <kbd>Ctrl</kbd>+<kbd>X</kbd> and <kbd>Ctrl</kbd>+<kbd>V</kbd> (<kbd>Cmd</kbd> on a Mac) cannot be a popup shortcut.
-- **No sharing.** The copy shortcut and the quick paste shortcut must be different combinations.
-- **Taken combinations are refused.** If another app already holds the combination, the old shortcut stays.
-- **Turning a popup off** works differently for each one. With **Copy popup** off, the copy shortcut still captures the selection to history, without the popup. With **Quick paste popup** off, the app lets go of the quick paste shortcut, so the app you are in gets those keys.
+- **No sharing.** The copy shortcut and the quick paste shortcut must be different.
+- **Taken combinations are refused.** If another app already holds the combination, the old shortcut stays. If another app holds your shortcut when Orange Copy Paste starts, the default is used until the next start.
+- **With Copy popup off,** the copy shortcut still keeps the selection in your history.
+- **With Quick paste popup off,** the quick paste shortcut goes to the app you are in.
 
 What each refusal message means, and the fix, is in [Troubleshooting](/docs/troubleshooting/#changing-shortcuts).
 
@@ -37,46 +43,76 @@ What each refusal message means, and the fix, is in [Troubleshooting](/docs/trou
 
 | Keys | Action |
 |---|---|
-| <kbd>1</kbd>-<kbd>9</kbd>, <kbd>0</kbd> | Paste the entry in that slot (while the search box is empty). |
-| <kbd>Up</kbd> / <kbd>Down</kbd> | Navigate entries. |
+| <kbd>1</kbd> to <kbd>9</kbd>, <kbd>0</kbd> | Paste the entry with that number. <kbd>0</kbd> is the tenth. |
+| <kbd>Alt</kbd>+number | Paste that entry and delete it from your history. |
+| <kbd>Up</kbd> / <kbd>Down</kbd> | Select another entry. In the **Cards** layout, move one row. |
+| <kbd>Left</kbd> / <kbd>Right</kbd> | In the **Cards** layout, select the card beside it. |
 | <kbd>Enter</kbd> | Paste the selected entry. |
-| <kbd>Alt</kbd>+<kbd>Enter</kbd> | Paste the selected entry and remove it from Recent. |
-| Hold <kbd>Alt</kbd> | Show the text of the selected [secret](/docs/clipboard-history/#secrets) until you let go. |
-| <kbd>Tab</kbd> | Switch between Recent and Pinned. |
-| <kbd>Space</kbd> | Toggle the preview panel (while the search box is empty). |
+| <kbd>Alt</kbd>+<kbd>Enter</kbd> | Paste the selected entry and delete it from your history. |
+| Hold <kbd>Alt</kbd> | Show the selected [secret](/docs/clipboard-history/#secrets) until you let go. |
+| <kbd>Tab</kbd> | Switch between **Recent** and **Pinned**. |
+| <kbd>Space</kbd> | In the **Tiles** layout, show or hide the preview. |
+| Any letter | Start a search. |
 | <kbd>Esc</kbd> | Close the popup. |
 
-## Inside the Copy popup
+In the search box, numbers, <kbd>Space</kbd>, <kbd>Left</kbd> and <kbd>Right</kbd> edit the search. <kbd>Up</kbd> or <kbd>Down</kbd> goes back to the list.
 
-The receipt shown after the copy shortcut (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> by default) takes these keys:
+## Inside the copy popup
 
 | Keys | Action |
 |---|---|
-| <kbd>P</kbd> | Pin the captured entry. |
-| <kbd>S</kbd> | Save it. |
-| <kbd>G</kbd> | Open the label picker. |
-| <kbd>K</kbd> | Mark it as a [secret](/docs/clipboard-history/#secrets), or press again to undo. |
+| <kbd>P</kbd> | Pin the entry, or unpin it. |
+| <kbd>S</kbd> | Save it, or remove it from **Saved**. |
+| <kbd>G</kbd> | Open or close the labels. |
+| <kbd>K</kbd> | Make it a [secret](/docs/clipboard-history/#secrets), or undo that. Text only. |
 | <kbd>Del</kbd> / <kbd>Backspace</kbd> | Delete it. |
-| <kbd>Esc</kbd> | Close the popup, or the label picker if it is open. |
+| <kbd>Esc</kbd> | Close the open list, or the popup if none is open. |
+
+### With Keyboard controls off
+
+**Keyboard controls**, in [Settings, under Popups](/docs/settings/#popups), is on by default. With it off, the paste popup shows no numbers, and keys only search and close it. In the copy popup, only <kbd>Esc</kbd> works.
 
 ## On clipboard cards
 
-<DocMock scale={1.1} menu>
-	<CardMenu spaces={2} x={12} y={12} />
-</DocMock>
+<Shot
+	name="card-menu"
+	alt="The right-click menu of a card, from Copy at the top to Delete at the bottom."
+/>
 
 | Input | Action |
 |---|---|
-| Click | Copy the entry back to the clipboard. Turn on *Click a card to view it* in Settings to open it on a single click instead. |
-| Double-click | Open the entry in the full viewer (or copy it, if the setting above is on). |
-| Right-click | Context menu: Copy, Pin, Save, Upload to cloud (or Remove from cloud), Share to group, Labels, Expand (or Collapse), View, and Delete. |
-| Type chip | Expand or collapse a multi-file list. |
-| +N chip | Show the labels that did not fit. |
+| Click | Copy the entry. With **Click a card to view it** on, open it. |
+| Double-click | Open the entry. With **Click a card to view it** on, copy it. |
+| Click the type chip | Open the entry. |
+| Double-click the name of a secret | Rename it. |
+| Right-click | Open the menu below. |
 
-## Search and selection
+The menu has, in this order:
+
+- **Copy**, **View**, **Pin**, **Save**
+- **Share to group**, **Labels**, **Upload to cloud** or **Remove from cloud**, **Mark as secret** (text only), **Rename** (secrets only), **Select**
+- **Delete**
+
+**Share to group** and the cloud choices appear only on your own entries, and work once you are signed in. Sharing also needs a group.
+
+## In an open entry
 
 | Keys | Action |
 |---|---|
-| Type in search | Filter as you type, matching content and label names. |
-| <kbd>Esc</kbd> | Exit selection mode. A click outside the entries, or running an action, also exits it. To clear the search, use the X in the search box. |
-| <kbd>Enter</kbd> | Confirm a label add or rename. |
+| <kbd>Ctrl</kbd>+<kbd>C</kbd> | Copy the selected text, or the whole entry if nothing is selected. |
+| <kbd>Ctrl</kbd>+<kbd>+</kbd> / <kbd>Ctrl</kbd>+<kbd>-</kbd> | Zoom in or out. |
+| <kbd>Ctrl</kbd>+<kbd>0</kbd> | Go back to the normal size. A picture fits the window again. |
+| <kbd>Esc</kbd> | Close the entry. |
+
+## Search, selection and names
+
+| Input | Action |
+|---|---|
+| Type in the search box | Filter as you type, by content and label names. |
+| <kbd>Shift</kbd>+click while selecting | Select all cards between the last one and this one. |
+| <kbd>Esc</kbd> while selecting | End the selection. |
+| <kbd>Enter</kbd> in a name box | Save the name of a label or a secret. |
+
+## Next steps
+
+To learn the popups by using them, read [Quick paste and capture](/docs/quick-paste/). To change what a click or a popup does, see [Settings](/docs/settings/).

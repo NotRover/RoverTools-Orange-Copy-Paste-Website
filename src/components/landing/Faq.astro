@@ -1,0 +1,117 @@
+---
+import { Icon } from 'astro-icon/components';
+
+const faqs = [
+	{
+		q: 'Is it really free?',
+		a: 'Yes. The app has no paid features. A cloud account is also free, with room for 3,000 items and notes, and 50 MB for larger pictures and files. Small pictures sync inside their item and do not use that space.',
+	},
+	{
+		q: 'Do I need an account?',
+		a: 'No. History, notes, labels and both popups work without one. You need an account only to sync your computers or to share with a group.',
+	},
+	{
+		q: 'Can you read what I copy?',
+		a: 'No. Your computer encrypts each item before it is uploaded, and the server has no key that opens it. The server does see some details, such as the type, size and time of an item, and group names.',
+	},
+	{
+		q: 'What if I forget my password?',
+		a: 'Use the recovery code you got when you signed up. It brings back your synced data. Without the code, and with no other computer signed in, nobody can open the data in the cloud, and that includes us.',
+	},
+	{
+		q: 'Where is my history kept?',
+		a: 'In a folder on your computer. Settings shows where it is, under Privacy and data, and lets you move it. You can also encrypt history and notes there.',
+	},
+	{
+		q: 'Does it save passwords I copy?',
+		a: 'The app recognizes many kinds of keys and hides their text. To skip copies that a password manager marks as private, turn off Keep password manager copies in Settings, under Privacy and data.',
+	},
+	{
+		q: 'Which systems does it run on?',
+		a: 'Windows 10 and 11, macOS 10.15 and later, and Debian or Ubuntu based Linux. The Mac and Linux versions are in beta. On Linux it works best on X11.',
+	},
+];
+---
+
+<section class="section" id="faq">
+	<div class="wrap split">
+		<div class="head">
+			<h2>Questions</h2>
+			<p>Something else? <a href="/docs/faq/">See the full FAQ</a>.</p>
+		</div>
+		<div class="tiles">
+			{
+				faqs.map((f) => (
+					<details class="tile" name="faq">
+						<summary>
+							{f.q}
+							<Icon name="material-symbols:expand-more-rounded" size={24} />
+						</summary>
+						<p>{f.a}</p>
+					</details>
+				))
+			}
+		</div>
+	</div>
+</section>
+
+<style>
+	.split {
+		display: grid;
+		grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+		gap: 3rem;
+	}
+
+	.head {
+		margin: 0;
+	}
+
+	details {
+		transition: background-color 0.16s;
+	}
+
+	summary {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		padding: 1.15rem 1.5rem;
+		font-weight: 600;
+		cursor: pointer;
+		list-style: none;
+	}
+
+	summary::-webkit-details-marker {
+		display: none;
+	}
+
+	summary :global(svg) {
+		flex: none;
+		color: var(--text-secondary);
+		transition: transform 0.22s var(--ease);
+	}
+
+	details:hover,
+	details[open] {
+		background: var(--surface-hover);
+	}
+
+	details[open] summary :global(svg) {
+		transform: rotate(180deg);
+		color: var(--accent);
+	}
+
+	details p {
+		max-width: 42rem;
+		margin: 0;
+		padding: 0 1.5rem 1.4rem;
+		color: var(--text-secondary);
+	}
+
+	@media (max-width: 860px) {
+		.split {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 1.75rem;
+		}
+	}
+</style>

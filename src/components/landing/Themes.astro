@@ -1,0 +1,91 @@
+---
+/* One picture of the app in each theme, laid over each other. The slider moves
+   the line between them, by pointer or by arrow keys. */
+import { Image } from 'astro:assets';
+import dark from '../../assets/app/clipboard-dark.webp';
+import light from '../../assets/app/clipboard-light.webp';
+---
+
+<section class="section">
+	<div class="wrap">
+		<div class="head">
+			<h2>Dark when you want it, light when you do not</h2>
+			<p>Drag the line to compare. In the app, it is one click in the sidebar.</p>
+		</div>
+		<div class="compare" style="--at: 50%">
+			<Image src={light} class="under" alt="The Clipboard screen in the light theme" widths={[900, 1600, light.width]} sizes="(max-width: 1200px) 100vw, 1150px" />
+			<Image src={dark} alt="The Clipboard screen in the dark theme" widths={[900, 1600, dark.width]} sizes="(max-width: 1200px) 100vw, 1150px" class="over" />
+			<span class="line" aria-hidden="true"><span></span></span>
+			<input type="range" min="0" max="100" step="any" value="50" aria-label="How much of the dark theme to show" />
+		</div>
+	</div>
+</section>
+
+<script>
+	for (const box of document.querySelectorAll<HTMLElement>('.compare')) {
+		const range = box.querySelector('input')!;
+		range.addEventListener('input', () => box.style.setProperty('--at', `${range.value}%`));
+	}
+</script>
+
+<style>
+	.compare {
+		position: relative;
+		overflow: hidden;
+		border-radius: var(--round);
+	}
+
+	.compare :global(img) {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+
+	/* Each picture stops at the line. With one under the other whole, its color
+	   shows through at the round corners. */
+	.compare :global(.under) {
+		clip-path: inset(0 0 0 var(--at));
+	}
+
+	.compare :global(.over) {
+		position: absolute;
+		inset: 0;
+		clip-path: inset(0 calc(100% - var(--at)) 0 0);
+	}
+
+	.line {
+		position: absolute;
+		inset: 0 auto 0 var(--at);
+		width: 4px;
+		margin-left: -2px;
+		background: var(--accent);
+	}
+
+	.line span {
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		width: 20px;
+		height: 56px;
+		border-radius: 10px;
+		background: var(--accent);
+		transform: translate(-50%, -50%);
+	}
+
+	/* the real control, over the whole picture */
+	input {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		margin: 0;
+		opacity: 0;
+		cursor: ew-resize;
+		touch-action: pan-y;
+	}
+
+	.compare:focus-within:has(:focus-visible) {
+		outline: 3px solid var(--accent);
+		outline-offset: 4px;
+	}
+</style>

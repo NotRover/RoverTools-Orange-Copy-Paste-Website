@@ -6,7 +6,7 @@
 	margin: 1.5rem 0;
 }
 
-/* take back the pane's side padding, as DocMock's wide plate does; only where
+/* take back the pane's side padding, so a diagram can be wider than the text; only where
    the pane has it (Starlight's 50rem breakpoint) */
 @media (min-width: 50rem) {
 	.dg-figure {
@@ -19,9 +19,8 @@
 }
 
 .dg-plate {
-	background: #0b0b0b;
-	border: 1px solid #262626;
-	border-radius: 14px;
+	background: #141414;
+	border-radius: 20px;
 	padding: 1.1rem 1.2rem;
 	/* the drawing is zoomed to fit (Diagram.astro), never scrolled */
 	overflow: hidden;
@@ -81,7 +80,7 @@
 
 .dg-k--srv {
 	border-style: dashed;
-	background: #0b0b0b;
+	background: #141414;
 }
 
 .dg-k--off {

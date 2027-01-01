@@ -3,7 +3,9 @@
 // mirrors both converge on this markup, so one renderer draws them all. Loaded
 // as a module from Starlight's head config; mermaid comes from the CDN so the
 // site carries no npm mermaid dependency.
-import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+// It is large, so only a page that has a diagram asks for it.
+const MERMAID = 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+let mermaid;
 
 // AMOLED monochrome matching the dark docs background (#0e0e0e). Fixed-dark in
 // both site themes on purpose: one Mermaid config renders crisply in light and
@@ -67,8 +69,12 @@ function initMermaid() {
 }
 
 async function renderAll() {
+	const figures = document.querySelectorAll('.mermaid-figure');
+	if (!figures.length) return;
+	// the boxes are sized to the text, so the font has to be there first
+	[{ default: mermaid }] = await Promise.all([import(MERMAID), document.fonts.load('15px "Fira Code"')]);
 	initMermaid();
-	for (const fig of document.querySelectorAll('.mermaid-figure')) {
+	for (const fig of figures) {
 		const srcEl = fig.querySelector('.mermaid-src');
 		// MDX mirrors carry the diagram base64-encoded in data-src, out of reach
 		// of the Markdown typographer that would otherwise curl its quotes and
@@ -90,11 +96,4 @@ async function renderAll() {
 	}
 }
 
-function reset() {
-	document.querySelectorAll('.mermaid-out').forEach((o) => (o.innerHTML = ''));
-	renderAll();
-}
-
 renderAll();
-if (document.fonts?.ready) document.fonts.ready.then(reset);
-document.addEventListener('astro:after-swap', reset);

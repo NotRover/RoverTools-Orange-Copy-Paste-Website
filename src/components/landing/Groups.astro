@@ -1,0 +1,97 @@
+---
+import { Icon } from 'astro-icon/components';
+import Clip from '../media/Clip.astro';
+
+const points = [
+	{ icon: 'forum-rounded', title: 'Talk about an item', text: 'Comment on anything in the group and tag a person with @.' },
+	{ icon: 'sync-rounded', title: 'Share without thinking about it', text: 'Send new items to a group by type or label. Secrets are never sent this way.' },
+	{ icon: 'verified-user-rounded', title: 'Know who is in it', text: 'People join with a code, a link or an email invite. A code or link needs a yes from a member.' },
+];
+---
+
+<section class="section" id="groups">
+	<div class="wrap split">
+		<div class="head">
+			<h2>Share with people you trust</h2>
+			<p>
+				Make a group for your team, your family or a trip. Items and notes you share appear for
+				everyone in it.
+			</p>
+			<ul>
+				{
+					points.map((p) => (
+						<li>
+							<Icon name={`material-symbols:${p.icon}`} size={24} />
+							<div>
+								<h3>{p.title}</h3>
+								<p>{p.text}</p>
+							</div>
+						</li>
+					))
+				}
+			</ul>
+			<a class="btn btn-tonal" href="/docs/groups/">How groups work</a>
+		</div>
+		<div class="plate"><Clip name="groups" width={1600} height={1030} class="groups-clip" label="A message from another member arrives in the group Slow Morning, and a comment is answered." /></div>
+	</div>
+</section>
+
+<style>
+	.split {
+		display: grid;
+		grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+		align-items: center;
+		gap: 3rem;
+	}
+
+	.head {
+		margin: 0;
+	}
+
+	ul {
+		display: grid;
+		gap: 1.35rem;
+		margin: 2rem 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	li {
+		display: flex;
+		gap: 0.95rem;
+	}
+
+	li :global(svg) {
+		flex: none;
+		color: var(--accent);
+	}
+
+	h3 {
+		margin: 0;
+		font-size: 1.02rem;
+		font-weight: 600;
+	}
+
+	li p {
+		margin: 0.15rem 0 0;
+		font-size: 0.95rem;
+	}
+
+	/* the app is as dark as the page, so the recording needs a surface under it */
+	.plate {
+		padding: var(--frame);
+		border-radius: var(--round);
+		background: var(--surface);
+	}
+
+	.plate :global(.groups-clip) {
+		border-radius: var(--frame-radius);
+	}
+
+	@media (max-width: 1020px) {
+		.split {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 2.25rem;
+		}
+	}
+</style>
