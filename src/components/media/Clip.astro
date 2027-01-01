@@ -1,10 +1,9 @@
 ---
 /**
  * A recording of the real app: src/assets/video/<name>.mp4, with its first frame
- * as <name>.webp. It plays silently on a loop while it is on screen, and loads
- * shortly before. The first frame is an ordinary picture under the video, so it
- * loads at the size it is shown. With reduced motion, or without JavaScript, the
- * picture stays and the browser's own controls are offered.
+ * as <name>.webp. It plays silently on a loop while it is on screen. The first frame
+ * is an ordinary picture under the video, so it loads at the size it is shown, and
+ * stays if JavaScript is off. Only with reduced motion are there controls.
  */
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
@@ -48,7 +47,7 @@ if (!src || !frame) throw new Error(`No recording src/assets/video/${name}.mp4 w
 		loading={eager ? 'eager' : 'lazy'}
 		fetchpriority={eager ? 'high' : 'auto'}
 	/>
-	<video data-clip aria-label={label} preload="none" muted loop playsinline controls>
+	<video data-clip aria-label={label} preload="none" muted loop playsinline disablepictureinpicture disableremoteplayback>
 		<source src={src} type="video/mp4" />
 	</video>
 </div>
@@ -70,43 +69,86 @@ if (!src || !frame) throw new Error(`No recording src/assets/video/${name}.mp4 w
 		object-fit: cover;
 		object-position: inherit;
 	}
+
+	/* no browser buttons over a recording when it is pointed at */
+	video:not([controls]) {
+		pointer-events: none;
+	}
 </style>
 
 <script>
 	const clips = document.querySelectorAll<HTMLVideoElement>('video[data-clip]');
-	if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-		// loaded a screen ahead, so that it plays at once when it is reached
-		const near = new IntersectionObserver(
+	if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+		for (const clip of clips) clip.controls = true;
+	} else {
+		/* Loading or starting a video costs frames. So both wait until the page has
+		   nearly stopped, and then happen one after another. */
+		const near = new Set<HTMLVideoElement>();
+		const onScreen = new Set<HTMLVideoElement>();
+		let timer = 0;
+
+		const next = () => {
+			const start = [...onScreen].find((clip) => clip.paused);
+			if (start) {
+				// refused or cut short: the first frame is there to look at
+				start.play().catch(() => {});
+				timer = window.setTimeout(next, 40);
+				return;
+			}
+			const [load] = near;
+			if (load) {
+				near.delete(load);
+				load.preload = 'auto';
+				timer = window.setTimeout(next, 250);
+				return;
+			}
+			timer = 0;
+		};
+		const settle = () => {
+			clearTimeout(timer);
+			timer = window.setTimeout(next, fast ? 60 : 0);
+		};
+		let fast = false;
+		let lastY = scrollY;
+		let lastTime = 0;
+		const moved = (e: Event) => {
+			// pixels per millisecond: the end of a glide is slow enough to start in
+			fast = Math.abs(scrollY - lastY) / Math.max(1, e.timeStamp - lastTime) > 0.5;
+			lastY = scrollY;
+			lastTime = e.timeStamp;
+			if (fast || !timer) settle();
+		};
+
+		const ahead = new IntersectionObserver(
 			(rows) => {
 				for (const { target, isIntersecting } of rows) {
 					if (!isIntersecting) continue;
-					(target as HTMLVideoElement).preload = 'auto';
-					near.unobserve(target);
+					near.add(target as HTMLVideoElement);
+					ahead.unobserve(target);
 				}
+				settle();
 			},
 			{ rootMargin: '100% 0px' },
 		);
-		// played once it has been on screen for a moment: starting one costs a frame,
-		// and somebody scrolling past would feel it
-		const waiting = new Map<Element, number>();
 		const seen = new IntersectionObserver(
 			(rows) => {
 				for (const { target, isIntersecting } of rows) {
 					const clip = target as HTMLVideoElement;
-					clearTimeout(waiting.get(clip));
-					if (isIntersecting) {
-						waiting.set(clip, window.setTimeout(() => clip.play().catch(() => (clip.controls = true)), 180));
-					} else {
+					if (isIntersecting) onScreen.add(clip);
+					else {
+						onScreen.delete(clip);
 						clip.pause();
 					}
 				}
+				settle();
 			},
 			{ threshold: 0.35 },
 		);
-		for (const clip of clips) {
-			clip.controls = false;
-			near.observe(clip);
-			seen.observe(clip);
-		}
+		for (const clip of clips) seen.observe(clip);
+		addEventListener('scroll', moved, { passive: true });
+		// the page itself comes first
+		const load = () => clips.forEach((clip) => ahead.observe(clip));
+		if (document.readyState === 'complete') load();
+		else addEventListener('load', load, { once: true });
 	}
 </script>

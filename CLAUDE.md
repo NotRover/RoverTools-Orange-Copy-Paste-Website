@@ -41,9 +41,12 @@ to hold it.
   features, sync, groups, security, themes, plans, download, faq, footer. Scoped styles live
   in each.
 - `src/styles/landing.css` - the tokens, and the few parts the pages share: `.wrap`,
-  `.section`, `.head`, `.tiles` and `.tile`, `.btn`, `kbd`.
+  `.section`, `.head`, `.tiles` and `.tile`, `.bento` (a wall of large tiles), `.frame`, `.btn`,
+  `kbd`.
 - `src/components/media/Clip.astro` - a recording of the app: `src/assets/video/<name>.mp4`
-  with its first frame as `<name>.webp`. It loads a screen ahead and plays while on screen. Used on the landing page and in the docs.
+  with its first frame as `<name>.webp`. It plays while on
+  screen, and never loads or starts while the page scrolls. Used on the landing page and in the
+  docs.
 - `src/components/docs/Shot.astro` - a picture of the app in a docs page. Each has a dark and
   a light version in `src/assets/app/`, and the page's theme picks one.
 - `src/components/GitHubBadge.astro` - the GitHub link with its star count, in the top bar of

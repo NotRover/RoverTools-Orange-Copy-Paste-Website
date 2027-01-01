@@ -6,10 +6,16 @@
 import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
 
-/** One notch of a mouse wheel is 120 in wheelDelta; a trackpad sends other amounts. */
+/**
+ * One notch of a mouse wheel is 120 in wheelDelta. On a scaled screen some browsers
+ * multiply or divide that by the scale. A trackpad sends other amounts.
+ */
 let trackpadAt = -Infinity;
 function fromTrackpad(event: WheelEvent & { wheelDeltaY?: number }) {
-	const notches = event.deltaMode !== 0 || (event.wheelDeltaY ?? 0) % 120 === 0;
+	const delta = Math.abs(event.wheelDeltaY ?? 0);
+	const whole = (notch: number) => Math.abs(delta - Math.round(delta / notch) * notch) < 1;
+	const notches =
+		event.deltaMode !== 0 || [120, 120 * devicePixelRatio, 120 / devicePixelRatio].some(whole);
 	if (!notches) trackpadAt = event.timeStamp;
 	return event.timeStamp - trackpadAt < 400;
 }

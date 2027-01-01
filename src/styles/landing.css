@@ -142,6 +142,70 @@ body.landing {
 	border-radius: var(--frame-radius);
 }
 
+/* A wall of large tiles on twelve columns. A tile is as wide as its data-span, or
+   the whole width with its words beside the picture (data-row). */
+:where(body.landing .bento) {
+	grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+
+:where(body.landing .bento > .tile) {
+	display: flex;
+	flex-direction: column;
+	grid-column: span 12;
+	overflow: hidden;
+}
+
+:where(body.landing .bento > [data-span='5']) {
+	grid-column: span 5;
+}
+
+:where(body.landing .bento > [data-span='7']) {
+	grid-column: span 7;
+}
+
+:where(body.landing .bento > [data-row]) {
+	flex-direction: row;
+}
+
+:where(body.landing .bento .words) {
+	padding: 2rem 2rem 1.75rem;
+}
+
+:where(body.landing .bento > [data-row] .words) {
+	flex: 0 0 34%;
+	align-self: center;
+}
+
+:where(body.landing .bento .words h3) {
+	margin: 0;
+	font-family: var(--font-display);
+	font-weight: 600;
+	font-size: 1.45rem;
+	line-height: 1.25;
+	letter-spacing: -0.015em;
+}
+
+:where(body.landing .bento .words p) {
+	max-width: 42rem;
+	margin: 0.65rem 0 0;
+	color: var(--text-secondary);
+}
+
+:where(body.landing .bento .frame) {
+	flex: 1;
+	min-height: 0;
+}
+
+:where(body.landing .bento > [data-row] .frame) {
+	margin: var(--frame) var(--frame) var(--frame) 0;
+}
+
+/* over the recording's own styles */
+body.landing .bento .clip {
+	height: 100%;
+	border-radius: 0;
+}
+
 :where(body.landing .btn) {
 	display: inline-flex;
 	align-items: center;
@@ -225,5 +289,27 @@ body.landing {
 @media (prefers-reduced-motion: reduce) {
 	:where(body.landing) * {
 		transition: none !important;
+	}
+}
+
+@media (max-width: 1020px) {
+	:where(body.landing .bento > .tile) {
+		grid-column: span 12 !important;
+		flex-direction: column !important;
+	}
+
+	:where(body.landing .bento > [data-row] .words) {
+		flex: none;
+		align-self: auto;
+	}
+
+	:where(body.landing .bento .frame) {
+		margin: 0 var(--frame) var(--frame) !important;
+	}
+}
+
+@media (max-width: 560px) {
+	:where(body.landing .bento .words) {
+		padding: 1.5rem 1.35rem 1.35rem;
 	}
 }

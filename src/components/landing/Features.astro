@@ -1,42 +1,30 @@
 ---
-import { Icon } from 'astro-icon/components';
-import { Image } from 'astro:assets';
+/* What people use the app for, each shown by a recording. Only features that can be
+   seen working belong here: settings and smaller ones are in the docs. */
 import Clip from '../media/Clip.astro';
-import pasteTiles from '../../assets/app/paste-tiles-dark.webp';
-import copyCompact from '../../assets/app/copy-compact-dark.webp';
-
-const more = [
-	{ icon: 'keep-rounded', title: 'Pins', text: 'Pin up to 10 items you use a lot. They have their own tab in the paste popup.' },
-	{ icon: 'label-rounded', title: 'Labels', text: 'Give each label a name, an icon and a color, and use it on items and notes.' },
-	{ icon: 'keyboard-rounded', title: 'Number keys', text: 'In the paste popup, press 1 to 9, or 0, to paste one of the first ten items.' },
-	{ icon: 'library-add-check-rounded', title: 'Many at once', text: 'Select a range of items, then copy, label, share or delete them together.' },
-	{ icon: 'undo-rounded', title: 'Undo', text: 'Deleted something by mistake? Click Undo in the message that appears.' },
-	{ icon: 'description-rounded', title: 'Markdown export', text: 'Save a note as a Markdown file, or copy it as Markdown.' },
-	{ icon: 'folder-rounded', title: 'Your own folders', text: 'Choose where the app keeps its data and its logs, and move them at any time.' },
-	{ icon: 'tune-rounded', title: 'Your own shortcuts', text: 'Change the keys that open the copy popup and the paste popup.' },
-];
 ---
 
 <section class="section" id="features">
 	<div class="wrap">
 		<div class="head">
 			<h2>Find it, label it, paste it</h2>
-			<p>These are recordings of the app itself. Everything here works without an account.</p>
+			<p>These are recordings of the app itself.</p>
 		</div>
 
-		<div class="tiles big">
-			<article class="tile find">
+		<div class="tiles bento">
+			<article class="tile" data-row>
 				<div class="words">
-					<h3>Find what you copied last week</h3>
+					<h3>Paste from any app</h3>
 					<p>
-						Type a word and the list shows only what matches. Or filter by type, label, group
-						or date. Each day has its own heading, so you can also just scroll back.
+						Press <kbd data-mod>Ctrl</kbd> <kbd>Shift</kbd> <kbd>V</kbd> and your history opens at the cursor.
+						Type to search it, or press a number to paste one of the first ten items. Choose the layout you
+						like best.
 					</p>
 				</div>
-				<div class="frame"><Clip name="find" width={1600} height={1030} label="Searching the clipboard history for lisbon, then showing only images with the filter panel." /></div>
+				<div class="frame"><Clip name="popup" width={1600} height={1050} sizes="(max-width: 1020px) 100vw, 780px" label="In the paste popup, the arrow keys move through the cards and a search for lisbon shows two items. Then the popup changes to its Tiles layout and to Preview on top." /></div>
 			</article>
 
-			<article class="tile copy">
+			<article class="tile" data-span="5">
 				<div class="words">
 					<h3>Sort it while you copy</h3>
 					<p>
@@ -44,229 +32,68 @@ const more = [
 						item, add a label, or share it, and go back to work.
 					</p>
 				</div>
-				<div class="frame"><Clip name="copy" width={1200} height={1000} label="A poster is copied. In the copy popup it gets the Work label, is shared with a group and is pinned." /></div>
+				<div class="frame"><Clip name="copy" width={1200} height={1000} class="copy-clip" label="A poster is copied. In the copy popup it gets the Work label, is shared with a group and is pinned." /></div>
 			</article>
 
-			<article class="tile notes">
+			<article class="tile" data-span="7">
+				<div class="words">
+					<h3>Find what you copied last week</h3>
+					<p>
+						Type a word and the list shows only what matches. Or filter by type, label, group or date.
+					</p>
+				</div>
+				<div class="frame"><Clip name="find" width={1600} height={1030} label="Searching the clipboard history for lisbon, then showing only images with the filter panel." /></div>
+			</article>
+
+			<article class="tile" data-span="7">
 				<div class="words">
 					<h3>Keep notes next to it</h3>
 					<p>
-						Checklists, tables, code, pictures and files. You can also put a clipboard item
-						straight into a note.
+						Checklists, tables, code, pictures and files. You can also put a clipboard item straight into a
+						note.
 					</p>
 				</div>
 				<div class="frame"><Clip name="notes" width={1600} height={1030} label="A note called Opening day is opened, a checklist item is ticked and a line is typed." /></div>
 			</article>
 
-			<article class="tile secret">
+			<article class="tile" data-span="5">
+				<div class="words">
+					<h3>Labels you make yourself</h3>
+					<p>Give each one a name, a color and an icon. They work on items and on notes.</p>
+				</div>
+				<div class="frame"><Clip name="label" width={1600} height={1154} class="label-clip" label="A label called Invoices is made, with a green receipt as its icon." /></div>
+			</article>
+
+			<article class="tile" data-span="5">
 				<div class="words">
 					<h3>Passwords and keys stay hidden</h3>
-					<p>
-						The app recognizes many kinds of keys when you copy them and hides the text. Mark
-						anything else as a secret yourself.
-					</p>
+					<p>The app recognizes many kinds of keys when you copy them, and hides the text.</p>
 				</div>
-				<div class="frame"><Clip name="secret" width={1280} height={720} label="A hidden key is shown with the Show button, then hidden again." /></div>
+				<div class="frame"><Clip name="secret" width={1280} height={720} class="secret-clip" label="A hidden key is shown with the Show button, then hidden again." /></div>
 			</article>
 
-			<article class="tile looks">
+			<article class="tile" data-span="7">
 				<div class="words">
-					<h3>Popups the way you like them</h3>
-					<p>Four layouts for the copy popup and three for the paste popup, in dark or light.</p>
+					<h3>Many items at once</h3>
+					<p>Select a few, or a whole range. Then copy, label, share or delete them together.</p>
 				</div>
-				<div class="frame stage">
-					<Image src={pasteTiles} alt="The paste popup in its Tiles layout" widths={[500, pasteTiles.width]} sizes="400px" />
-					<Image src={copyCompact} alt="The copy popup in its Compact layout" widths={[400, copyCompact.width]} sizes="320px" />
-				</div>
+				<div class="frame"><Clip name="select" width={1600} height={966} label="Three items are selected, and all of them get the Work label." /></div>
 			</article>
 		</div>
-
-		<ul class="tiles more">
-			{
-				more.map((m) => (
-					<li class="tile">
-						<Icon name={`material-symbols:${m.icon}`} size={24} />
-						<h3>{m.title}</h3>
-						<p>{m.text}</p>
-					</li>
-				))
-			}
-		</ul>
 	</div>
 </section>
 
 <style>
-	.big {
-		grid-template-columns: repeat(12, minmax(0, 1fr));
-	}
-
-	.big .tile {
-		display: flex;
-		flex-direction: column;
-		overflow: hidden;
-	}
-
-	.words {
-		padding: 2rem 2rem 1.75rem;
-	}
-
-	.big h3 {
-		margin: 0;
-		font-family: var(--font-display);
-		font-weight: 600;
-		font-size: 1.45rem;
-		line-height: 1.25;
-		letter-spacing: -0.015em;
-	}
-
-	.words p {
-		max-width: 34rem;
-		margin: 0.65rem 0 0;
-		color: var(--text-secondary);
-	}
-
-	.frame {
-		flex: 1;
-		min-height: 0;
-	}
-
-	.big :global(.clip) {
-		height: 100%;
-		border-radius: 0;
-	}
-
-	.big .find {
-		grid-column: span 12;
-		flex-direction: row;
-	}
-
-	.find .words {
-		flex: 0 0 34%;
-		align-self: center;
-	}
-
-	.find .frame {
-		margin: var(--frame) var(--frame) var(--frame) 0;
-	}
-
-	.copy {
-		grid-column: span 5;
-	}
-
-	.notes {
-		grid-column: span 7;
-	}
-
-	.secret {
-		grid-column: span 7;
-	}
-
-	.looks {
-		grid-column: span 5;
-	}
-
-	.copy :global(.clip) {
+	/* where the action is, when a tile is narrower than its recording */
+	.bento :global(.copy-clip) {
 		object-position: 60% 50%;
 	}
 
-	.stage {
-		position: relative;
-		min-height: 22rem;
-		background: url('../../assets/hills.svg') center / cover;
+	.bento :global(.label-clip) {
+		object-position: 100% 50%;
 	}
 
-	.stage :global(img) {
-		position: absolute;
-		height: auto;
-		filter: drop-shadow(0 12px 20px rgb(20 5 0 / 0.4));
-	}
-
-	.stage :global(img:first-child) {
-		width: 82%;
-		left: 9%;
-		top: 31%;
-	}
-
-	.stage :global(img:last-child) {
-		width: 66%;
-		left: 17%;
-		top: 7%;
-	}
-
-	.more {
-		grid-template-columns: repeat(4, minmax(0, 1fr));
-		margin-top: 1.25rem;
-	}
-
-	.more .tile {
-		padding: 1.4rem;
-	}
-
-	.more :global(svg) {
-		display: block;
-		color: var(--accent);
-	}
-
-	.more h3 {
-		margin: 0.8rem 0 0;
-		font-size: 1rem;
-		font-weight: 600;
-	}
-
-	.more p {
-		margin: 0.25rem 0 0;
-		color: var(--text-secondary);
-		font-size: 0.92rem;
-		line-height: 1.5;
-	}
-
-	@media (max-width: 1020px) {
-		.big .tile {
-			grid-column: span 12;
-			flex-direction: column;
-		}
-
-		.find .words {
-			flex: none;
-			align-self: auto;
-		}
-
-		.find .frame {
-			margin: 0 var(--frame) var(--frame);
-		}
-
-		.more {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-		}
-	}
-
-	@media (max-width: 560px) {
-		.words {
-			padding: 1.5rem 1.35rem 1.35rem;
-		}
-
-		.more {
-			grid-template-columns: minmax(0, 1fr);
-		}
-
-		/* the icon beside the text, so that eight tiles stay short */
-		.more .tile {
-			display: grid;
-			grid-template-columns: auto minmax(0, 1fr);
-			column-gap: 0.9rem;
-			padding: 1rem 1.2rem;
-		}
-
-		.more :global(svg) {
-			grid-row: span 2;
-		}
-
-		.more h3 {
-			margin: 0;
-		}
-
-		.stage {
-			min-height: 20rem;
-		}
+	.bento :global(.secret-clip) {
+		object-position: 0 50%;
 	}
 </style>
