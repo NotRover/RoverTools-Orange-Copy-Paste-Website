@@ -1,0 +1,107 @@
+---
+/**
+ * The layouts of a popup, one tile each: its picture beside its name and what it
+ * shows. Used once per popup on the Quick paste and capture page.
+ */
+import Shot from './Shot.astro';
+
+interface Props {
+	layouts: {
+		/** The picture, as in Shot. */
+		shot: string;
+		alt: string;
+		/** The name the app gives it in Settings. */
+		name: string;
+		text: string;
+		isDefault?: boolean;
+	}[];
+}
+const { layouts } = Astro.props;
+---
+
+<ul class="layouts not-content">
+	{
+		layouts.map((l) => (
+			<li>
+				<Shot name={l.shot} alt={l.alt} />
+				<div>
+					<h4>
+						{l.name}
+						{l.isDefault && <span>Default</span>}
+					</h4>
+					<p>{l.text}</p>
+				</div>
+			</li>
+		))
+	}
+</ul>
+
+<style>
+	.layouts {
+		display: grid;
+		gap: 4px;
+		margin: 1.25rem 0 2rem;
+		padding: 0;
+		list-style: none;
+	}
+
+	li {
+		display: grid;
+		grid-template-columns: minmax(0, 27rem) minmax(11rem, 1fr);
+		align-items: center;
+		gap: 1.5rem;
+		padding: 12px;
+		border-radius: 6px;
+		background: var(--oc-surface);
+	}
+
+	li:first-child {
+		border-top-left-radius: 20px;
+		border-top-right-radius: 20px;
+	}
+
+	li:last-child {
+		border-bottom-left-radius: 20px;
+		border-bottom-right-radius: 20px;
+	}
+
+	li :global(.shot) {
+		margin: 0;
+	}
+
+	h4 {
+		display: flex;
+		align-items: center;
+		gap: 0.6rem;
+		margin: 0;
+		color: var(--sl-color-white);
+		font-size: 1.05rem;
+		font-weight: 600;
+	}
+
+	h4 span {
+		padding: 0.1rem 0.5rem;
+		border-radius: 7px;
+		background: var(--oc-control);
+		color: var(--sl-color-gray-2);
+		font-size: 0.78rem;
+	}
+
+	p {
+		margin: 0.35rem 0 0;
+		color: var(--sl-color-gray-2);
+		font-size: 0.95rem;
+		line-height: 1.55;
+	}
+
+	@media (max-width: 720px) {
+		li {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 0.9rem;
+		}
+
+		li > div {
+			padding: 0 6px 6px;
+		}
+	}
+</style>

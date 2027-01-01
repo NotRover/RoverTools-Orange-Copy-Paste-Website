@@ -3,7 +3,7 @@ title: Quick paste and capture
 description: The two popups that work from any app. One pastes an entry by number, the other copies and shows what it copied.
 ---
 
-import Shot from '../../../components/docs/Shot.astro';
+import Layouts from '../../../components/docs/Layouts.astro';
 import Clip from '../../../components/media/Clip.astro';
 
 Two popups work from any app. The paste popup pastes a recent or pinned entry with one key. The copy popup copies what you selected and lets you pin, label, share or hide it on the spot.
@@ -21,12 +21,6 @@ On a Mac, read <kbd>Cmd</kbd> for <kbd>Ctrl</kbd> and <kbd>Option</kbd> for <kbd
 ## The paste popup
 
 Press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> in any app. That is the default **Quick paste shortcut**, and you can [change it](#how-to-change-the-popup-shortcuts). The popup opens at your cursor.
-
-<Shot
-	name="paste-cards"
-	alt="The paste popup with recent entries as numbered cards, and a search box at the top."
-	caption="The Cards layout, which is the default."
-/>
 
 Press a number, <kbd>1</kbd> to <kbd>9</kbd> and then <kbd>0</kbd> for the tenth, and that entry is pasted into the app you came from. You can also click an entry, or go to it with the arrow keys and press <kbd>Enter</kbd>.
 
@@ -65,23 +59,62 @@ The popup does not open when the selection is the same as your newest entry. Pla
 
 Each popup has its own layout. Choose it in **Settings**, under **Popups**, where each choice is shown with an example.
 
-| Layout | Paste popup | Copy popup |
-|---|---|---|
-| **Tiles** | One entry per row, with a preview beside the list that you can hide | A preview with a named button for each action below it (default) |
-| **Compact** | Not available | One bar with the actions, without a preview |
-| **Preview on top** | The selected entry large, the list below it | A large preview, with one bar of actions below it |
-| **Cards** | Three cards in a row (default) | The entry as a card, with the actions beside it |
+### Paste popup
 
-<Shot
-	name="paste-tiles"
-	alt="The paste popup in the Tiles layout, with a list of entries and a preview of the selected one."
-	caption="The paste popup in the Tiles layout."
+<Layouts
+	layouts={[
+		{
+			shot: 'paste-cards',
+			name: 'Cards',
+			isDefault: true,
+			text: 'Three cards in a row, so you see many entries and their pictures at once.',
+			alt: 'The paste popup with recent entries as numbered cards, three in a row.',
+		},
+		{
+			shot: 'paste-tiles',
+			name: 'Tiles',
+			text: 'One entry per row, with a preview beside the list. You can hide the preview.',
+			alt: 'The paste popup with a list of entries on the left and a preview of the selected one on the right.',
+		},
+		{
+			shot: 'paste-preview',
+			name: 'Preview on top',
+			text: 'The selected entry large, and the list below it.',
+			alt: 'The paste popup with a large preview of the selected entry above the list.',
+		},
+	]}
 />
 
-<Shot
-	name="copy-compact"
-	alt="The copy popup in the Compact layout."
-	caption="The copy popup in the Compact layout."
+### Copy popup
+
+<Layouts
+	layouts={[
+		{
+			shot: 'copy-tiles',
+			name: 'Tiles',
+			isDefault: true,
+			text: 'A preview with a named button for each action below it.',
+			alt: 'The copy popup with a preview of a copied link and five named buttons in a row below it.',
+		},
+		{
+			shot: 'copy-compact',
+			name: 'Compact',
+			text: 'One slim bar with the actions, without a preview.',
+			alt: 'The copy popup as one slim bar with a button for each action.',
+		},
+		{
+			shot: 'copy-preview',
+			name: 'Preview on top',
+			text: 'A large preview, with one bar of actions below it.',
+			alt: 'The copy popup with a large preview and one bar of named buttons below it.',
+		},
+		{
+			shot: 'copy-cards',
+			name: 'Cards',
+			text: 'The entry as a card, with the actions beside it.',
+			alt: 'The copy popup with the copied link as a card and a column of buttons on its right.',
+		},
+	]}
 />
 
 ## How to change the popup shortcuts
